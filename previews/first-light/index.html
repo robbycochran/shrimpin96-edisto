@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fcf8ed">
+<title>Shrimpin’ ’96</title>
+<link rel="icon" href="dock-192.png">
+<link rel="preload" as="font" href="panel.woff2" crossorigin>
+<script>
+ // Safari keeps a page you leave, whole, so that going back is quick. A new visit
+ // in the same tab lands in the same process, and two games are too much for an
+ // iPhone. So a visit after another one goes by way of fresh.html, which gets it
+ // a process of its own. The first visit and going back are as they were.
+ // Straight from one of our pages to the next, the new process also ends the old
+ // game, and an iPhone then builds every shader again. So this is only for the
+ // sizes sold with 4 GB of memory or less. Larger ones have room for both.
+ try{
+  if(isSecureContext&&navigator.vendor.startsWith('Apple')&&matchMedia('(pointer: coarse)').matches&&
+   [320,360,375,390,414].includes(Math.min(screen.width,screen.height))){
+   const {pathname,search,hash}=location,state=sessionStorage.getItem('shrimpin96.entry')
+   const again=sessionStorage.getItem('shrimpin96.visited')
+   // Both marks go first. A lost ?fresh& then can't send a visit round twice, and
+   // a plan left by a detour cut short can't turn up in a later visit.
+   sessionStorage.removeItem('shrimpin96.entry')
+   sessionStorage.removeItem('shrimpin96.visited')
+   const arrived=search.startsWith('?fresh&')
+   if(again&&!arrived){
+    if(history.state)sessionStorage.setItem('shrimpin96.entry',JSON.stringify(history.state))
+    location.replace('/v2/fresh.html#'+encodeURIComponent(pathname+search+hash))
+    // Nothing else of this page may run or show.
+    document.write('<body bgcolor="#1d2230"><plaintext hidden>')
+   }else{
+    // A plan for the trip rides on the history entry, which that page replaced.
+    if(arrived)history.replaceState(state&&JSON.parse(state),'',pathname+(search.length>7?'?'+search.slice(7):'')+hash)
+    sessionStorage.setItem('shrimpin96.visited','1')
+   }
+  }
+ }catch{}
+ const entry=new URLSearchParams(location.search)
+ if((location.hash.slice(1)||entry.get('view')||'title')==='title')
+  document.documentElement.classList.add('dawn','daybreak','cover')
+</script>
+<style>
+@font-face{font-family:'Basin Panel';src:url(panel.woff2) format('woff2');font-display:swap}
+html,body{margin:0;background:#fcf8ed;color:#102855}
+#sunrise{display:none}
+.dawn body{background:white}
+.dawn #sunrise{
+ --foot:clamp(48px,min(8.8vh,16vw),70px);
+ position:fixed;inset:0;z-index:12;display:block;overflow:hidden;user-select:none;
+}
+#openingStatus{position:absolute;bottom:32%;height:var(--foot);width:100%;display:flex;justify-content:center;align-items:center}
+/* Screen readers and the startup checks still get the count. */
+#openingStatus span{position:absolute;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#loadPhase{color:white;text-align:center;font:700 clamp(14px,2.1vmin,18px)/1.2 system-ui,sans-serif;text-shadow:0 0 2px #0a1433,0 1px 5px #0a1433,0 0 14px #0a1433}
+/* The film's opening frame, from night to sunrise, behind the paper. --u is
+   the film's own scale, from creekShot() in game/reel-creek.js. The frame is
+   the size of the water page, so nothing moves when the film takes over. */
+#daybreak{position:fixed;inset:-25px -24px;container-type:size;overflow:hidden;pointer-events:none;visibility:hidden;opacity:0;
+ background:linear-gradient(#0a1433,#1d2857 30%,#3b3a6c 42%,#161f47 70%,#0a1026);transition:opacity .9s,visibility 0s .9s}
+:is(.dawn,.fitting) #daybreak{visibility:visible;opacity:1;transition:none}
+#daybreak *{position:absolute;--u:min(100cqh / .41,100cqw / .632);--shore:calc(50% - var(--u)*.113)}
+#night,#morning{left:calc(50% - var(--u)*.32);top:calc(50% - var(--u)*.72);width:calc(var(--u)*.64);height:calc(var(--u)*1.44);background-size:100% 100%}
+.daybreak #night{background-image:url(daybreak/night-tall.webp)}
+.daybreak #morning{background-image:url(daybreak/morning-tall.webp)}
+@container (min-aspect-ratio:1.55){
+ #night,#morning{left:calc(50% - var(--u)*.62);top:calc(50% - var(--u)*.21);width:calc(var(--u)*1.24);height:calc(var(--u)*.42)}
+ .daybreak #night{background-image:url(daybreak/night-wide.webp)}
+ .daybreak #morning{background-image:url(daybreak/morning-wide.webp)}
+}
+/* A menu's window can be wider than the picture. */
+@container (min-aspect-ratio:3){.fitting #daybreak *{--u:calc(100cqw / 1.23)}}
+#morning,#sunGlow{opacity:0}
+#sunGlow{left:calc(50% - var(--u)*.306);top:calc(50% - var(--u)*.465);width:calc(var(--u)*.6);height:calc(var(--u)*.6);transform:scale(.3);
+ background:radial-gradient(closest-side,#fff3d6,#ffd9a0b0 12%,#ffb48a55 38%,#ffa98a00 74%)}
+#shoreline,#sunLine{left:0;width:100%;top:var(--shore);height:max(2px,.45cqmin);background:#ffffff30}
+#sunLine{background:#fff3cf;transform:scaleX(0);transform-origin:0 0}
+#spark{left:-100%;width:100%;top:var(--shore);height:0}
+#spark b{right:-1.2cqmin;top:-.95cqmin;width:2.4cqmin;height:2.4cqmin;border-radius:50%;background:#fffbe8;box-shadow:0 0 3cqmin 1.2cqmin #ffdf9a}
+:is(.dawn,.fitting) :is(#morning,#sunGlow,#sunLine,#spark){will-change:transform,opacity}
+#startupTrace{position:fixed;z-index:15;top:max(5px,env(safe-area-inset-top));left:max(5px,env(safe-area-inset-left));max-width:92vw;max-height:70vh;overflow:auto;background:#10284bf2;color:white;font:12px/1.42 ui-monospace,monospace;padding:6px 10px;border-radius:6px}
+#startupTrace summary{cursor:pointer}
+#startupTrace pre{font:inherit;margin:.6em 0 0;white-space:pre-wrap}
+.dawn #water,.dawn:not(.early) #keys,.dawn #loader{visibility:hidden}
+/* The recording's own tap comes through the sunrise. */
+.dawn.early #sunrise{pointer-events:none}
+/* A slow load says so over the sunrise. */
+.dawn:has(#problem:not([hidden])) #sunrise{z-index:0}
+</style>
+</head>
+<body data-paper>
+<section id="sunrise" aria-label="Shrimpin’ ’96">
+ <div id="openingStatus">
+  <span role="status">Loading <b aria-hidden="true" id="percent">0%</b></span>
+  <div id="loadPhase"></div>
+ </div>
+</section>
+<details id="shortcuts">
+ <summary aria-label="More ways to play"><svg width="23" height="19" viewBox="0 0 23 19" aria-hidden="true"><path d="M1 3h21M1 9.5h21M1 16h21" stroke="currentColor" stroke-width="3"/></svg></summary>
+ <nav id="quick" aria-label="Play now"><button type="button" id="longWay"></button></nav>
+</details>
+<details id="startupTrace" hidden><summary></summary><pre></pre></details>
+<script>
+ // The cover module assigns the water URL synchronously. If the module
+ // or one of its imports could not load, it cannot wire its own Retry.
+ document.addEventListener('DOMContentLoaded',()=>{
+  const find=id=>document.getElementById(id)
+  if(find('water').hasAttribute('src'))return
+  document.documentElement.classList.remove('dawn')
+  find('loader').hidden=true
+  find('keys').inert=true
+  find('shortcuts').hidden=true
+  find('problemText').textContent='The menu didn’t load. Check your connection and try again.'
+  find('reload').onclick=()=>location.reload()
+  find('problem').hidden=false
+ })
+</script>
+<noscript>Open in a browser with JavaScript enabled to play Shrimpin’ ’96.</noscript>
+<link rel="stylesheet" href="windows.css?cover=20">
+<link rel="preload" as="image" href="windows/landing.webp">
+<script type="module" src="windows.js?cover=35"></script>
+<iframe id="water" class="covered" title="Shrimpin’ ’96 · ACE Basin" tabindex="-1" inert allow="fullscreen"></iframe>
+<div id="daybreak" aria-hidden="true"><i id="night"></i><i id="morning"></i><i id="sunGlow"></i><i id="shoreline"></i><i id="sunLine"></i><i id="spark"><b></b></i></div>
+<div id="early" aria-hidden="true"></div>
+<main id="menu" aria-label="Choose a starting location">
+ <canvas id="sheet" aria-hidden="true"></canvas>
+ <canvas id="paper" hidden aria-hidden="true"></canvas>
+ <div id="logo" aria-hidden="true" hidden></div>
+ <div id="keys"></div>
+ <div id="loader" role="status">Loading <span aria-hidden="true" id="amount">0%</span></div>
+ <div id="problem" hidden><span id="problemText" role="alert"></span><br><button id="reload">Retry</button></div>
+ <div id="spoken" aria-live="polite"></div>
+</main>
+<dialog id="creditsPage" aria-label="Credits and sources">
+ <button id="closeCredits" autofocus>‹ Back to the boat</button>
+</dialog>
+
+<dialog id="rigDetails" aria-labelledby="extraTitle">
+ <form id="extras">
+  <h2 id="extraTitle">Rig details</h2>
+  <label>Outboards<select name="hp"></select></label>
+  <label>Cooler<select name="cooler"></select></label>
+  <label>Hull decal<select name="decal"></select></label>
+  <label>Flag<select name="flag"></select></label>
+  <label>T-shirt<select name="shirt"></select></label>
+  <label>Skipper<input name="callsign" maxlength="16" placeholder="Cap’n Earl" spellcheck="false"></label>
+  <p id="detailsNote" role="alert"></p>
+  <footer><button type="button" id="discardDetails">Cancel</button><button id="applyDetails">Done</button></footer>
+ </form>
+</dialog>
+<dialog id="savedTrip" closedby="none" aria-labelledby="savedTitle" aria-describedby="savedNote">
+ <form id="tripChoice">
+  <h2 id="savedTitle">Pick up your trip?</h2>
+  <p id="savedNote"></p>
+  <footer><button type="button" id="freshTrip">Start fresh</button><button type="button" id="resumeTrip" autofocus>Resume trip</button></footer>
+ </form>
+</dialog>
+<dialog id="planner" aria-labelledby="planTitle">
+ <form id="tripForm">
+  <canvas id="tripPaper" width="0" aria-hidden="true"></canvas>
+  <header>
+   <button type="button" id="closePlan" aria-label="Back to title"><span aria-hidden="true"></span></button>
+   <h2 id="planTitle" aria-label="Plan a Trip">Plan a Trip</h2>
+  </header>
+  <div id="crewMode">
+   <button type="button" id="planSolo" aria-label="Solo" aria-pressed="true"><span>Solo</span></button>
+   <button type="button" id="planFleet" aria-label="Multiplayer" aria-pressed="false"><span>Multiplayer</span></button>
+  </div>
+  <div id="miniBoat" aria-hidden="true"></div>
+  <div id="rigChoices">
+   <div class="tripChoice">
+    <button type="button" id="prevBoat" aria-label="Previous boat"></button>
+    <label>
+     <span id="boatName" aria-live="polite"></span>
+     <select id="tripBoat" aria-label="Boat model"></select>
+    </label>
+    <button type="button" id="nextBoat" aria-label="Next boat"></button>
+   </div>
+   <div class="tripChoice">
+    <button type="button" id="prevPaint" aria-label="Previous color"></button>
+    <label>
+     <span id="paintName" aria-live="polite"></span>
+     <select id="tripPaint" aria-label="Boat color"></select>
+    </label>
+    <button type="button" id="nextPaint" aria-label="Next color"></button>
+   </div>
+  </div>
+  <div id="fleetOptions" hidden>
+   <label for="tripName">Skipper name</label>
+   <input id="tripName" maxlength="16" placeholder="Cap’n Earl" autocomplete="off" spellcheck="false" enterkeyhint="done">
+   <label id="hearFleet"><input type="checkbox" id="tripVoice">Listen to other boats</label>
+   <p>Your mic stays off. Use the radio to talk.</p>
+  </div>
+  <button id="pickPlace" aria-label="Choose location"><span id="placeWord">Choose location</span><span class="nextPort" aria-hidden="true"></span></button>
+ </form>
+</dialog>
+<div id="inset" aria-hidden="true"></div>
+</body></html>

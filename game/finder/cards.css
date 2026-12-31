@@ -1,0 +1,135 @@
+/* Everything that asks the skipper to act is a small page of the
+   depthfinder: pale, because it wants an answer. Things that only report
+   stay navy. It has a cyan title strip, a white readout, thin black rules and a
+   row of bevelled keys, in the same dark case. A dark key commits, as it does on
+   the unit. Load this file last; #hud#hud outranks the older sheets, which
+   reach four ids deep. */
+#game{
+ --case:0 0 0 2px #2d2c2b,0 2px 0 2px #100f10;
+ --alert:#ff8c66;--caution:#ffd45c;--strip:var(--key)
+}
+#game #hud#hud #helmMessages :is(#missionResult,#aidCard),#game #hud#hud #towCall{
+ overflow:visible;padding:0;border:0;border-radius:1px;background:var(--film);box-shadow:var(--case);
+ color:var(--carbon);text-shadow:none;font:400 19px/1.1 var(--unit-type);letter-spacing:0;text-transform:none
+}
+
+/* Keys. */
+#game #hud#hud :is(#missionAgain,#missionNext,#missionDrive,#aidAction,#aidCancel,#towAction,.dockAction),
+#game#game #returnHome{
+ border:0;border-radius:0;min-height:44px;outline:0;color:var(--carbon);background:var(--sky);text-shadow:none;
+ box-shadow:inset 1px 1px #fff,inset -1px -2px #6b8eaa;
+ font:400 20px/1 var(--unit-type);letter-spacing:0;text-transform:none
+}
+#game #hud#hud :is(#missionResult button:first-child,#aidAction,#towAction){
+ color:#fff;background:#12385c;box-shadow:inset 1px 1px #5f9fc4,inset -1px -2px #051628
+}
+#game #hud#hud :is(#missionAgain,#missionNext,#missionDrive,#aidAction,#aidCancel,#towAction,.dockAction):active,
+#game#game #returnHome:active{color:var(--carbon);background:var(--key);box-shadow:inset 1px 3px #1d6f8f}
+#game #hud#hud :is(#missionAgain,#missionNext,#missionDrive,#aidAction,#aidCancel,#towAction,.dockAction):focus-visible,
+#game#game #returnHome:focus-visible{outline:2px solid #e7a72e;outline-offset:-4px}
+#game #hud#hud :is(#towAction,#aidAction) kbd{
+ border:1px solid #fff8;border-radius:0;padding:3px 4px;font:inherit;font-size:.75em;text-transform:none
+}
+
+/* Missions. */
+#game #hud#hud :is(#missionResult #courseName){
+ display:block;margin:0;padding:5px 6px 4px;color:var(--carbon);background:var(--strip);
+ border-bottom:1px solid var(--carbon);font:400 20px/1 var(--unit-type)
+}
+#game #hud#hud #coursePlace{padding:3px 6px;background:#0d284e;color:#e6f6fd}
+#game #hud#hud #coursePlace:empty{padding:0}
+#game #hud#hud #missionResult #finishTime{color:var(--carbon);padding-top:7px}
+#game #hud#hud #missionResult :is(#courseRecord,#missionReward){color:#0d3f66}
+#game #hud#hud #helmMessages .finishKeys:not([hidden]){display:flex;gap:1px;padding:0;background:var(--carbon);border-top:1px solid var(--carbon)}
+#game #hud#hud #helmMessages .finishKeys button{flex:1;width:auto;padding:0 6px;white-space:nowrap}
+
+/* Calls and rescues: the strip turns coral or amber, the layout does not. */
+#game #hud#hud #helmMessages #aidCard{--strip:var(--alert);align-items:stretch;gap:0}
+#game #hud#hud #helmMessages #aidCard:is([data-phase=responding],[data-phase=clearing]){--strip:var(--key)}
+#game #hud#hud #towCall{--strip:var(--caution);align-items:stretch;gap:0}
+#game #hud#hud :is(#aidCard,#towCall)>div{display:flex;flex-direction:column;min-width:0}
+#game #hud#hud :is(#aidTitle,#aidDetail),#game #hud#hud #towCall :is(small,strong){
+ display:block;margin:0;font:400 20px/1 var(--unit-type);letter-spacing:0;text-transform:none;color:var(--carbon)
+}
+#game #hud#hud #aidTitle,#game #hud#hud #towHint{
+ font-size:16px;padding:4px 10px 3px 8px;background:var(--strip);border-bottom:1px solid var(--carbon)
+}
+#game #hud#hud #aidDetail,#game #hud#hud #towMessage{flex:1;display:grid;align-items:center;padding:4px 10px 4px 8px}
+#game #hud#hud #aidArrow,#game #hud#hud #towCall>svg{
+ box-sizing:border-box;height:auto;align-self:stretch;color:var(--carbon);background:var(--strip);
+ border-right:1px solid var(--carbon);padding:0 7px;width:34px;transform:none
+}
+#game #hud#hud #towCall>svg{width:44px}
+#game #hud#hud :is(#aidAction,#aidCancel,#towAction){align-self:stretch;margin:0 0 0 1px;padding:0 13px;outline:1px solid var(--carbon)}
+#game #hud#hud #aidCancel{min-width:44px;padding:0;font-size:22px}
+
+/* Dock actions and the way home: a title strip on one key. */
+#game #hud#hud .dockAction,#game#game #returnHome{display:grid;grid-template-columns:auto;align-content:center;padding:0;text-align:center;box-shadow:inset 1px 1px #fff,inset -1px -2px #6b8eaa,var(--case)}
+#game#game #returnHome[hidden],#game #hud#hud .dockAction[hidden]{display:none}
+#game #hud#hud .dockAction :is(b,small),#game#game #returnHome :is(b,span){
+ display:block;box-sizing:border-box;width:100%;margin:0;padding:7px 14px 8px;font:inherit;line-height:1;color:inherit
+}
+#game #hud#hud .dockAction small,#game#game #returnHome #ticketTitle{
+ font-size:16px;padding:4px 10px 3px;color:var(--carbon);background:var(--key);border-bottom:1px solid var(--carbon)
+}
+#game #hud#hud .dockAction:disabled{background:#0d284e;color:#e6f6fd}
+
+/* The toolbar is always there, so it stays as quiet as the unit's tide strip.
+   Only the tool in use lights up. The cast key is pale because it is the
+   next thing to press, and green means a fish or a good spread. The painted
+   face is smaller than the touch target. */
+#game.slimHelm #hud#hud .tools button,#game.slimHelm #rodView#rodView #stowRod,#game.slimHelm #hud#hud #plant{--under:none;color:#e6f6fd;text-shadow:none}
+#game.slimHelm #hud#hud .tools button:before,#game.slimHelm #rodView#rodView #stowRod:before,#game.slimHelm #hud#hud #plant:before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;inset:6px 0;background:#0d284ee0;box-shadow:none
+}
+#game.slimHelm #hud#hud .tools :is(#fish[aria-pressed=true],button:active,.pressed),
+#game.slimHelm #rodView#rodView #stowRod:active,#game.slimHelm #hud#hud #plant:active{color:var(--carbon)}
+#game.slimHelm #hud#hud .tools :is(#fish[aria-pressed=true],button:active,.pressed):before,
+#game.slimHelm #rodView#rodView #stowRod:active:before,#game.slimHelm #hud#hud #plant:active:before{background:var(--key);box-shadow:none}
+#game.slimHelm #hud#hud #plant{isolation:isolate;background:none}
+#game.slimHelm :is(#hud#hud #net,#rodView#rodView #rodAction){--under:none;color:var(--carbon);text-shadow:none}
+#game.slimHelm :is(#hud#hud #net,#rodView#rodView #rodAction):before{
+ inset:6px 3px;background:var(--sky);box-shadow:inset 1px 1px #fff,inset -1px -2px #6b8eaa,var(--case)
+}
+#game.slimHelm #hud#hud #net:active:before,#game.slimHelm #rodView#rodView #rodAction[data-pressed=true]:before{background:var(--key);box-shadow:inset 1px 3px #1d6f8f,var(--case)}
+#game.slimHelm #hud#hud #line[data-state=hit] #net:before,
+#game.slimHelm #rodView#rodView[data-phase=bite] #rodAction:before{background:#8df0b0}
+#game.slimHelm :is(#hud#hud #net,#rodView#rodView #rodAction):after{content:none}
+#game.slimHelm #hud#hud .tools #patrolSignal small{font:400 16px/.95 var(--unit-type);color:inherit}
+#game.slimHelm #hud#hud .tools #patrolSignal svg{fill:currentColor;filter:none}
+/* The count lives on the depth page, not beside the gauges. */
+#game.slimHelm #hud#hud #snackCount{display:none}
+/* A waiting line has nothing to press for yet. A running fish wants slack. */
+#game.slimHelm #rodView#rodView:is([data-phase=flight],[data-phase=wait]) #rodAction{opacity:1;color:#e6f6fd}
+#game.slimHelm #rodView#rodView:is([data-phase=flight],[data-phase=wait]) #rodAction:before{background:#0d284ee0;box-shadow:none}
+#game.slimHelm #rodView#rodView[data-run=true] #rodAction:before{background:var(--alert)}
+#game.slimHelm #rodView#rodView[data-follow=true] #rodAction:before{background:#8df0b0}
+/* Readouts in rod view report, so they are navy. */
+#game.slimHelm #rodView#rodView :is(.rodPlace,.rodCue,#rodZoom){background:#0d284ee0;color:#e6f6fd;text-shadow:none}
+#game.slimHelm #rodView#rodView :is(.rodPlace b,.rodCue strong){font:400 20px/1.05 var(--unit-type);letter-spacing:0;text-transform:none}
+#game.slimHelm #rodView#rodView .rodPlace b{color:#fff}
+#game.slimHelm #rodView#rodView :is(small,#rodZoom,.fishNotes,.fishNotes em,#rodSonar,#currentMeter),
+#game.slimHelm #hud#hud #line #guide{font:400 17px/1.1 var(--unit-type);letter-spacing:0;text-shadow:none}
+#game.slimHelm #rodView#rodView #rodFish em{font-style:italic}
+#game.slimHelm #rodView#rodView :is(small,#currentMeter){color:#c4e3f0}
+#game.slimHelm #rodView#rodView[data-phase=bite] .rodCue strong{color:#8df0b0}
+#game.slimHelm #rodView#rodView[data-run=true] .rodCue strong{color:var(--alert)}
+#game.slimHelm #hud#hud #line #guide{background:#0d284ee0}
+#game #hud#hud #landingRig :is(small,b){padding-inline:5px}
+@media(max-width:560px){
+ #game #hud#hud .dockAction{height:auto;width:min(calc(100% - 226px),128px)}
+ #game #hud#hud #market :is(small,b){font-size:0;padding-inline:2px}
+ #game #hud#hud #market small:after{font-size:15px}
+ #game #hud#hud #market b:after{font-size:19px;margin:0}
+}
+/* A phone held sideways has the wheel's width for this key as well. */
+@media(pointer:coarse) and (orientation:landscape) and (max-height:525px){
+ #game #hud#hud .dockAction{height:auto}
+ #game #hud#hud #market :is(small,b){font-size:0;padding-inline:2px}
+ #game #hud#hud #market small:after{content:"B&B Seafood";font-size:16px}
+ #game #hud#hud #market b:after{content:attr(data-price);font-size:19px}
+}
+@media(max-width:359px){
+ #game #hud#hud :is(#towMessage,#aidDetail){font-size:18px}
+ #game #hud#hud :is(#aidAction,#towAction){padding-inline:9px}
+}

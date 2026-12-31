@@ -1,0 +1,83 @@
+#chartroom{position:absolute;inset:0;z-index:1;overflow:hidden;color:#fff8df}
+#chartroom:focus-visible{outline:3px solid var(--mustard);outline-offset:-3px}
+.chartText{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#region{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#region:active{cursor:grabbing}
+#chartroom button,.chartReadout,#chartNote{background:#071b27e8;border:1px solid #d5ead651;border-radius:8px;color:#fff8df;box-shadow:0 3px 12px #081b2866}
+#chartroom button{font:24px/1 Arial;width:44px;height:44px;pointer-events:auto;padding:0;display:grid;place-items:center}
+#chartroom svg{width:23px;height:23px}
+#chartroom #chartClose{margin-bottom:8px;color:var(--mustard);font-size:30px}
+#chartroom #follow{color:var(--mustard)}
+#chartroom button:active{color:#001c26;background:var(--reef)}
+.chartReadout,#chartTools,#chartNote{position:absolute;display:flex;gap:5px;align-items:center}
+.chartReadout,#chartNote{left:max(14px,env(safe-area-inset-left));padding:10px 13px;pointer-events:none}
+.chartReadout{top:max(14px,env(safe-area-inset-top));flex-direction:column;align-items:flex-start}
+.chartReadout h2{font:italic clamp(18px,3vw,25px)/1 var(--block);text-transform:uppercase;margin:0;color:var(--mustard)}
+#fix,#track{font:12px ui-monospace,monospace}
+#fix{color:#b6d6dc}
+.legend,#chartNote{font:600 11px/1.3 Arial}
+.legend{display:flex;align-items:center;gap:6px}
+.legend i{height:8px;background:linear-gradient(90deg,#49acaf,#297997,#1e507e,#153460);border-radius:3px;width:86px}
+#chartTools{right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));flex-direction:column}
+#chartNote{bottom:max(14px,env(safe-area-inset-bottom));padding:5px 9px;color:#c5dfe9;gap:10px}
+#scaleBar{display:block;border:1px solid currentColor;border-top:none;text-align:center;font-size:10px;white-space:nowrap}
+#overhead strong{position:absolute;bottom:5%;letter-spacing:.06em;font:700 10px Arial;background:#061e2dd9;border-radius:6px;padding:3px 7px}
+.liveChart #hud{z-index:2}
+.liveChart #hud :is(.extras,.tools,.chart,.compass,.cluster,#logbook,#callsigns,.hints,#toast[data-standing]){display:none}
+#game.liveChart .airwaves{top:128px;left:14px}
+@media(pointer:coarse),(max-width:760px){
+  #chartNote{display:none}
+  #fix{display:none}
+  #game.liveChart .airwaves{top:99px}
+}
+@media(max-height:500px){
+  #game.liveChart .airwaves{top:7px;left:224px}
+  #chartroom #chartTools{flex-direction:row-reverse}
+  #chartroom #chartClose{margin:0 0 0 5px}
+  #chartNote,#fix{display:none}
+}
+@media(max-height:500px) and (max-width:550px){
+  #game.liveChart .airwaves{top:100px;left:10px}
+  #chartroom #chartTools{flex-direction:column}
+  #chartroom #chartClose{margin:0}
+}
+
+#routeBar,#pilotStatus{position:absolute;left:50%;transform:translateX(-50%);background:#062132f5;color:#fff8df;border:1px solid #d5ead651;box-shadow:0 3px 15px #04172450;border-radius:13px;pointer-events:auto}
+#pilotStatus{top:10%;padding:9px 14px;font:700 13px Arial;color:var(--reef);white-space:nowrap}
+/* A bearing relative to the view, separate from Auto Drive and any route. */
+#pilotStatus[data-bearing]:not([hidden]),#courseCue[data-bearing]{display:inline-flex;align-items:center;gap:6px}
+#pilotStatus[data-bearing]:before,#courseCue[data-bearing]:before{
+ content:'';width:14px;height:14px;flex:none;background:#ffe170;
+ clip-path:polygon(50% 0,95% 100%,50% 78%,5% 100%);transform:rotate(var(--bearing))
+}
+#pilotStatus[data-bearing]:after{content:'×';font:20px/1 Arial;margin-left:3px;color:#fff}
+/* A suggested mission is an invitation, so its key goes there. */
+#game #hud #helmMessages #pilotStatus[data-offer]{color:#fff;border-color:#ffe170}
+#pilotStatus[data-offer]:after{content:'Go';font:inherit;color:#0b1120;background:#ffe170;border-radius:2px;margin-left:5px;padding:5px 9px}
+.liveChart #pilotStatus{display:none}
+#routeBar{bottom:max(24px,env(safe-area-inset-bottom));padding:8px 11px;display:flex;align-items:center;gap:7px;font:bold 12px Arial}
+#routeBar label{display:grid;gap:2px;min-width:155px}
+#routeHint{color:#b6d6dc;max-width:199px}
+#routeBar select{font:bold 15px Arial;color:var(--mustard);border:0;background:#062132;margin:0;max-width:100%;height:26px}
+#routeBar button{width:auto;white-space:nowrap;padding:0 14px;font:17px var(--block);text-transform:uppercase}
+#routeBar #autoDrive{background:var(--reef);color:var(--ink)}
+@media(max-width:760px){#routeBar{padding:6px;gap:4px}#routeBar button{padding:0 8px;font-size:15px}#routeBar label{min-width:131px;max-width:151px}#routeHint{font-size:11px}#routeBar select{font-size:14px}#pilotStatus{top:28%;max-width:97vw}}
+@media(max-width:355px){#routeBar label{max-width:128px}#routeBar button{font-size:13px}}
+@media(max-height:500px){#routeBar{bottom:9px}#pilotStatus{top:26%;font-size:11px;padding:7px}}
+#game.liveChart #line{bottom:calc(100px + env(safe-area-inset-bottom))}
+@media(pointer:coarse){
+  #routeBar{bottom:calc(80px + env(safe-area-inset-bottom))}
+  #game.liveChart #line{bottom:calc(157px + env(safe-area-inset-bottom))}
+}
+@media(pointer:coarse) and (max-height:500px){
+  #routeBar{bottom:67px}
+  #game.liveChart #line{bottom:134px}
+  #game.liveChart #intel{display:none}
+}
+
+#game.liveChart:has(#routeBar[hidden]) #line{bottom:calc(44px + env(safe-area-inset-bottom))}
+@media(pointer:coarse){
+  #game.liveChart:has(#routeBar[hidden]) #line{bottom:calc(85px + env(safe-area-inset-bottom))}
+}
+.chartReadout{max-width:calc(100% - 92px - env(safe-area-inset-right) - env(safe-area-inset-left))}
+.chartReadout h2{overflow-wrap:anywhere;text-wrap:balance}

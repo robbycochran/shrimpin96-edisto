@@ -1,0 +1,326 @@
+/* The machine title, keys and chart stay sized underneath each page.
+   The two glass reflections still cover the entire instrument. */
+#chartroom .readout[data-screen] > :is(.machineTitle,#plotGrid){visibility:hidden;pointer-events:none}
+#chartroom .readout[data-screen]{
+ --row:clamp(19px,5.55vw,23px);--detail:clamp(17px,4.5vw,20px);--line:#536475;
+ --black:#0b182b;--sea:#07538a;--label:#afdfee;--lcd:#e9f4f4;--signal:#ffe27a;
+}
+#game #chartroom #club[data-screen]{
+ position:absolute;inset:0;display:block;padding:0;z-index:3;height:100%;width:100%;
+ background:var(--film);color:var(--carbon);font:400 var(--row)/1.12 var(--unit-type);
+ border:none;border-radius:0;box-shadow:none;text-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+ overflow:hidden;touch-action:auto;pointer-events:auto
+}
+#chartroom #club[data-screen] section{
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:45px minmax(0,1fr);
+ width:100%;height:100%;max-height:none;max-width:none;box-sizing:border-box;gap:0;
+ color:inherit;background:none;box-shadow:none;padding:0;border:0;border-radius:0
+}
+#chartroom #club[data-screen] :is(header,.scrollPanel,.actions){margin:0;padding:0;gap:0;box-shadow:none;min-width:0}
+#chartroom #club[data-screen] header{
+ position:static;display:flex;align-items:stretch;justify-content:flex-start;
+ background:var(--sky);border-bottom:1px solid var(--black);text-shadow:none;padding:0;margin:0;
+ height:45px;box-sizing:border-box
+}
+#chartroom #club[data-screen] header>div{
+ margin-right:auto;min-width:0;padding:0 8px;display:flex;flex-direction:column;justify-content:center
+}
+#chartroom #club[data-screen] #headline{
+ font:400 clamp(20px,5.9vw,25px)/1 var(--unit-type);text-align:left;text-transform:none;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;color:var(--carbon);text-shadow:none;margin:0;padding:0
+}
+#chartroom #club[data-screen] :is(.eyebrow,.actions),#chartroom #club[data-screen] svg:not(#tidePreview svg){display:none}
+#chartroom #club[data-screen] :is(button,select,input:not([type=checkbox])){
+ font:400 var(--row)/1 var(--unit-type);letter-spacing:0;text-transform:none;min-height:44px;height:auto;
+ background:var(--sky);color:var(--carbon);border:1px solid var(--line);padding:4px 8px;
+ margin:0;border-radius:0;text-shadow:none;box-shadow:inset 1px 1px #efffff,inset -1px -2px #86a6b7;
+ width:auto;min-width:44px;cursor:pointer;box-sizing:border-box;backdrop-filter:none;-webkit-backdrop-filter:none
+}
+#chartroom #club[data-screen] :is(#closeRig,#apply){
+ font:400 var(--row)/1 var(--unit-type);min-width:58px;border-width:0 0 0 1px;box-shadow:none;
+ border-color:var(--black);margin:0;height:44px;padding:4px 10px;background:var(--key)
+}
+#chartroom #club[data-screen] #apply{background:var(--black);color:#fff}
+#chartroom #club[data-screen] :is(button,select):disabled{opacity:.65}
+#chartroom #club[data-screen] .scrollPanel{
+ min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#375c77 #c8e2ed;
+ touch-action:pan-y pinch-zoom;background:var(--film)
+}
+#chartroom #club[data-screen] :is(.scrollPanel,label,details,summary,p,small,a,li){
+ text-shadow:none;font-weight:400;font-family:var(--unit-type);letter-spacing:0;color:var(--carbon)
+}
+#chartroom #club[data-screen] label{
+ display:grid;grid-template-columns:33% minmax(0,1fr);align-items:stretch;padding:0;gap:0;
+ font-size:var(--row);line-height:1.1;border-bottom:1px solid var(--line);min-height:44px;
+ background:linear-gradient(to right,var(--lcd) 33%,var(--film) 33%);padding-left:8px;align-items:center
+}
+#chartroom #club[data-screen] label :is(select,input:not([type=checkbox])){
+ border:none;border-left:1px solid var(--line);padding:4px 7px;box-shadow:none;min-width:0;width:100%;
+ color:#0d3556;background-color:transparent;font:400 var(--row)/1.05 var(--unit-type);appearance:auto
+}
+#chartroom #club[data-screen] label:has(input[type=checkbox]){
+ grid-template-columns:1fr auto;background:var(--lcd);padding-right:10px;cursor:pointer
+}
+#chartroom #club[data-screen] input[type=checkbox]{
+ appearance:none;width:43px;height:25px;border:1px solid var(--black);border-radius:0;
+ display:grid;place-items:center;margin:0;color:#192f44;background:#fff;cursor:pointer
+}
+#chartroom #club[data-screen] input[type=checkbox]:before{content:'OFF';font:400 17px/1 var(--unit-type)}
+#chartroom #club[data-screen] input[type=checkbox]:checked{background:var(--black);color:#f4fbff}
+#chartroom #club[data-screen] input[type=checkbox]:checked:before{content:'ON'}
+#chartroom #club[data-screen] small,#chartroom #club[data-screen] p{
+ display:block;font-size:var(--detail);line-height:1.2;background:var(--film);
+ padding:7px 9px;margin:0;border-bottom:1px solid var(--line);color:#283b50
+}
+#chartroom #club[data-screen] details{border:0;padding:0;margin:0;background:var(--film)}
+#chartroom #club[data-screen] summary{
+ display:flex;align-items:center;cursor:pointer;font:400 var(--row)/1 var(--unit-type);min-height:44px;padding:0 10px;
+ background:var(--film);list-style:none;border-bottom:1px solid var(--line);gap:8px
+}
+#chartroom #club[data-screen] summary::-webkit-details-marker{display:none}
+#chartroom #club[data-screen] summary:before{content:'+';width:14px}
+#chartroom #club[data-screen] details[open]>summary{background:var(--black);color:var(--film)}
+#chartroom #club[data-screen] details[open]>summary:before{content:'−'}
+#chartroom #club[data-screen] :is(summary,button,select,input,a):focus-visible{outline:2px solid #d69000;outline-offset:-3px}
+#chartroom #club[data-screen] label:focus-within{background:#ffe894}
+#chartroom #club[data-screen] :is(button:not(:disabled),summary):active{filter:brightness(.8)}
+
+/* Edisto tide predictions and local-time inputs share a single draft. */
+#chartroom #club[data-screen] #schedule{display:grid;min-width:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(143px,1fr) auto auto;min-height:100%}
+#tidePreview{display:grid;grid-template-rows:auto minmax(60px,1fr) 23px;min-width:0;background:#075594;color:white}
+#tidePreview svg{display:block;width:100%;height:100%;background:linear-gradient(#072d66,#096fba);fill:none;stroke:none}
+#tidePreview .tideReadings{display:grid;grid-template-columns:1fr 1fr;background:var(--black);gap:1px;border-bottom:1px solid #0b182b}
+#tidePreview .tideReadings span{
+ background:var(--label);color:var(--carbon);font:400 16px/1 var(--unit-type);padding:4px 7px;
+ display:flex;flex-direction:column;align-items:center;gap:2px
+}
+#chartroom #club #tidePreview .tideReadings b{color:#0d2034;font:400 30px/.96 var(--unit-type)}
+#chartroom #club[data-screen] #tidePreview small{display:inline;border:none;background:none;font-size:16px;padding:0}
+#tidePreview .tideHours{
+ display:flex;justify-content:space-between;align-items:center;background:#102a49;position:relative;
+ font:400 17px/1 var(--unit-type);padding:0 5px
+}
+#tidePreview .tideHours span:not(:first-child,:last-child){position:absolute;left:50%;transform:translateX(-50%)}
+#tidePreview .tideHours span:nth-child(2){left:25%;color:var(--signal)}
+#tidePreview .tideHours span:nth-child(4){left:75%}
+#chartroom #club[data-screen] #forecast{
+ padding:6px 9px;font:400 var(--detail)/1.13 var(--unit-type);text-align:center;
+ background:var(--lcd);white-space:pre-line;color:var(--carbon);
+ border-bottom:1px solid var(--line);border-radius:0;margin:0
+}
+#chartroom #club[data-screen] #dateSummary{background:var(--label);color:var(--carbon)}
+#chartroom #club[data-screen] #dateSummary:after{content:'EDIT';margin-left:auto;font-size:17px}
+#chartroom #club[data-screen] #now{width:100%}
+#chartroom #club[data-screen] #weatherHint{background:#ffe8a0;color:#2e240f}
+#chartroom #club[data-screen] #driftInfo{line-height:1.1}
+#chartroom #club[data-screen] #holdField[hidden]+#driftInfo{display:none}
+
+/* The crew screen uses the same fields and restart as the original UI. */
+#chartroom #club[data-screen=outfits] #dev > :not(#crewSettings),
+#chartroom #club[data-screen=outfits] #crewSettings > summary,
+#chartroom #club[data-screen=dev] :is(#crewSettings,#videoSettings),
+#chartroom #club[data-screen=graphics] #dev > :not(#videoSettings),
+#chartroom #club[data-screen=graphics] #videoSettings > summary{display:none}
+#chartroom #club[data-screen=graphics] #lookRows label{display:flex;gap:9px}
+#chartroom #club[data-screen=graphics] #lookRows label:has(:disabled){opacity:.6}
+#chartroom #club[data-screen=graphics] #lookRows :disabled{display:none}
+#chartroom #club[data-screen=graphics] #lookRows small{margin-left:auto;background:none;border:0;padding:0}
+
+/* Raw readings over the picture. Read only, and never in the way of a touch. */
+#game.unitStudy #hud #metrics{
+ left:max(8px,env(safe-area-inset-left));max-width:calc(100% - 100px);padding:3px 5px;border-radius:0;pointer-events:none;
+ background:#04121c59;color:#d9ffee;font:500 10px/1.3 ui-monospace,monospace;text-shadow:0 1px 1px #000,0 0 2px #000
+}
+#game.unitStudy #hud #metrics:empty,
+#game.unitStudy:has(#chartroom:not([hidden])) #hud #metrics{display:none}
+#chartroom #club #crewList{--pick:var(--signal);--ink:var(--carbon);--edge:var(--line)}
+#chartroom #club #crewList>div{font:400 var(--row)/1 var(--unit-type);background:var(--lcd)}
+#chartroom #club #crewList label{
+ display:flex;gap:5px;font:inherit;color:var(--carbon);border:0;border-left:1px solid var(--line);
+ padding:0;background:none
+}
+#chartroom #club #crewList label:has(:checked){background:var(--pick)}
+#chartroom #club #crewList label input[type=radio]{height:100%;width:100%;padding:0}
+/* Quick rig borrows the original driving and fishing editors. */
+#chartroom #club[data-screen=quick] #dev > :not(#quickBoat,#trailerRig,:has(#driving,#fishing)){display:none}
+#chartroom #club[data-screen=quick] #dev{display:flex;flex-direction:column;min-height:100%}
+#chartroom #club[data-screen=quick] #trailerRig{margin-top:auto}
+#chartroom #club[data-screen=quick] #quickBoat #quickHull{
+ border-left:18px solid var(--hull)
+}
+#chartroom #club[data-screen=quick] #rigSpecs{
+ display:flex;align-items:center;justify-content:space-between;background:#163957;color:#f4fbff;
+ padding:6px 8px;font:400 var(--detail)/1 var(--unit-type)
+}
+#chartroom #club[data-screen=quick] #rigSpecs:before{content:'MY BOAT';color:#85e4f9}
+#chartroom #club[data-screen=quick] #trailerRig{
+ order:4;width:100%;display:flex;align-items:center;justify-content:space-between;
+ flex-wrap:wrap;min-height:51px;text-align:left;background:var(--key)
+}
+#chartroom #club[data-screen=quick] #trailerRig small{padding:0;background:none;border:0;font-size:16px}
+#chartroom #club[data-screen=quick] details>summary{
+ min-height:44px;font-size:var(--row);background:#a3d8e9;color:var(--carbon)
+}
+
+#chartroom #club[data-screen=quick] #dev :is(#driving,#fishing){display:block}
+#chartroom #club[data-screen] #dev :is(#openHistory,#defaults){width:100%}
+#chartroom #club[data-screen] #buildTag{color:#314c69;font:inherit}
+#chartroom #club[data-screen] #dev .devFooter{
+ display:grid;gap:6px;text-align:center;padding:8px;margin:0;font-size:17px;line-height:1;color:#224567
+}
+#chartroom #club[data-screen] #videoSettings a{display:block;padding:10px 8px;font-size:var(--detail);color:#04456c}
+#chartroom #club[data-screen] #howTo>ol{display:none}
+#chartroom #club[data-screen] #howTo .keys{
+ display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1px;margin:0;
+ font:400 var(--detail)/1.12 var(--unit-type);color:var(--carbon);background:#8b9cab
+}
+#chartroom #club[data-screen] #howTo .keys span{padding:6px;background:var(--film);font:inherit;color:inherit}
+#chartroom #club[data-screen] #howTo .keys span:nth-child(even){background:var(--lcd);color:var(--carbon)}
+#chartroom #club[data-screen] #howTo p{background:var(--lcd);font-size:var(--row)}
+#chartroom #club[data-screen] #howTo :is(b,strong){font:inherit;color:#075491}
+#chartroom #club[data-screen] #restart{width:100%;margin:0;background:#ffe5a2}
+@media(min-aspect-ratio:13/10) and (min-width:540px){
+ #chartroom .readout[data-screen]{--row:clamp(18px,2.6vw,23px);--detail:clamp(16px,2.2vw,20px)}
+ #chartroom #club[data-screen] #schedule{
+  grid-template-columns:42% minmax(0,1fr);grid-template-rows:minmax(130px,1fr) auto;
+  grid-template-areas:'chart form' 'forecast form';min-height:100%
+ }
+ #chartroom #club[data-screen] #conditions{grid-area:form;border-left:1px solid var(--line)}
+ #chartroom #club[data-screen] #tidePreview{grid-area:chart;grid-template-rows:auto minmax(72px,1fr) 23px}
+ #chartroom #club[data-screen] #forecast{grid-area:forecast;font-size:clamp(16px,2.15vw,20px)}
+ #chartroom #club[data-screen=quick] #dev{
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto
+ }
+ #chartroom #club[data-screen=quick] #quickBoat{grid-area:1/1/3/2;border-right:1px solid var(--line)}
+ #chartroom #club[data-screen=quick] #trailerRig{grid-area:3/1}
+ #chartroom #club[data-screen=quick] details:has(#driving){grid-area:1/2}
+ #chartroom #club[data-screen=quick] details:has(#fishing){grid-area:2/2/4/3}
+}
+/* Modal forms use native focus and dismissal inside the same glass. */
+#game :is(#feedbackPanel,#screenGuide,#historyPanel,#tripConfirm,#missionBoard).deviceDialog{
+ position:fixed;inset:auto;top:var(--lcd-y);left:var(--lcd-x);width:var(--lcd-w);height:var(--lcd-h);
+ max-width:none;max-height:var(--lcd-h);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+ font:400 clamp(19px,4.8vw,22px)/1.16 var(--unit-type);font-synthesis:none;letter-spacing:0;
+ padding:0;margin:0;border:0;border-radius:0;background:var(--glass),var(--film);color:var(--carbon);
+ box-shadow:inset 0 0 14px #0f3c5220;backdrop-filter:none;-webkit-backdrop-filter:none;text-shadow:none;touch-action:pan-y
+}
+#game dialog.deviceDialog::backdrop{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+#game dialog.deviceDialog>.eyebrow{display:none}
+#game dialog.deviceDialog h2,#game #tripConfirm.deviceDialog h2{
+ font:400 24px/44px var(--unit-type);min-height:45px;color:var(--carbon);
+ text-transform:none;letter-spacing:0;padding:0 9px;margin:0;text-align:left;
+ background:var(--sky);border-bottom:1px solid var(--carbon);text-shadow:none
+}
+#game dialog.deviceDialog :is(button,select,input,textarea),#game #tripConfirm.deviceDialog button{
+ border:1px solid #1d465a;box-sizing:border-box;border-radius:0;
+ font:400 20px/1 var(--unit-type);color:var(--carbon);min-height:44px;padding:4px 7px;
+ box-shadow:inset 1px 1px white,inset -1px -2px #6b8eaa;background:var(--sky);
+ letter-spacing:0;vertical-align:middle;text-transform:none;text-shadow:none
+}
+#game dialog.deviceDialog:not(#tripConfirm)>.dismiss{
+ display:block;position:absolute;top:0;right:0;margin:0;width:58px;height:45px;
+ color:var(--carbon);font-size:26px;line-height:1;background:var(--key);border:0;border-left:1px solid var(--carbon)
+}
+#game dialog.deviceDialog :is(button:active,button[aria-pressed=true]){background:var(--carbon);color:var(--film)}
+#game dialog.deviceDialog :is(p,small,label,li,summary,span,dt,dd,strong,div){
+ font:inherit;color:inherit;letter-spacing:0;text-shadow:none
+}
+#game dialog.deviceDialog :is(p,li){margin:6px 0}
+#game dialog.deviceDialog :is(button,select,input,textarea):focus-visible{
+ outline:2px solid #d68500;outline-offset:-3px
+}
+#game dialog.deviceDialog :is(input[type=checkbox],input[type=radio]){
+ height:21px;width:21px;min-height:0;accent-color:#133458
+}
+#game #feedbackPanel.deviceDialog #noteForm{display:grid;gap:6px;padding:8px;margin:0}
+#game #feedbackPanel.deviceDialog fieldset{display:flex;gap:2px;padding:0;border:0;margin:0}
+#game #feedbackPanel.deviceDialog fieldset label{
+ flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;
+ border:1px solid var(--carbon);background:var(--sky);border-radius:0;padding:3px;
+ font:400 19px/1 var(--unit-type)
+}
+#game #feedbackPanel.deviceDialog fieldset label:has(input:checked){background:var(--carbon);color:var(--film)}
+#game #feedbackPanel.deviceDialog fieldset input{position:absolute;opacity:0;width:1px;height:1px}
+#game #feedbackPanel.deviceDialog fieldset label:focus-within{outline:2px solid #d68500;outline-offset:-3px}
+#game #feedbackPanel.deviceDialog .noteHeading{display:flex;justify-content:space-between;align-items:center}
+#game #feedbackPanel.deviceDialog :is(#characters,#privacy,#tripDetails,#noteStatus){
+ background:none;font:400 17px/1.1 var(--unit-type);color:#2c4351;margin:0
+}
+#game #feedbackPanel.deviceDialog #note{
+ padding:8px;background:#f4fbff;box-shadow:inset 1px 1px 4px #06345950;color:#06152b;width:100%;
+ font:400 20px/1.2 var(--unit-type);resize:none
+}
+#game #feedbackPanel.deviceDialog #note::placeholder{color:#47657b}
+#game #feedbackPanel.deviceDialog .contextOption{display:flex;gap:8px;min-height:36px;align-items:center}
+#game #feedbackPanel.deviceDialog .send{background:var(--key);margin:0}
+#game #feedbackPanel.deviceDialog .send:disabled{opacity:.65}
+#game #historyPanel.deviceDialog :is(.historyPick,.logButtons,#logOptions){
+ display:flex;align-items:center;justify-content:space-between;gap:4px;padding:6px;margin:0;flex-wrap:wrap
+}
+#game #historyPanel.deviceDialog :is(#logContent,#storageNote,#noReports){
+ padding:7px;display:block;font:400 18px/1.13 var(--unit-type);color:var(--carbon)
+}
+#game #historyPanel.deviceDialog #sessionPick{min-width:0;flex:1}
+#game #historyPanel.deviceDialog :is(.sessionHead,.eventTitle,#sessionStats,#logMeasures,#lastIncident){
+ color:var(--carbon);background:var(--sky);margin:5px 0;padding:6px;border-radius:0
+}
+#game #historyPanel.deviceDialog #logTimeline :is(li,span,strong,time){color:var(--carbon);background:none}
+#game #historyPanel.deviceDialog #logTimeline li{border-bottom:1px solid #849bab;padding:6px 1px}
+#game #tripConfirm.deviceDialog{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;align-items:stretch}
+#game #tripConfirm.deviceDialog :is(#tripQuestion,#tripLoss){grid-column:1/-1}
+#game #tripConfirm.deviceDialog #tripLoss{margin:auto;padding:12px;text-align:left;font:400 clamp(21px,5.6vw,28px)/1.18 var(--unit-type);color:var(--carbon)}
+#game #tripConfirm.deviceDialog button{margin:0;position:static;min-height:48px;width:100%;background:var(--sky);color:var(--carbon)}
+#game #tripConfirm.deviceDialog #discardTrip{background:#ffe1a4}
+#game #screenGuide.deviceDialog :is(#safariSteps,#noFullscreen){padding:10px 12px}
+#game #screenGuide.deviceDialog #clearHere{width:100%;margin:0}
+
+/* The log reads only the trip inventory. The field guide shares the
+   same detail window and has its own scrollable index. */
+#chartroom #club[data-screen=cooler] .scrollPanel{overflow:hidden}
+#chartroom #club[data-screen=cooler] #catchLog{
+ display:grid;height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:53px auto 45px minmax(0,1fr);
+ grid-template-areas:'stats' 'card' 'tabs' 'list'
+}
+#catchLog .catchStats{grid-area:stats;display:grid;grid-template-columns:repeat(3,1fr)}
+#catchLog .catchStats span{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+ background:var(--label);font:400 16px/1 var(--unit-type);border-right:1px solid var(--line);border-bottom:1px solid var(--line)
+}
+#chartroom #club #catchLog .catchStats b{color:var(--carbon);font:400 25px/1 var(--unit-type)}
+#catchLog .specimen{
+ display:flex;align-items:center;grid-area:card;gap:6px;color:white;
+ min-height:138px;padding:10px 7px;background-color:#0c426d;
+ background-image:linear-gradient(#77cfff1c 1px,transparent 1px),linear-gradient(90deg,#77cfff1c 1px,transparent 1px),linear-gradient(#145885,#09294d);
+ background-size:18px 18px,18px 18px,100% 100%
+}
+#catchLog canvas{image-rendering:pixelated;aspect-ratio:52/30}
+#catchLog .specimen canvas{width:38%;flex:none;filter:drop-shadow(2px 3px 0 #041729aa)}
+#catchLog .specimen div{display:grid;gap:3px;font:400 var(--detail)/1.06 var(--unit-type)}
+#catchLog .specimen strong{font:400 var(--row)/1 var(--unit-type);color:var(--signal)}
+#catchLog .specimen em{font-style:normal;color:#8ffde0}
+#catchLog .catchTabs{grid-area:tabs;display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+#chartroom #club #catchLog .catchTabs button{background:var(--key)}
+#chartroom #club #catchLog :is(.catchRows,.catchTabs) button[aria-pressed=true]{color:#fff9d8;background:var(--black);box-shadow:none}
+#catchLog .catchRows{grid-area:list;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#chartroom #club #catchLog .catchRows button{
+ display:grid;grid-template-columns:50px 1fr auto auto;width:100%;min-height:48px;gap:6px;align-items:center;
+ text-align:left;padding:4px 8px;border:0;border-bottom:1px solid var(--line);box-shadow:none;background:var(--film)
+}
+#catchLog .catchRows canvas{width:50px}
+#chartroom #club #catchLog .catchRows small{padding:0;color:inherit;font:400 16px/1 var(--unit-type);background:none;border:0}
+#chartroom #club #catchLog .catchRows b{color:inherit;font:inherit}
+#catchLog .catchRows>div{display:grid;align-content:center;text-align:center;gap:7px;height:100%;padding:14px;color:var(--sea);font:400 var(--detail)/1.14 var(--unit-type)}
+#catchLog .catchRows>div strong{font:400 var(--row)/1 var(--unit-type);color:var(--carbon)}
+@media(min-aspect-ratio:13/10) and (min-width:540px){
+ #chartroom #club[data-screen=cooler] #catchLog{
+  grid-template-columns:46% 54%;grid-template-rows:48px minmax(0,1fr);
+  grid-template-areas:'stats tabs' 'card list'
+ }
+ #catchLog .specimen{flex-direction:column;justify-content:center;text-align:center;min-height:0;padding:6px;overflow:auto}
+ #catchLog .specimen canvas{width:clamp(96px,40dvh,74%);max-height:52%;object-fit:contain}
+ #catchLog .specimen div{font-size:clamp(15px,2.35vw,21px)}
+}
+@media(max-height:410px) and (orientation:landscape){
+ #catchLog .specimen canvas{max-height:40%;width:48%}
+ #catchLog .catchStats span{font-size:14px}
+}

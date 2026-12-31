@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "courses": [
+    {
+      "id": "trial-edisto-pots",
+      "title": "Crab Pot Slalom",
+      "place": "South Edisto River",
+      "kind": "slalom",
+      "count": 8,
+      "passFirst": "right",
+      "laneM": [3, 22],
+      "start": [-1125, -1878],
+      "finish": [-1765, -2755],
+      "finishRadiusM": 30
+    },
+    {
+      "id": "trial-sound-beans",
+      "title": "Bean Run",
+      "place": "St. Helena Sound",
+      "kind": "beans",
+      "pickupRadiusM": 7,
+      "start": [-1139, 3960],
+      "cans": [
+        [-1260, 3972, "Original"],
+        [-1410, 4006, "Chilee"],
+        [-1560, 4004, "Baked"],
+        [-1710, 3970, "Carolina Gold"],
+        [-1860, 3952, "Ghost Pepper"]
+      ],
+      "finish": [-2000, 3960],
+      "finishRadiusM": 30
+    },
+    {
+      "id": "trial-return",
+      "title": "Beat the Bend",
+      "place": "Ashepoo River",
+      "kind": "sprint",
+      "limitSec": 52,
+      "start": [-5882, -3887],
+      "guides": [[-5544, -3848], [-5414, -3984]],
+      "finish": [-5323, -4173],
+      "finishRadiusM": 30
+    }
+  ]
+}

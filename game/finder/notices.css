@@ -1,0 +1,100 @@
+/* One row for a control that needs a response, one for short feedback.
+   Flow keeps the camera and the wheel free of absolute-positioned cards. */
+#game #hud #helmMessages{
+ position:absolute;top:calc(var(--foot) + 57px);left:0;right:0;
+ display:flex;flex-direction:column;align-items:center;gap:5px;
+ pointer-events:none;z-index:2;
+ --measure:min(440px,100% - 24px);
+}
+#game #hud #helmMessages :is(#pilotStatus,#aidCard,#toast,#callCaption){
+ position:relative;inset:auto;transform:none;margin:0;max-width:var(--measure);
+ width:fit-content;white-space:normal;overflow-wrap:anywhere;
+}
+#game #hud #helmMessages :is(#pilotStatus,#aidCard){
+ min-height:44px;pointer-events:auto;
+}
+#game #hud #helmMessages #pilotStatus{
+ text-align:center;border-radius:4px;font:400 19px/1 var(--unit-type);
+ color:#bcffed;border:1px solid #c5fffa70;background:#061b2eeb;text-transform:none
+}
+#game #hud #helmMessages :is(#toast,#callCaption),
+#game #fieldCamera #photoNote,#game #radioCard #radioNotice{
+ --signal:#8edcce;
+ font:400 clamp(19px,2.1vw,22px)/1.06 var(--unit-type);
+ color:#fffbee;letter-spacing:0;text-shadow:1px 2px #020d16;
+ background:#0d284ee8;border:0;border-left:3px solid var(--signal);
+ border-radius:2px;box-shadow:0 2px #02091475;
+ padding:5px 11px 6px;text-wrap:balance;text-align:center;
+ text-transform:none;pointer-events:none;transition:none
+}
+/* Rescue uses a fixed offset on the classic helm. On the sounder the
+   rescue card is already a row above these messages. */
+#game.slimHelm:not(.liveChart) #hud #helmMessages:has(#aidCard:not([hidden])) #toast{top:auto}
+#game #hud #helmMessages #toast[data-kind=view]{border:0;background:#061928be}
+#game #hud #helmMessages #toast[data-kind=result]{color:#a6ffdd}
+#game #hud #helmMessages #toast:is([data-kind=idle],[data-kind=damage]){color:#c4ece1;font-size:17px}
+#game #hud #helmMessages #toast:is([data-kind=prompt],[data-kind=radio],[data-kind=warning],[data-kind=slow],[data-kind=pot],[data-kind=mud]),
+#game #fieldCamera #photoNote[data-kind=warning],#game #radioCard #radioNotice{
+ --signal:#ffb947;color:#ffe1a1
+}
+#game #hud #helmMessages #toast[data-kind=chase]{--signal:#619cff;color:#c3e5ff;font-variant-numeric:tabular-nums}
+#game #hud #helmMessages #callCaption{
+ --signal:#ffe283;font:600 clamp(15px,1.5vw,18px)/1.28 Arial,sans-serif
+}
+#game #hud #helmMessages #toast .scaleTicket{
+ background:none;box-shadow:none;color:#fffbee;padding:0;font:inherit;text-align:center
+}
+#game #hud #helmMessages #toast .scaleTicket b{
+ border:0;color:#a6ffdd;margin:0 0 3px;padding:0;font:inherit;text-transform:none
+}
+#game #hud :is(#towCall,#incoming){border-radius:3px;background:#081c2eeb}
+#game #hud #towCall strong{font:400 21px/1.1 var(--unit-type);text-transform:none}
+#game #hud #towCall button{border-radius:3px}
+#game #hud #incoming.working{font:400 17px/1 var(--unit-type)}
+/* Keep the empty live regions mounted without reserving an extra row. */
+#game #hud #helmMessages :is(#toast:not(.visible),#callCaption:has(#callWords:empty)){
+ position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0
+}
+#game.clean #hud #helmMessages,
+#game #hud #helmMessages:has(#callWords:not(:empty)) #toast:is([data-kind=idle],[data-kind=damage]),
+#game.liveChart #hud #helmMessages{display:none}
+#game #fieldCamera #photoNote{max-width:min(92vw,420px)}
+@media(any-pointer:coarse),(max-width:600px){
+ #game #hud #helmMessages{top:60px}
+ #game #hud:has(#incoming:not([hidden])) #helmMessages{top:92px}
+}
+@media(max-height:480px){
+ #game #hud #helmMessages{top:54px;gap:3px;--measure:min(75%,460px)}
+ #game #hud #helmMessages :is(#toast,#callCaption){padding-block:3px}
+}
+@media(orientation:landscape) and (max-height:480px){
+ /* Keep the center of a crew close-up clear of routine labels. */
+ #game:has(#crew[aria-pressed="true"]) #hud #helmMessages #toast:is([data-kind=view],[data-kind=info],[data-kind=idle],[data-kind=slow],[data-kind=damage]){
+  --inset:max(10px,env(safe-area-inset-left));
+  align-self:flex-start;margin-left:var(--inset);max-width:calc(38% - var(--inset))
+ }
+}
+@media(prefers-contrast:more){
+ #game #hud #helmMessages :is(#toast,#callCaption),
+ #game #fieldCamera #photoNote,#game #radioCard #radioNotice{background:#020c16;color:white;text-shadow:none}
+}
+
+/* Active calls stay interactive. A long callsign
+   wraps within its own column without moving the buttons off screen. */
+#game #hud #helmMessages #aidCard{
+ background:#081c2ef2;border:0;border-left:3px solid var(--signal,#82caff);
+ border-radius:3px;box-shadow:0 2px #04142680;text-shadow:1px 1px #020d16
+}
+#game #hud #helmMessages :is(#aidTitle,#aidDetail){
+ max-width:none;white-space:normal;overflow-wrap:anywhere;text-transform:none
+}
+#game #hud #helmMessages #aidDetail{
+ font:400 20px/1 var(--unit-type);letter-spacing:0
+}
+#game #hud #helmMessages #aidTitle{
+ font:700 12px/1.2 Arial,sans-serif;letter-spacing:.02em
+}
+#game #hud #helmMessages #aidAction{
+ background:#ffdf91;color:#0a1e31;border-radius:3px;font:400 19px/1 var(--unit-type);padding-inline:9px
+}
+#game #hud #helmMessages #aidCancel{margin-left:0}

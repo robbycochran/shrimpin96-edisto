@@ -1,0 +1,180 @@
+/* Character shapes transcribed on the reference menu's 10 + 2 dot grid. */
+@font-face{font-family:'Basin Panel';src:url(panel.woff2) format('woff2');font-display:swap}
+#game.unitStudy{
+ --unit-type:'Basin Panel',monospace;--carbon:#0b1120;--film:#f9f6f6;--sky:#c4e3f0;--key:#62d5f4;
+ --edge:linear-gradient(155deg,#81838e,#4d5062 29%,#393c4d 61%,#272835 91%);
+ --rim:inset 0 1px #cdd5e5,inset 2px 2px 3px #acaebc80,inset -2px -3px 3px #14151e,
+  0 1px 0 1px #0c1018,0 5px 5px #0007,0 15px 36px #040b11a1;
+ --glass:repeating-linear-gradient(to bottom,#07163d13 0 1px,transparent 1px 3px),
+  radial-gradient(ellipse at 40% 38%,transparent 30%,#10536716 85%,#0b2f4e29),
+  linear-gradient(134deg,#d6fffa12 1%,#ffe7b008 54%,#99f7fd0a 80%);
+ --glare:linear-gradient(112deg,transparent 13%,#ecfcff07 29%,#f1ffff1f 32%,#fffee718 39%,#edffff07 39.4%,transparent 47%),
+  linear-gradient(177deg,transparent 25%,#8cffe60a 48%,#5addfa08 50%,transparent 69%)
+}
+/* The glass is isolated from the game, the hard case and all input hit areas. */
+#game.unitStudy :is(.readout,#chartroom:not(.framed))::after,#game.unitStudy #portUnit .lens:after{
+ content:'';position:absolute;inset:0;pointer-events:none;z-index:5;
+ background:var(--glass);box-shadow:inset 0 1px 9px #07162d73,inset 0 0 17px #c4ffff29;mix-blend-mode:normal
+}
+#game.unitStudy :is(.readout,#chartroom:not(.framed))::before{
+ content:'';position:absolute;pointer-events:none;z-index:6;inset:-15% -23%;
+ background:var(--glare);transform:translateX(9%)
+}
+@media(prefers-reduced-motion:no-preference){
+ #game.unitStudy :is(.readout,#chartroom:not(.framed))::before{animation:reflectedSky 11s ease-in-out infinite alternate}
+ #game.unitStudy #hud{transition:opacity .18s ease-in}
+}
+@keyframes reflectedSky{
+ 0%{transform:translate3d(-11%,-8%,0);opacity:.59}
+ 54%{opacity:1}
+ 100%{transform:translate3d(16%,8%,0);opacity:.71}
+}
+#game.unitStudy #portUnit .lens{background:var(--sky)}
+#game.unitStudy #portUnit :is(.mini canvas,.numbers){filter:none;color:var(--carbon)}
+#game.unitStudy #portUnit strong{background:var(--key);color:var(--carbon);font:400 max(10px,4.2 * var(--u))/1 var(--unit-type)}
+#game.paired #chartroom .instrument{
+ display:block;width:min(387px,96vw);max-width:100%;max-height:100%;overflow:auto;
+ padding:clamp(10px,3.6vw,16px);border:1px solid #292b3e;border-radius:15px;
+ box-shadow:var(--rim);background:var(--edge);scrollbar-width:thin;transform-origin:center
+}
+#game.unitStudy .readout{
+ position:relative;background:var(--film);color:var(--carbon);
+ box-shadow:0 0 0 3px #14151d,0 2px 1px 3px #999cad,0 0 12px #7adfff6b;overflow:hidden;border-radius:2px;
+ border:1px solid var(--carbon);font:400 24px/1 var(--unit-type);font-synthesis:none
+}
+.machineTitle{display:flex;justify-content:space-between;align-items:center;gap:7px;background:var(--sky);border-bottom:1px solid var(--carbon)}
+.reading{display:grid;grid-template-rows:auto 1fr;text-align:center}
+.reading strong{background:var(--key);font:400 19px/1 var(--unit-type);padding:1px;text-transform:uppercase;border-bottom:1px solid #0b2240}
+.reading+.reading{border-top:1px solid var(--carbon)}
+.reading>div{padding:2px 0 3px;font:400 clamp(42px,6vh,54px)/.85 var(--unit-type);align-self:center}
+.reading b{display:inline-block;font-weight:400;transform:scaleX(1.16);margin-right:9px}
+.reading sup{font-size:18px;vertical-align:top;line-height:1.8}
+#game.unitStudy #chartroom.unitOut[hidden]{display:block!important}
+#game.unitStudy .unitOut,#game.unitStudy .unitOut *{pointer-events:none!important}
+#game.unitStudy #tripConfirm{font:400 25px/1.1 var(--unit-type);background:var(--film);color:var(--carbon);box-shadow:var(--rim);border:6px solid #333544}
+#game.unitStudy #tripConfirm button{font:400 24px var(--unit-type)}
+#game.unitStudy #tripConfirm .dismiss{background:var(--carbon);color:var(--film)}
+#game.unitStudy #tripConfirm #discardTrip{background:none;border:2px solid var(--carbon);color:var(--carbon)}
+#echoFull{display:block;width:100%;height:100%;image-rendering:pixelated}
+/* A single enclosure and glass footprint for both pages of the instrument. */
+#game.paired {
+ --case-w:min(400px,96vw);--case-h:min(684px,100%);
+ --case-pad:clamp(10px,3.6vw,16px);--readings:clamp(90px,calc(40dvh - 141px),144px);
+ --page-title:28px
+}
+#game.paired #chartroom{
+ inset:0;width:auto;height:auto;place-items:center;justify-content:center;
+ padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))
+}
+#game.paired #chartroom{background:linear-gradient(#264458,#11212e);overflow:clip;display:grid;grid-template-columns:100%;grid-template-rows:100%}
+#game.paired #chartroom.unitOut[hidden]{display:grid!important}
+#game.paired #chartroom[hidden]:not(.unitOut){display:none}
+#game.paired #chartBehind{
+ position:absolute;inset:-2%;width:104%;height:104%;filter:blur(2.5px) brightness(.62);pointer-events:none
+}
+#game.paired #chartroom .instrument{
+ position:relative;width:var(--case-w);height:var(--case-h);padding:var(--case-pad);
+ box-sizing:border-box;max-width:100%;min-width:0;max-height:100%;overflow:visible;
+}
+#game.paired .instrument .readout{
+ overflow:clip;
+ display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr);height:100%;box-sizing:border-box
+}
+#game.paired .machineTitle strong{min-width:70px;text-align:center}
+#game.paired #chartroom .place{min-width:0;overflow:hidden;padding-left:9px}
+#game.paired #chartroom #waterway{
+ display:block;font:400 24px/1 var(--unit-type);color:inherit;letter-spacing:0;white-space:nowrap;
+ text-align:left;text-overflow:ellipsis;overflow:hidden;text-transform:none;text-shadow:none;margin:0
+}
+#game.paired #plotGrid{
+ display:grid;grid-template-columns:56% 44%;min-height:0;min-width:0
+}
+#game.paired #plotGrid{
+ grid-template-rows:var(--readings) var(--page-title) minmax(0,1fr) auto auto;
+ grid-template-areas:'echo data' 'strip strip' 'map map' 'keys keys' 'route route'
+}
+#game.paired .soundings{
+ grid-area:data;background:var(--sky);border-bottom:1px solid var(--carbon);
+ display:grid;grid-template-rows:1fr 1fr;min-height:0
+}
+#game.paired #echoPane{grid-area:echo;display:block;min-width:0;min-height:0;border:solid var(--carbon);border-width:0 1px 1px 0;background:#073578}
+#game.paired #chartroom :is(.chartReadout,#chartNote){display:none}
+#game.paired #chartroom .plotStrip{
+ grid-area:strip;display:flex;align-items:center;justify-content:space-between;gap:3px;padding:0 6px;min-width:0;
+ border-bottom:1px solid var(--carbon);color:var(--carbon);background:#e3e0de
+}
+#game.paired #chartroom :is(#fix,#track,.orientation){
+ display:block;font:400 clamp(16px,4.4vw,19px)/1 var(--unit-type);color:var(--carbon);letter-spacing:0;
+ white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-shadow:none
+}
+#game.paired #chartroom .orientation{color:#00547d}
+#game.paired #plotWell{grid-area:map;position:relative;isolation:isolate;overflow:clip;min-width:0;min-height:0;background:#11101a}
+#game.paired #plotWell #view{
+ inset:auto;top:50%;left:50%;width:100vw;height:100vh;height:100dvh;
+ transform:translate(-50%,-50%);pointer-events:none
+}
+#game.paired #plotWell #region{z-index:1}
+#game.paired #chartroom :is(#chartTools,#routeBar){
+ position:static;display:grid;width:auto;max-width:none;align-items:stretch;min-width:0;gap:2px;
+ padding:2px;background:var(--key);border:0;border-top:1px solid var(--carbon);border-radius:0;
+ box-shadow:none;transform:none
+}
+#game.paired #chartroom #chartTools{grid-area:keys;grid-template-columns:repeat(5,minmax(0,1fr))}
+#game.paired #chartroom #routeBar{grid-area:route;grid-template-columns:minmax(0,1fr) auto auto}
+#game.paired #chartroom #routeBar[hidden]{display:none}
+#game.paired #chartroom :is(#chartTools,#routeBar) button{
+ width:100%;min-width:44px;height:auto;min-height:44px;padding:0 4px;margin:0;box-sizing:border-box;
+ border:1px solid #183e52;border-radius:0;box-shadow:inset 1px 1px #f3ffff,inset -1px -2px #84aac0;
+ background:var(--sky);font:400 clamp(18px,5.3vw,23px)/.93 var(--unit-type);
+ text-transform:none;color:var(--carbon);text-shadow:none;backdrop-filter:none;white-space:pre-line
+}
+#game.paired #chartroom #routeBar button{padding:0 8px;white-space:nowrap}
+#game.paired #chartroom #chartTools #chartClose,
+#game.paired #chartroom :is(#chartTools,#routeBar) button:is(:active,:focus-visible){
+ background:#0b101e;color:white;box-shadow:none
+}
+#game.paired #chartroom #routeBar label{
+ display:grid;gap:0;grid-template-columns:minmax(0,1fr);grid-column:auto;min-width:0;max-width:none;width:auto;
+ background:var(--film);position:relative
+}
+#game.paired #chartroom #routeBar label::after{
+ content:'';position:absolute;right:9px;bottom:11px;transform:rotate(45deg);height:6px;width:6px;
+ border:solid var(--carbon);border-width:0 2px 2px 0;pointer-events:none
+}
+#game.paired #chartroom #routeHint{
+ grid-area:1/1;align-self:start;pointer-events:none;max-width:none;font:400 16px/1 var(--unit-type);color:#234360;
+ overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:2px 5px
+}
+#game.paired #chartroom #destination{
+ appearance:none;-webkit-appearance:none;grid-area:1/1;width:100%;min-width:0;height:44px;padding:15px 20px 0 5px;
+ background:transparent;border-radius:0;font:400 clamp(19px,5vw,24px)/1 var(--unit-type);color:var(--carbon);text-overflow:ellipsis
+}
+@media(max-width:359px),(max-height:670px){
+ #game.paired{--page-title:22px}
+ #game.paired .instrument .reading>div{font-size:32px;padding:0}
+ #game.paired .instrument .reading strong{font-size:16px;padding:0}
+ #game.paired #chartroom #waterway{font-size:20px}
+ #game.paired #chartroom #routeBar button{padding:0 5px}
+}
+@media(min-aspect-ratio:13/10) and (min-width:540px){
+ #game.paired{--case-w:min(918px,96vw);--case-h:min(548px,100%);--stack:36%}
+ #game.paired #plotGrid{
+  grid-template-columns:var(--stack) minmax(0,1fr) clamp(70px,9vw,100px);
+  grid-template-rows:var(--page-title) minmax(0,1fr) auto auto;
+  grid-template-areas:'echo strip keys' 'echo map keys' 'route map keys' 'data map keys'
+ }
+ #game.paired .soundings{
+  grid-template-columns:1fr 1fr;grid-template-rows:auto;border:solid var(--carbon);border-width:1px 1px 0 0
+ }
+ #game.paired #chartroom #chartTools{
+  grid-template-columns:1fr;grid-template-rows:repeat(5,minmax(44px,1fr));border-top:none;border-left:1px solid var(--carbon)
+ }
+ #game.paired #chartroom #routeBar{border-top:none;grid-template-columns:1fr 1fr;border-right:1px solid var(--carbon)}
+ #game.paired #chartroom #routeBar label{grid-column:1/-1}
+ #game.paired #chartroom #routeBar button{font-size:clamp(18px,2.6vw,24px);padding:0 2px}
+ #game.paired #chartroom :is(#fix,#track,.orientation){font-size:clamp(16px,1.8vw,20px)}
+}
+@media(max-height:560px) and (min-aspect-ratio:13/10) and (min-width:540px){
+ #game.paired{--case-pad:10px;--stack:33%;--case-w:min(902px,97vw);--case-h:min(403px,100%)}
+ #game.paired #chartroom #chartTools button{font-size:clamp(19px,2.7vw,24px)}
+}

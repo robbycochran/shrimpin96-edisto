@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b202a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <base href="../">
+  <title>Big Bay Creek · Shrimpin’ ’96</title>
+  <link rel="icon" href="captain.svg">
+  <link rel="apple-touch-icon" href="dock-180.png">
+  <link rel="stylesheet" href="gpu/look.css">
+  <script type="importmap">
+    {"imports":{"three":"./node_modules/three/build/three.webgpu.js","three/webgpu":"./node_modules/three/build/three.webgpu.js","three/tsl":"./node_modules/three/build/three.tsl.js","three/addons/":"./node_modules/three/examples/jsm/"}}
+  </script>
+  <link rel="modulepreload" href="gpu/lab.js">
+</head>
+<body>
+<main>
+  <header>
+    <div><a class="home" href="./">‹ Full game</a><h1>Big Bay Creek</h1></div>
+    <div id="status" role="status">Fitting out the boat…</div>
+  </header>
+  <div id="help">The test can take longer to download the first time. You can keep waiting, <a href="gpu/">retry</a> or <a href="./">play the full game</a>.</div>
+  <div id="box">
+    <canvas id="creek" aria-label="Montauk beside the dock. Drag across the water to orbit."></canvas>
+    <div id="warn" hidden><p id="message"></p><a href="gpu/?api=f">Try WebGL 2</a> · <a id="retry" href="gpu/">Retry</a> · <a href="./">Full game</a></div>
+    <div class="view"><button id="drive" disabled>Drive</button><button id="orbit">Play</button><button id="home">Reset</button></div>
+    <small id="metric"></small>
+    <div id="helm" hidden>
+      <div class="ride-nav">
+        <button id="views">‹ Views</button>
+        <span id="engine"></span>
+        <button id="seat">Helm</button><button id="restart">Reset</button>
+      </div>
+      <div class="keys" aria-label="Boat controls">
+        <button data-steer="left" aria-label="Turn left">‹</button>
+        <button data-steer="right" aria-label="Turn right">›</button>
+        <strong id="speed">0 kn</strong>
+        <button data-steer="rev">Rev</button>
+        <button data-steer="fwd">Fwd</button>
+      </div>
+    </div>
+  </div>
+  <section aria-label="Creek comparison">
+    <nav aria-label="Renderer">
+      <a id="g" href="gpu/?api=g">WebGPU</a><a id="f" href="gpu/?api=f">WebGL 2</a>
+    </nav>
+    <div id="moments" role="group" aria-label="Light">
+      <button value="dawn">Dawn</button><button value="early">Morning</button><button value="night">Night</button>
+    </div>
+    <div id="places" role="group" aria-label="Camera">
+      <button value="stern">Stern</button><button value="rail">Rail</button><button value="helm">Helm</button>
+    </div>
+    <div id="effect" role="group" aria-label="Light effect">
+      <button value="plain">Base</button><button value="air">Mist</button><button value="ao">Contact</button>
+    </div>
+  </section>
+  <nav class="rigs" aria-label="Boat">
+    <a href="gpu/?rig=single" data-rig="single">150 hp</a>
+    <a href="gpu/?rig=open" data-rig="open">Open deck</a>
+    <a href="gpu/?rig=four" data-rig="four">4 × 400 hp</a>
+  </nav>
+  <p id="caption">Drag across the water to orbit. Switch renderers for the same shot.</p>
+  <details id="measure"><summary>Test this view</summary>
+    <div class="bench"><p>One 8-second pass at the current size. Use the same light, effect and camera for both renderers. Results stay on this device.</p>
+      <button id="time" disabled>Run test</button></div>
+    <div id="results" aria-live="polite"></div>
+  </details>
+  <details id="report"><summary>Renderer details</summary><p id="diag">Waiting for the first frame.</p></details>
+  <footer>Practice on a short creek. Drive with W A S D or the arrows, switch views with C and reset with R.  WebGL 2 here uses Three’s fallback. The <a href="./">full game</a> uses its original renderer.</footer>
+</main>
+<script type="module" src="gpu/boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+/* The hand mic is one render. The grille and the ribbed talk switch
+   have separate, stationary targets, even when a thumb slides away. */
+#game.slimHelm #hud{--mic-edge:clamp(2px,50cqw - 158px,8px)}
+#game.slimHelm #hud .airwaves:has(.handset){
+ right:var(--mic-edge);flex-direction:row-reverse;--grille:54px;--shift:12px;top:calc(var(--foot) - 5px);height:58px;
+ background:none;box-shadow:none;gap:0
+}
+#game.slimHelm #hud .airwaves #radio.handset,
+#game.slimHelm #hud .airwaves #mic{
+ position:relative;inset:auto;display:block;width:var(--grille);height:58px;
+ border:0;border-radius:4px;box-shadow:none;padding:0;background:transparent;
+ color:#fff;backdrop-filter:none;transform:none;filter:none;touch-action:none
+}
+#game.slimHelm #hud .airwaves #mic{width:44px}
+#game.slimHelm #hud .airwaves #mic>*,
+#game.slimHelm #hud .airwaves #mic:before{display:none}
+#game.slimHelm #hud #radio.handset:before{
+ content:'';position:absolute;right:calc(-1 * var(--shift));top:-3px;
+ width:112px;height:96px;background:url(hand-mic.webp) center/contain no-repeat;
+ pointer-events:none;filter:drop-shadow(1px 3px 2px #07101c82)
+}
+#game.slimHelm #hud #radio.handset:after{
+ content:'';position:absolute;top:3px;right:calc(54px - var(--shift));width:6px;height:5px;
+ border-radius:3px;background:#181c19;box-shadow:0 1px 1px #aaa8,0 -1px 1px #000,inset 0 1px #000;
+ pointer-events:none
+}
+#game.slimHelm #hud #radio.handset[data-signal=rx]:after{
+ background:#c8ffd7;box-shadow:0 0 2px 1px #01ff82,0 0 9px 3px #1fff7ac9
+}
+#game.slimHelm #hud #radio.handset[data-signal=tx]:after{
+ background:#fff2dc;box-shadow:0 0 2px 1px #ff3c14,0 0 9px 4px #ff3509
+}
+#game.slimHelm #hud #radio.handset[data-signal=wait]:after{background:#ffc436}
+#game.slimHelm #hud .airwaves:has(#mic[hidden]) .handset:before{
+ filter:grayscale(1) drop-shadow(1px 2px 2px #07101c80)
+}
+#game.slimHelm #hud .airwaves:has(#mic[hidden]) #radio.handset{width:72px}
+#game.slimHelm #hud #radio.handset:active:before{filter:brightness(.74)}
+#game.slimHelm #hud #mic[aria-pressed=true]:after{
+ content:'';position:absolute;right:1px;top:11px;width:15px;height:39px;border-radius:4px;
+ box-shadow:inset 2px 1px 4px #220300cf,0 0 7px #f4431580;pointer-events:none
+}
+#game.slimHelm #hud .airwaves:has([data-signal=tx]) #mic[aria-pressed=true]:before{
+ content:'TX';display:block;position:absolute;inset:17px 4px auto auto;height:auto;border:0;background:#811606;color:white;
+ padding:1px 3px;font:700 12px/1.2 monospace;z-index:1
+}
+#game.slimHelm #hud .airwaves :is(#radio,#mic):focus-visible{outline:2px solid white}
+#game.slimHelm #hud #callsigns span{
+ border:0;border-radius:1px;background:#07131dde;box-shadow:0 2px #0207108c;
+ color:#f7f4de;font:400 16px/1 var(--unit-type);text-shadow:1px 1px #01080e
+}
+#game.slimHelm #hud .airwaves:has(.handset) #incoming{top:93px;max-width:160px;overflow:hidden}
+#game.slimHelm #hud:has(.handset) #helmMessages{top:calc(var(--foot) + 91px)}
+@media (any-pointer:coarse),(max-width:600px){
+ #game.slimHelm #hud .airwaves:has(.handset){top:4px}
+ #game.slimHelm #hud:has(.handset) #helmMessages{top:96px}
+}
+@container(max-width:780px){
+ #game.slimHelm #hud:has(.handset):has(#incoming:not([hidden])) #helmMessages{top:124px}
+}
+@container(max-width:400px){
+ #game.slimHelm #hud .airwaves:has(.handset){--grille:44px;--shift:10px;height:50px}
+ #game.slimHelm #hud .airwaves #radio.handset,#game.slimHelm #hud .airwaves #mic{height:50px}
+ #game.slimHelm #hud #radio.handset:before{width:90px;height:77px}
+ #game.slimHelm #hud #radio.handset:after{top:2px;right:34px}
+ #game.slimHelm #hud #mic[aria-pressed=true]:after{top:8px;width:12px;height:32px}
+ #game.slimHelm #hud .airwaves:has(.handset) #incoming{top:75px}
+ #game.slimHelm #hud:has(.handset) #helmMessages{top:80px}
+ #game.slimHelm #hud:has(.handset):has(#incoming:not([hidden])) #helmMessages{top:106px}
+}
+/* Keep the caller and recorded speech at the mic. The ramp and solo
+   captions still follow their own surfaces when there is no handset. */
+#game.slimHelm #hud:has(.handset) #helmMessages #callCaption,
+#game.slimHelm #hud .airwaves:has(.handset) #incoming{
+ font:400 16px/1.02 var(--unit-type);font-synthesis:none;text-align:left;
+ color:#f3f3f3;background:#171717c9;text-shadow:1px 1px #080808;
+ box-shadow:0 1px #0005;border:0;border-radius:1px;padding:4px 7px;
+ min-height:0;gap:5px
+}
+#game.slimHelm #hud:has(.handset) #helmMessages #callCaption{
+ order:-1;align-self:flex-end;margin-right:var(--mic-edge);max-width:min(216px,75%);text-wrap:pretty
+}
+#game.slimHelm #hud:has(.handset) #callFrom,
+#game.slimHelm #hud .airwaves:has(.handset) #incoming.working:before{
+ color:#cdcdcd;text-transform:uppercase;font:inherit;font-size:14px;letter-spacing:.03em
+}
+#game.slimHelm #hud .airwaves:has(.handset) #incoming .vu{height:11px;color:#dedede}
+@media(orientation:landscape) and (max-height:480px){
+ #game.slimHelm #hud:has(.handset) #helmMessages,
+ #game.slimHelm #hud:has(.handset):has(#incoming:not([hidden])) #helmMessages{
+  top:55px;--measure:min(460px,100% - 200px)
+ }
+ #game.slimHelm #hud:has(.handset):has(#incoming:not([hidden]),#callWords:not(:empty)) #helmMessages{
+  --caption-width:min(216px,31cqw);padding-right:calc(var(--caption-width) + 18px);--measure:min(460px,100% - 20px)
+ }
+ #game.slimHelm #hud:has(.handset) #helmMessages #callCaption{
+  position:absolute;top:42px;right:0;max-width:var(--caption-width)
+ }
+}
+@media(prefers-contrast:more){
+ #game.slimHelm #hud .airwaves :is(#radio.handset,#mic){background-color:#0b1116;color:white}
+ #game.slimHelm #hud:has(.handset) #helmMessages #callCaption,
+ #game.slimHelm #hud .airwaves:has(.handset) #incoming{background:black;color:white}
+}
+#game :is(#radioPanel,#alertPrompt,#joinAlerts,#feedbackPanel.radioDialog){
+ --lcd:#d4d7d2;--lit:#e4e6e0;--ink:#151817;--line:#747973;
+ --panel-font:400 19px/1.14 var(--unit-type);
+ --panel-rule:1px solid var(--ink)
+}
+#game #radioPanel{
+ background:#08111980;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)
+}
+/* Fixed hardware. The LCD and three key positions stay the same size
+   through receive, transmit, boat selection and admission failures. */
+#game #radioPanel #radioCard{
+ --edge:clamp(10px,3.6vw,18px);--key-h:49px;--glass-h:145px;
+ --lit:#ecece1;--ink:#151b16;--phosphor:#c1c9b7;
+ display:block;position:relative;color:var(--lit);width:min(435px,100%);max-height:100%;
+ background:linear-gradient(145deg,#555d60,#363c40 35%,#262b30 74%,#33383c);
+ border:1px solid #141617;border-radius:14px;overflow:auto;
+ box-shadow:inset 0 2px 2px #c9cbd0,inset 2px 3px 3px #737779,inset -1px -4px 3px #141517,
+  0 4px 0 #111519,0 5px 1px #000,0 12px 22px #02061182;
+ text-shadow:0 1px 1px #101415;font:600 13px/1.1 Arial
+}
+#vhf{position:relative;padding:0 var(--edge) 16px}
+#game #vhf header{
+ height:53px;display:flex;justify-content:start;align-items:center;gap:8px;padding-inline:3px
+}
+#vhf header strong{font:italic 950 20px/1 Arial;letter-spacing:-1px;transform:skew(-7deg)}
+#vhf header span{font:700 10px/1 Arial;letter-spacing:.1em;color:#d0d2cd}
+#vhf header i{
+ width:7px;height:7px;border-radius:50%;background:#1f2321;
+ box-shadow:0 0 0 2px #1114,inset 0 1px 2px #000,0 1px #858989
+}
+#vhf[data-signal=rx] header i{background:#c5ffb4;box-shadow:0 0 6px 1px #40e56d}
+#vhf[data-signal=tx] header i{background:#ffe5b2;box-shadow:0 0 6px 2px #fb2b0d}
+#game #vhf .glass{
+ position:relative;height:var(--glass-h);padding:11px 15px;isolation:isolate;
+ color:var(--ink);text-shadow:1px 1px 0 #111b1514;border-radius:4px;
+ background:radial-gradient(ellipse at 42% 70%,#d3d9ca,transparent 76%),var(--phosphor);
+ border:2px solid #0e1110;box-shadow:0 -2px 0 2px #151718,0 2px 1px 2px #74797a,
+  inset 2px 3px 6px #20261780,inset 0 0 14px #4149364a;
+ font:700 13px/1.2 'Courier New',monospace
+}
+#game #vhf #transmit{display:block;margin:0}
+#vhf .glass:after{
+ content:'';position:absolute;inset:0;pointer-events:none;z-index:3;
+ background:linear-gradient(113deg,transparent 15%,#ffffff20 31%,#fff2 36%,transparent 36.4%,transparent 69%,#ffffff12),
+  repeating-linear-gradient(#28302408 0 1px,transparent 1px 3px)
+}
+#vhf .lamps{display:flex;align-items:center;gap:6px;height:18px;font:bold 12px/1 Arial;text-transform:uppercase;letter-spacing:.06em}
+#vhf .lamps b{color:var(--lit);background:var(--ink);padding:2px 4px;opacity:.13}
+#vhf[data-signal=tx] .lamps b:first-child,#vhf[data-signal=rx] .lamps b+b{opacity:1}
+#vhf #boatCount{margin-left:auto}
+#vhf:has(#transmit:not([hidden])) #boatCount:before{content:'FLEET  '}
+#vhf #signalName,#game #vhf #roster b{
+ display:block;text-transform:uppercase;color:inherit;letter-spacing:-.02em;
+ font:700 clamp(14px,4.2vw,18px)/1 'Courier New',monospace
+}
+#vhf #signalName{height:48px;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+#vhf #signalName svg{display:block;width:100%;height:32px;fill:currentColor;stroke:none}
+#vhf #level{display:flex;align-items:center;gap:12px;height:20px;text-transform:uppercase}
+#game #vhf #meters{display:flex;width:95px;gap:0;margin-left:auto;position:relative;height:12px}
+#game #vhf #meters .vu{
+ position:absolute;inset:0;width:95px;clip-path:none;color:var(--ink);height:12px
+}
+#game #vhf #meters .vu:before,#game #vhf #meters .vu:after{
+ background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 5px)
+}
+#game #vhf #meters .vu:before{opacity:.12}
+#game #vhf #meters .vu:after{width:calc(var(--level,0) * 20%)}
+#vhf:not([data-signal=tx]) #meters .tx,#vhf[data-signal=tx] #meters .rx{display:none}
+#game #vhf #received,#game #vhf #roster small,#game #vhf p,#game #vhf #radioInfo{
+ color:inherit;font:600 13px/1.15 Arial;margin:3px 0 0;overflow-wrap:anywhere
+}
+#game #vhf #radioTitle{color:inherit;font:700 20px/1.1 monospace;letter-spacing:0;text-shadow:none;margin:8px 0}
+#game #vhf #roster{font:inherit;color:inherit;padding:0}
+#game #vhf #roster [data-berth]{display:contents}
+#game #vhf #roster b{margin:7px 0}
+#game #vhf #directoryIndex{display:block;margin:8px 0 3px;text-transform:uppercase}
+#game #vhf #stationInfo{margin-top:6px}
+#game #vhf #stationInfo p{font-size:12px}
+#vhf #stationName,#game #vhf #roster b{
+ display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px
+}
+#vhf #stationName svg,#game #vhf #roster b svg{display:block;width:100%;height:21px;fill:currentColor;stroke:none}
+#game #vhf #roster .speaking b:before{content:none}
+#game #vhf #radioNotice{
+ position:absolute;inset:auto 6px 6px;z-index:2;max-width:none;width:auto;box-sizing:border-box;
+ background:var(--ink);color:var(--lit);border:0;border-radius:0;margin:0;font:600 13px/1.2 Arial;padding:7px;text-shadow:none
+}
+#game #vhf .vhfKeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px;height:var(--key-h)}
+#game #radioCard #vhf button{
+ --case:#35393b;
+ min-width:44px;min-height:44px;padding:3px 4px;letter-spacing:.03em;
+ color:var(--lit);background:linear-gradient(#ffffff1c,transparent 38%,#0002),var(--case);
+ font:bold 13px/1.1 Arial;text-transform:uppercase;text-shadow:0 1px 1px #000;
+ border:1px solid #101113;border-radius:6px;
+ box-shadow:inset 1px 1px 2px #ffffff59,inset -1px -2px 2px #181817,0 2px 0 #0d0f10,0 3px 0 #74797c
+}
+#vhf header button{display:flex}
+#game #radioCard #vhf header button{
+ margin-left:auto;min-width:68px;align-items:center;justify-content:center;gap:5px;
+ color:var(--lit);font-size:12px;letter-spacing:.05em;
+}
+#game #vhf header button:before{content:'◀  ';font-size:10px}
+#game #radioCard #vhf button:active{box-shadow:inset 1px 3px 4px #080a0a99;transform:translateY(1px)}
+#game #vhf button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+#game #radioCard #vhf #speak,#game #radioCard #vhf #joinRoom{--case:#993616}
+#game #radioCard #vhf #speak{touch-action:none}
+#game #radioCard #vhf #speak[aria-pressed=true]{--case:#dc4b22;box-shadow:inset 0 3px 4px #511700}
+#game #vhf .vhfKeys button:disabled{opacity:.55}
+#vhf #nextBoat{grid-column:3}
+#vhf #voiceUnavailable{grid-area:1/2;align-self:center;text-align:center;text-transform:uppercase;color:#c4c6c0;font-size:11px}
+#game #radioCard #vhf #roster button{
+ position:absolute;z-index:5;top:calc(100% + 17px);height:var(--key-h);
+ width:calc((100% - 16px)/3);left:50%;transform:translateX(-50%)
+}
+#game #vhf .glass{overflow:visible}
+#vhf:not([data-page=watch]) :is(#watch,#radioClose,#speak,#listen,#radioBoats,#radioSetup),
+#vhf:not([data-page=boats]) :is(#directory,#nextBoat,#previousBoat,#voiceUnavailable),
+#vhf:not([data-page=setup]) #stationInfo,#vhf[data-page=watch] #radioBack,
+#vhf[data-page=boats] :is(#tune,#leaveRoom,#radioFeedback),
+#vhf:has(#transmit:not([hidden])) #admission,
+#vhf[data-page=watch]:has(#transmit:not([hidden])) :is(#leaveRoom,#radioFeedback),
+#vhf[data-page=watch]:has(#speak:not([hidden])) #tune,
+#vhf[data-page=watch]:has(#listen:not([hidden])) #speak,
+#vhf:has(#transmit[hidden]) :is(#speak,#tune,#listen,#radioSetup,#radioBoats){display:none}
+@media(max-width:360px),(max-height:360px){
+ #game #radioPanel #radioCard{--key-h:44px;--glass-h:142px}
+ #game #vhf .glass{padding:9px}
+ #game #radioCard #vhf button{font-size:11px}
+ #game #vhf .vhfKeys{gap:7px}
+}
+@media(prefers-contrast:more){
+ #game.slimHelm #hud .airwaves :is(#radio.handset,#mic){background-color:#0b1116;color:white}
+ #game #radioPanel #radioCard{--lit:white;--ink:black;--phosphor:white}
+ #game #vhf .glass{background:white}
+}
+/* Feedback follows the radio even when opened from chart settings. */
+#game #feedbackPanel.radioDialog{
+ --carbon:var(--ink);--sky:var(--lit);--key:#b4b9b2;--film:var(--lcd);--glass:linear-gradient(#ffffff26,#20251f09);
+ color-scheme:light;box-shadow:inset 0 0 0 2px #171a17
+}
+#game #feedbackPanel.radioDialog :is(button,textarea){border-color:var(--ink);box-shadow:inset -1px -2px #929690}
+#game #feedbackPanel.radioDialog #note{min-height:60px;height:60px;font-size:17px;background:var(--lit);color:var(--ink);box-shadow:inset 1px 1px 4px #171a1750}
+#game #feedbackPanel.radioDialog :is(#characters,#privacy,#tripDetails,#noteStatus){color:#282d28}
+#game #feedbackPanel.radioDialog #note::placeholder{color:#454b45}
+#game #feedbackPanel.radioDialog input{accent-color:var(--ink)}
+#game #feedbackPanel.radioDialog #submitNote{
+ position:sticky;bottom:0;box-shadow:0 -3px var(--lit);background:var(--ink);color:var(--lit)
+}
+#game #feedbackPanel.radioDialog #submitNote:disabled{opacity:1;background:#505450}
+#game #feedbackPanel.radioDialog #noteForm{scroll-padding-block-end:48px}
+#game #feedbackPanel.radioDialog .contextOption{scroll-margin-block:50px}
+#game #hud #helmMessages #alertPrompt{
+ position:relative;inset:auto;transform:none;pointer-events:auto;text-shadow:none;
+ width:min(520px,100% - 24px);padding:9px;gap:7px;
+ color:var(--ink);background:var(--lcd);border:5px solid #303336;outline:1px solid #111;
+ border-radius:6px;font:600 13px/1.25 Arial;box-shadow:0 4px 9px #1119,inset 0 1px 4px #191f1b99
+}
+#game.pursuit #hud #helmMessages #alertPrompt,
+#game #hud #helmMessages:has(#aidCard:not([hidden]),#toast.visible[data-standing]:not([data-kind=idle],[data-kind=damage])) #alertPrompt,
+#game #alertPrompt img{display:none}
+#game #chartroom #club[data-screen] #joinAlerts{
+ padding:11px;gap:12px;font:400 18px/1.2 var(--unit-type);color:var(--ink);
+ border-bottom:1px solid var(--line);background:var(--lcd)
+}
+#game #alertPrompt strong{color:inherit;font:var(--panel-font)}
+#game #chartroom #club[data-screen] #joinAlerts button{flex:none}
+#game #alertPrompt button,#game #chartroom #club[data-screen] #joinAlerts button{
+ color:var(--ink);background:var(--lit);font:var(--panel-font);border:var(--panel-rule);
+ border-radius:1px;min-height:44px;padding:4px 10px;box-shadow:inset -1px -2px #91968f
+}
+#game #alertPrompt #allowAlerts,#game #chartroom #club[data-screen] #joinAlerts button[aria-pressed=true]{
+ background:var(--ink);color:var(--lit)
+}

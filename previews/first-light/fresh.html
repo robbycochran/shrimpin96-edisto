@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shrimpin’ ’96</title>
+<script>
+ // A stop on the way back into the game. This page's opener policy differs from
+ // the cover's, so Safari puts what comes next into a process of its own. See
+ // the first script in index.html.
+ let to=''
+ try{to=decodeURIComponent(location.hash.slice(1))}catch{}
+ location.replace((to.startsWith('/v2/')?to:'/v2/').replace(/^([^?#]*)\??/,'$1?fresh&'))
+</script>
+</head>
+<body bgcolor="#1d2230"></body>
+</html>

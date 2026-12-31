@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1152" height="180" viewBox="0 0 1024 160">
+  <title>Edisto Sunset</title>
+  <defs>
+    <linearGradient id="sun" x1="0" x2="0" y2="1">
+      <stop stop-color="#fff89c"/><stop offset=".35" stop-color="#ffcc50"/><stop offset=".72" stop-color="#ff7233"/><stop offset="1" stop-color="#f34434"/>
+    </linearGradient>
+    <g id="palmetto" fill="#082132">
+      <path d="M0 0Q11 29 6 84L-5 85Q5 49-4 1Z"/>
+      <path id="fan" d="M0 1Q6-26 27-28L24-24 32-27 31-23 40-21 36-18 42-10Q30-16 23-12L26-16Q14-14 0 1Z"/>
+      <use xlink:href="#fan" transform="scale(-1 1) rotate(-18)"/>
+      <use xlink:href="#fan" transform="rotate(51) scale(.92)"/>
+      <use xlink:href="#fan" transform="rotate(100) scale(.72)"/>
+      <use xlink:href="#fan" transform="rotate(162) scale(.78)"/>
+      <use xlink:href="#fan" transform="rotate(198)"/>
+      <use xlink:href="#fan" transform="rotate(-61) scale(.86)"/>
+    </g>
+    <path id="wings" d="M0 0Q25-5 39 9 53-9 80-9 53-2 40 19 28 4 0 0Z"/>
+  </defs>
+  <g fill="#082132">
+    <path d="M7 45H371L391 23H438Q512-20 586 23H634L653 45H1017L972 72H1002L939 100H965L897 127H597Q522 176 423 127H130L59 100H85L22 72H52Z"/>
+    <path fill="#ffca4d" d="M29 51H995L966 65H58Z"/>
+    <path fill="#ff7030" d="M51 76H974L933 91H92Z"/>
+    <path fill="#24ceb4" d="M91 101H933L893 117H132Z"/>
+    <path d="M244 45H262L223 127H205ZM283 45H321L282 127H244ZM370 45H654L693 127H331ZM703 45H741L780 127H742ZM762 45H780L819 127H801Z"/>
+    <ellipse fill="url(#sun)" cx="511" cy="80" rx="115" ry="69"/>
+    <path d="M386 93 433 85 464 90 489 97 548 98 574 93 596 88 642 89 628 121Q521 193 397 121Z"/>
+    <path stroke="#22c2b1" stroke-width="6" d="M393 105H635M416 117H607M436 129H588M464 140H562"/>
+    <path stroke="#ffe397" stroke-width="5" d="M463 105H557M476 117H547M493 129H530M505 140H518"/>
+    <path d="M398 68H461L397 65ZM625 53H564L620 57Z"/>
+    <use xlink:href="#palmetto" transform="translate(420 44) rotate(-13) scale(.67)"/>
+    <use xlink:href="#palmetto" transform="translate(453 61) rotate(12) scale(.44)"/>
+    <use xlink:href="#palmetto" transform="translate(584 56) rotate(14) scale(.52)"/>
+    <use xlink:href="#wings" transform="translate(482 51) scale(.65)"/>
+    <use xlink:href="#wings" transform="translate(529 36) scale(.39)"/>
+    <use xlink:href="#wings" transform="translate(525 67) scale(.31)"/>
+  </g>
+</svg>

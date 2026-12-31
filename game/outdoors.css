@@ -1,0 +1,337 @@
+@font-face{font-family:"Basin Panel";src:url(finder/panel.woff2) format("woff2");font-display:swap}
+#fieldCamera,#tripRoll{
+  --face:"Basin Panel",monospace;--ink-shadow:1px 1px 0 #001337;
+  font-synthesis:none;text-shadow:var(--ink-shadow)
+}
+#fieldCamera svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#game.outdoors #hud,#game.outdoors .shade{display:none}
+#fieldCamera,#panGlass{position:absolute;inset:0;touch-action:none}
+#fieldCamera{--left:max(14px,env(safe-area-inset-left));--right:max(14px,env(safe-area-inset-right));z-index:3;color:#fff}
+#panGlass{cursor:grab}
+#panGlass:active{cursor:grabbing}
+#fieldCamera button,.cameraBar{
+  border:1px solid #e1fcff55;background:#031a26c9;color:white;border-radius:30px;
+  display:flex;align-items:center;justify-content:center;text-shadow:inherit;min-height:44px;min-width:44px;touch-action:manipulation
+}
+.lensTop,.lensBottom{position:absolute;display:flex;left:var(--left);right:var(--right);gap:10px;align-items:center;pointer-events:none}
+.lensTop{top:max(12px,env(safe-area-inset-top));justify-content:space-between}
+.lensBottom{bottom:max(14px,env(safe-area-inset-bottom));flex-direction:column}
+.lensTop button,.cameraBar{pointer-events:auto}
+#fieldCamera #nextSubject{gap:9px;padding:0 15px;font:400 20px/1 var(--face);min-width:0}
+#nextSubject svg{flex:none}
+#subject{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fieldCamera #followSubject{margin-left:auto;flex:none;gap:6px;padding:0 12px;font:400 20px/1 var(--face)}
+#followSubject i{width:8px;height:8px;border-radius:50%;background:#ffffff52}
+#followSubject.exposing i{background:#ff382e;box-shadow:0 0 7px #ff3620}
+@media(max-width:375px){
+  .lensTop{gap:5px}
+  #fieldCamera #followSubject{padding:0 8px}
+  #fieldCamera #nextSubject{padding:0 8px;gap:4px;font-size:18px}
+  #nextSubject svg{display:none}
+  #subject{white-space:normal}
+}
+#nextSubject span:last-child{font-size:22px}
+#fieldCamera #closeLens{font:400 27px Arial}
+#photoNote{font:400 18px/1.1 var(--face);margin:0;text-align:center;background:#031a26c7;padding:5px 13px;border-radius:18px}
+#photoNote:empty{visibility:hidden}
+.cameraBar{padding:5px;gap:0;border-radius:40px}
+#fieldCamera .cameraBar button{background:transparent;border:0;font:500 24px Arial;padding:0}
+.cameraBar output{min-width:46px;text-align:center;font:400 19px/1 var(--face);color:var(--gold)}
+#fieldCamera .cameraBar #shutter{border:2px solid white;border-radius:50%;width:58px;height:58px;margin:0 13px 0 5px}
+#shutter i{width:46px;height:46px;border-radius:50%;background:white}
+#shutter:active i,#shutter:disabled i{transform:scale(.84);background:var(--gold)}
+#fieldCamera #openRoll{position:relative;margin-right:9px}
+#openRoll svg{width:24px;height:24px}
+#rollCount{position:absolute;right:-3px;top:1px;padding:3px 5px;border-radius:10px;background:var(--reef);color:var(--ink);font:400 16px/.8 var(--face);text-shadow:none}
+@media(max-height:525px) and (orientation:landscape){
+  .lensBottom{bottom:max(5px,env(safe-area-inset-bottom));gap:5px}
+  .lensTop{top:6px}
+}
+
+/* Tape review. Keep the monitor, raster and OSD separate from the JPEG. */
+#tripRoll{
+  --rim:clamp(10px,2.2vw,18px);
+  width:min(682px,100vw - 18px,133.33dvh - 326px);
+  max-height:calc(100dvh - 16px - env(safe-area-inset-bottom) - env(safe-area-inset-top));
+  padding:0 var(--rim) 11px;margin:auto;overscroll-behavior:contain;
+  background:linear-gradient(120deg,#36383a,#212326 45%,#18191b);
+  color:#f1efe9;border:1px solid #56575a;border-radius:16px;
+  box-shadow:inset 0 2px 1px #ffffff20,inset 0 -3px #0007,0 15px 42px #000a;
+  font:400 18px/1 var(--face)
+}
+#tripRoll::backdrop{background:#020306c9;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#tripRoll header,#tripRoll h2,.deckKeys,.tapeOSD{display:flex;align-items:center}
+#tripRoll header{justify-content:space-between;height:50px}
+#tripRoll h2{font:400 20px/1 var(--face);letter-spacing:.06em;text-transform:uppercase;gap:12px;margin:0}
+#tripRoll h2 b{font:italic 900 18px/1 Arial;font-synthesis:weight style;letter-spacing:-.06em;border:2px solid;padding:0 5px 0 3px}
+#tripRoll header::after{
+  content:"";height:12px;flex:1;max-width:135px;margin:0 12px 0 auto;
+  background:repeating-linear-gradient(110deg,#111316 0 3px,#ffffff24 3px 4px,transparent 4px 7px)
+}
+#tripRoll #closeRoll{order:1;font:26px Arial;width:44px;height:44px;padding:0;background:none;border:none;color:inherit}
+#filmHelp{margin:8px 0 0;color:#c2c1bb;font:400 16px/1 var(--face)}
+#photoReview[hidden]+#filmHelp{background:#0c1011;padding:36px 16px;text-align:center;margin:0;border-radius:10px;font-size:18px}
+.monitor{
+  position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/3;
+  border-radius:9% / 12%;background:#06090d;container-type:inline-size;
+  box-shadow:0 0 0 4px #090909,0 2px 0 4px #ffffff38,0 -2px 2px 4px #111,0 0 22px #91cfff17
+}
+#photoPrint{
+  display:block;width:100%;height:100%;object-fit:contain;-webkit-touch-callout:default;
+  filter:brightness(1.1) contrast(1.08) saturate(.9)
+}
+.monitor::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:
+    repeating-linear-gradient(transparent 0 2px,#06142932 2px 3px),
+    radial-gradient(ellipse 75% 78% at 50% 50%,transparent 52%,#00123124 73%,#01030aaa 92%),
+    radial-gradient(ellipse 99% 64% at 24% 0,#e4faff32,transparent 60%),
+    linear-gradient(135deg,#c1dfff20,transparent 21%,transparent 76%,#649dcb29);
+  box-shadow:inset 0 2px 6px #02030b,inset 0 0 3cqw #000b,inset 0 0 5px #effbff80
+}
+.tapeOSD{
+  position:absolute;inset:8% 7% auto;justify-content:space-between;pointer-events:none;
+  color:#f5fdf5;font:400 max(17px,6cqw)/1 var(--face);
+  text-shadow:.0625em .0625em 0 #001337
+}
+@media(prefers-reduced-motion:no-preference){
+  #photoPrint{animation:syncTape .29s steps(2)}
+  @keyframes syncTape{0%{transform:translateY(-1%);opacity:.42}35%{transform:translateY(.65%)}76%{transform:translateY(-.23%)}}
+}
+.transport{min-width:0}
+#photoCaption{font:400 20px/1 var(--face);margin:15px 0 10px;overflow-wrap:anywhere}
+.deckKeys{gap:5px}
+#tripRoll .deckKeys button,#savePrint{
+  min-height:44px;min-width:44px;display:grid;text-shadow:inherit;place-items:center;padding:0 8px;
+  background:linear-gradient(#414448,#2a2b30);box-shadow:0 2px 3px #000a,inset 0 1px #ffffff24;
+  border:1px solid #111;border-radius:5px;color:inherit;font:400 18px/1 var(--face)
+}
+#tripRoll .deckKeys #playTape{color:#a1f4ce;min-width:68px}
+#tripRoll .deckKeys button:disabled{opacity:.48;cursor:default}
+#tripRoll .deckKeys button:active,#savePrint:active{box-shadow:inset 0 1px 5px #000b}
+#savePrint{margin-left:auto;background:linear-gradient(#ffe4a1,#e6ae52);text-decoration:none;color:#251d13;white-space:nowrap;text-shadow:none}
+#negatives{
+  display:flex;position:relative;gap:5px;padding:5px;margin-top:11px;overflow-x:auto;
+  touch-action:pan-x;background:#0c0e10;border-radius:6px;box-shadow:inset 0 2px 4px #000,0 1px #ffffff21
+}
+#negatives button{border-radius:3px;flex:none;background:none;border:2px solid transparent;padding:1px}
+#negatives button[aria-pressed=true]{border-color:#ffcf7f}
+#negatives canvas{height:42px;width:56px;display:block}
+@media(orientation:landscape) and (max-height:575px){
+  #tripRoll{
+    --rim:10px;width:min(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right),133.33dvh + 192px)
+  }
+  #tripRoll header{height:45px}
+  #photoReview{display:grid;grid-template-columns:minmax(0,1fr) min(46%,302px);gap:16px;align-items:center}
+  #photoCaption{margin:0 0 10px}
+  #negatives{margin-top:8px}
+  #filmHelp{text-align:right}
+}
+@media(max-width:350px),(max-height:575px) and (max-width:620px){
+  .deckKeys{gap:2px}
+  #tripRoll .deckKeys button,#savePrint{padding:0 4px;font-size:16px}
+  #tripRoll .deckKeys #playTape{min-width:60px}
+}
+
+/* The two halves of the finder share one aperture. Only the game canvas
+   gets the optical filter. All readouts sit behind the same curved glass. */
+#ocular{display:none}
+#game.camcorder{
+  /* Contain the oversized cup so rotating a phone cannot zoom the page. */
+  position:relative;overflow:clip;
+  --tube:min(80vw,92vh,125vh - 230px);
+  --axis:47%;
+  --corners:15% / 18%;
+  background:#010205
+}
+.camcorder::before,.camcorder #view,.camcorder #ocular{
+  position:absolute;inset:var(--axis) auto auto 50%;transform:translate(-50%,-50%);
+  width:var(--tube);height:calc(var(--tube) * .75);border-radius:var(--corners)
+}
+.camcorder::before{
+  content:"";width:calc(var(--tube) * 2.1);height:calc(var(--tube) * 1.575);
+  background:url(eyecup.webp) center/100% 100% no-repeat;
+  mask-image:radial-gradient(ellipse 48% 46%,black 68%,#000c 84%,transparent 99%)
+}
+.camcorder #view{filter:url(#glassBend) saturate(.84) contrast(1.07) brightness(1.08) blur(.36px)}
+.camcorder #ocular{
+  display:block;overflow:hidden;pointer-events:none;isolation:isolate;
+  box-shadow:0 0 12px #96bcf52e,0 0 38px #7dc0ff25
+}
+#ocular svg.optics{position:absolute;width:0;height:0}
+#ocular::after,#ocular .static,#ocular .static::before,#ocular .static::after{
+  content:"";position:absolute;inset:0
+}
+#ocular::after{
+  background:
+    radial-gradient(ellipse 83% 85% at 49% 52%,transparent 51%,#03102d36 66%,#010816bb 85%),
+    linear-gradient(160deg,#afd8fa3b,transparent 24%,transparent 83%,#7099c32b),
+    repeating-linear-gradient(transparent 0 2px,#02123625 2px 3px);
+  box-shadow:inset 0 0 calc(var(--tube) * .037) #040412c9;
+  border-radius:inherit
+}
+#ocular .static::before{
+  inset:-20%;background:var(--grain) repeat;opacity:.105;
+  animation:tapeHiss .46s steps(1) infinite
+}
+#ocular .static::after{
+  top:94.5%;bottom:auto;height:1.3%;opacity:.74;
+  background:linear-gradient(transparent,#fff5 42%,#1b24488c 50%,transparent),var(--grain);
+  animation:headSwitch .68s steps(1) infinite
+}
+#ocular .static{
+  clip-path:inset(1.4% 1.8% round var(--corners));
+  background:linear-gradient(90deg,transparent,#fff9 15%,#fff4 66%,transparent) 13% 78%/13% 1px no-repeat;
+  animation:dropout 4.7s steps(1) infinite
+}
+@keyframes tapeHiss{
+  25%{transform:translate(-8%,5%)}50%{transform:translate(12%,-12%)}75%{transform:translate(-3%,-7%)}
+}
+@keyframes headSwitch{
+  33%{transform:translateY(-1px);background-position:42px 9px}
+  66%{transform:translateY(1px);background-position:0 19px;opacity:.45}
+}
+@keyframes dropout{
+  0%,19%,53%,89%{background-position:-30% 0}
+  17%{background-position:24% 65%}52%{background-position:78% 23%}87%{background-position:16% 87%}
+}
+@media(prefers-reduced-motion:reduce){
+  #ocular .static,#ocular .static::before,#ocular .static::after{animation:none}
+}
+#ocular svg:not(.optics){
+  position:absolute;top:8%;height:5.5%;stroke:#f5fdf5;stroke-linecap:square;stroke-linejoin:miter;
+  stroke-width:1.65;filter:drop-shadow(1px 1px 0 #001337)
+}
+#ocular .tapeMode{left:8%;width:19%}
+#ocular .tapeZoom{right:8%;width:29%}
+#ocular text{font:400 14px var(--face);fill:#f5fdf5;stroke:none;text-shadow:none}
+#zoomMark{fill:#f5fdf5}
+#cameraStamp{position:absolute;bottom:8%;right:7%;width:clamp(96px,26%,220px);image-rendering:pixelated}
+.targetMark{
+  position:absolute;inset:42% 39%;color:#fffeeaad;
+  background:
+    linear-gradient(currentColor 0 0) left top,linear-gradient(currentColor 0 0) left bottom,
+    linear-gradient(currentColor 0 0) right top,linear-gradient(currentColor 0 0) right bottom;
+  background-size:10% 1.5px;background-repeat:no-repeat;
+  border-inline:1.5px solid;filter:drop-shadow(1px 1px 0 #1117)
+}
+.camcorder #fieldCamera :is(.lensTop button,.cameraBar){
+  color:#eee9df;border-radius:10px;border:1px solid #464748;
+  background:linear-gradient(#303235,#17191b);box-shadow:inset 0 1px #ffffff15,0 3px 6px #000a
+}
+.camcorder #fieldCamera #followSubject[aria-pressed=true]{color:#ffdd8b}
+.camcorder #followSubject[aria-pressed=true]:not(.exposing) i{background:#ff8d36;box-shadow:0 0 6px #ff8d3680}
+#game.camcorder #fieldCamera #photoNote{
+  background:#070809ca;border:0;box-shadow:none;text-shadow:var(--ink-shadow);
+  color:#f5fdf5;font:400 18px/1.06 var(--face);padding:4px 9px
+}
+#game.camcorder #fieldCamera #photoNote[data-kind=warning]{color:#ffbd77}
+@media(orientation:landscape) and (max-height:540px) and (min-width:500px){
+  #game.camcorder{--tube:min(95vh,100vw - 240px);--axis:50%}
+  .camcorder .lensTop{top:max(8px,env(safe-area-inset-top));align-items:flex-start;flex-direction:column;gap:6px}
+  .camcorder #fieldCamera #closeLens{position:absolute;right:0;top:0}
+  .camcorder #fieldCamera #nextSubject{
+    max-width:calc((100vw - var(--tube)) / 2 - var(--left) - 4px);
+    border-radius:8px;gap:4px;padding:5px 7px;font-size:18px
+  }
+  .camcorder #nextSubject svg{display:none}
+  .camcorder #subject{white-space:normal;overflow-wrap:anywhere}
+  .camcorder #fieldCamera #followSubject{margin-left:0}
+  .camcorder .lensBottom{inset:0 var(--right) 0 var(--left);justify-content:center;align-items:flex-end}
+  .camcorder #fieldCamera .cameraBar{flex-direction:column;padding:4px;margin-top:clamp(0px,354px - 100vh,60px)}
+  .camcorder #fieldCamera #shutter{margin:3px 0}
+  .camcorder #fieldCamera #openRoll{margin:0}
+  #game.camcorder #fieldCamera #photoNote{
+    position:absolute;left:0;bottom:max(10px,env(safe-area-inset-bottom));
+    max-width:calc((100vw - var(--tube)) / 2 - var(--left) - 4px);text-align:left
+  }
+}
+
+#rodView,#rodAim{position:absolute;inset:0;touch-action:none}
+#rodView{
+  z-index:3;--left:max(16px,env(safe-area-inset-left));--right:max(16px,env(safe-area-inset-right));
+  background:linear-gradient(#00141c58,transparent 27%,transparent 68%,#00132078)
+}
+#rodAim{cursor:grab}
+#rodAim:active{cursor:grabbing}
+#rodView header,.rodFoot{
+  position:absolute;left:var(--left);right:var(--right);display:flex;align-items:center;
+  pointer-events:none;justify-content:space-between
+}
+#rodView header{top:max(14px,env(safe-area-inset-top));gap:9px}
+#rodView button{pointer-events:auto;touch-action:none;min-height:46px}
+#stowRod,.rodPlace,.rodCue{
+  border-radius:13px;background:#041c27e3;box-shadow:0 3px 9px #02111a30;
+  border:1px solid #b1e7e94a;color:white
+}
+#stowRod{display:flex;gap:10px;padding:0 15px;font-weight:800}
+#stowRod span{font:23px Arial}
+#rodZoom,#rodView[data-phase=kept] .rodPlace{display:none}
+#rodView[data-phase=kept] #rodZoom{
+  display:flex;gap:9px;align-items:center;text-align:left;padding:8px 13px;
+  color:var(--reef);border:1px solid #b1e7e94a;border-radius:13px;background:#041c27e3;
+  box-shadow:0 3px 9px #02111a30;font:700 15px/1.1 Arial
+}
+#rodZoom[data-fit=true] #rodPlus{display:none}
+#rodView #rodZoom small{margin-top:2px;font-size:12px}
+.rodPlace{padding:10px 15px}
+.rodPlace b,.rodCue strong{font:400 22px/1 var(--block);display:block;letter-spacing:.01em;text-transform:uppercase}
+.rodPlace b{color:var(--reef)}
+#rodView small{font:600 13px/1.25 Arial;display:block;letter-spacing:.01em;margin-top:5px;color:#e6f7f9}
+.rodFoot{bottom:max(22px,env(safe-area-inset-bottom));flex-direction:column;gap:10px}
+.rodCue{text-align:center;min-width:min(274px,100%);padding:11px 18px}
+.rodCue strong{color:#fff2d8}
+#rodView #rodAction{
+  width:194px;min-height:54px;transition:transform .08s;background:var(--mustard);color:var(--ink);border-radius:14px;
+  border:2px solid var(--ink);box-shadow:0 3px #031621;font:900 20px/1 Arial;text-transform:uppercase
+}
+#rodAction[data-pressed=true]{transform:translateY(2px);box-shadow:0 1px #031621}
+#rodGauge{border-radius:5px;margin:8px 0 2px;background:#4d737b9c;overflow:hidden;height:7px}
+#rodGauge i{display:block;height:100%;background:var(--reef);transform-origin:left}
+#rodView[data-phase=bite] .rodCue strong{color:#ffde46}
+#rodView[data-phase=wait] #rodAction,#rodView[data-phase=flight] #rodAction{background:#123c48e0;color:#ecffff}
+#rodView[data-run=true] .rodCue strong{color:#ffa589}
+#rodView[data-run=true] #rodAction,#rodView[data-run=true] #rodGauge i{background:#ff9566}
+#rodView[data-follow=true] .rodCue strong{color:var(--reef)}
+#rodView[data-follow=true] #rodAction,#rodView[data-follow=true] #rodGauge i{background:var(--reef)}
+#rodView[data-run=true] .rodCue{border-color:#ff966a99}
+#rodView[data-follow=true] .rodCue{border-color:var(--reef)}
+@media(orientation:landscape) and (max-height:580px){
+  #rodView header{top:8px}
+  .rodPlace,.rodCue{padding:7px 12px}
+  .rodPlace b,.rodCue strong{font-size:18px}
+  #rodView small{font-size:12px;margin-top:3px}
+  .rodFoot{flex-direction:row;bottom:max(12px,env(safe-area-inset-bottom));gap:12px}
+  #rodView #rodAction{width:148px;font-size:17px}
+  .rodCue{min-width:212px;text-align:left}
+}
+@media(max-width:470px){
+  .rodPlace b,.rodCue strong{font-size:19px}
+  .rodPlace{padding:9px 12px}
+  .rodFoot{bottom:max(27px,env(safe-area-inset-bottom))}
+}
+
+/* Use the same caption on the line and on ice. Keep touch targets clear. */
+.fishNotes{margin-top:3px;font:500 14px/1.32 Arial,sans-serif;color:#f5f8f2;letter-spacing:0}
+.fishNotes em{display:block;color:var(--reef);font:italic 17px/1.2 Georgia,serif;margin-bottom:4px}
+.fishNotes span{display:block;text-wrap:balance}
+#rodView[data-phase=kept] .rodCue{max-width:100%}
+#rodView[data-phase=kept] #rodNote{color:#b6d5d7}
+#findName > span{white-space:nowrap}
+#findNotice:has(.fishNotes:not([hidden])){border-radius:14px}
+#findNotice:has(.fishNotes:not([hidden])) #findName{
+  display:block;font:400 18px/1.1 var(--block);text-transform:uppercase;text-wrap:balance
+}
+@media(max-width:480px),(max-height:550px){
+  .fishNotes{font-size:13px}
+  .fishNotes em{font-size:15px}
+  #rodView[data-phase=kept] .rodCue{padding:8px 12px}
+  #viewer footer:has(#coolerFish:not([hidden])){gap:5px}
+  #findNotice:has(.fishNotes:not([hidden])) #findName{font-size:16px}
+}
+@media(orientation:landscape) and (max-height:550px) and (any-pointer:coarse){
+  #viewer #findNotice:has(.fishNotes:not([hidden])){
+    position:absolute;top:calc(var(--top) + 70px);right:max(12px,var(--right));width:clamp(150px,23vw,242px);
+    text-align:left;padding:8px 10px
+  }
+}

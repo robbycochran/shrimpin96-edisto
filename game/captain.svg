@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="448" viewBox="0 0 256 224">
+  <title>Cap’n Earl, the Edisto shrimp</title>
+  <defs>
+    <linearGradient id="glass" x1="0" x2=".08" y2="1">
+      <stop stop-color="#1da2b5"/><stop offset=".62" stop-color="#60ffe2"/>
+      <stop offset=".65" stop-color="#ffed92"/><stop offset="1" stop-color="#ff8650"/>
+    </linearGradient>
+    <linearGradient id="shell" x1="0" x2=".2" y2="1">
+      <stop stop-color="#ffbb47"/><stop offset=".55" stop-color="#ff7835"/><stop offset="1" stop-color="#e74121"/>
+    </linearGradient>
+    <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#092432"/></pattern>
+  </defs>
+  <g fill="none" stroke="#081d28" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Wake and the last two plates of the shell. -->
+    <path fill="#51dec4" d="M73 217Q66 201 27 203L47 197Q33 187 6 187Q18 177 30 178L14 165Q37 159 53 178L44 152Q74 152 91 175L138 191 95 206Z"/>
+    <path fill="url(#shell)" d="M79 198Q66 163 44 157L58 145Q39 116 77 85L138 90 152 177Q113 173 79 198Z"/>
+    <path d="M50 150Q65 136 83 138M77 174Q90 161 108 162" stroke-width="4"/>
+    <path fill="url(#shell)" d="M61 88Q113 29 184 69L189 113Q204 121 238 90Q229 122 196 135Q183 197 125 188Q72 179 61 88Z"/>
+    <path fill="#ffbf55" stroke="none" d="M139 112 184 104 191 118 215 112Q201 125 177 131L177 157Q149 167 130 149Z"/>
+    <path d="M188 115Q262 50 200 22Q182 14 153 19M189 117Q257 64 249 44Q246 38 238 49" stroke-width="7"/>
+    <path d="M188 115Q262 50 200 22Q182 14 153 19M189 117Q257 64 249 44Q246 38 238 49" stroke-width="3" stroke="#ffb53e"/>
+    <!-- Snapback with mesh, seam tape, slider and bill. -->
+    <g transform="rotate(-9 123 89)">
+      <path fill="#105862" d="M85 85Q42 69 9 46L33 45Q71 46 111 59L110 84Z"/>
+      <path fill="#1ec7a1" d="M11 46Q61 51 87 63L78 76Q34 63 11 46Z"/>
+      <path fill="#fff3c3" d="M60 92Q58 59 78 37 117 0 165 31Q187 47 190 80L187 86Q128 80 60 105Z"/>
+      <path fill="url(#mesh)" stroke="none" d="M64 90Q61 54 91 34 102 26 125 25Q90 45 95 85Z"/>
+      <path fill="#1bc6a2" d="M95 91Q83 45 124 21Q181 19 190 78Q150 63 95 91Z"/>
+      <path fill="#ff943b" d="M122 75Q126 52 149 52 171 53 174 72L147 81Z" stroke-width="5"/>
+      <path d="M125 22Q148 31 149 52M95 77Q102 31 125 22" stroke-width="2"/>
+      <ellipse cx="124" cy="20" rx="9" ry="4" fill="#ff7d31" stroke-width="4"/>
+      <path fill="#118779" d="M59 92Q126 63 191 70L190 84Q115 77 59 108Z"/>
+      <path fill="#ffe49a" stroke-width="4" d="M128 70 176 69 177 80 129 82Z"/>
+      <path d="M136 76h.1m8 0h.1m8-1h.1m8 0h.1m8 0h.1" stroke-width="3"/>
+    </g>
+    <!-- Big wraparound lenses. -->
+    <path stroke-width="5" fill="#071e2b" d="M61 97Q99 83 147 78L204 67 213 75 207 81Q203 120 181 116L169 107 160 108Q142 142 108 135Q96 131 87 108Z"/>
+    <path fill="url(#glass)" stroke="none" d="M96 98Q116 88 154 86Q147 126 119 128 101 131 96 98ZM166 85 203 75Q199 107 186 110 173 111 166 85Z"/>
+    <path fill="#092433" stroke="none" d="M105 119Q117 111 126 115L145 110Q130 142 105 119ZM175 104 198 94Q190 118 175 104Z"/>
+    <path stroke="#fffaca" stroke-width="2.8" d="M114 96 107 111M122 94 115 110M183 86 179 97M190 84 186 94M80 99l-4 1"/>
+    <!-- Cheek and grin. -->
+    <path fill="#071e2b" d="M97 142Q132 155 189 141Q168 184 132 172 113 166 97 142Z" stroke-width="5"/>
+    <path fill="#fff6ce" stroke="none" d="M103 147Q143 156 183 145Q161 169 130 162 114 158 103 147Z"/>
+    <path d="m122 151 5 11m12-11 2 13m13-13-1 10m17-14-3 8" stroke-width="1.9"/>
+    <path d="M92 149q-2-10 10-10M120 179q15 8 24 4M176 131q12 0 24-7" stroke-width="3.5"/>
+    <path d="M69 119q-7 6-7 12M72 155q6-5 13-5M88 179l11-6" stroke="#ffcf60" stroke-width="4"/>
+    <path d="M32 186q14 0 26 10M49 164l8 16" stroke="#fff7c2" stroke-width="4"/>
+  </g>
+</svg>

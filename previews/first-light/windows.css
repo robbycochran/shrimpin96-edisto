@@ -1,0 +1,370 @@
+@font-face{font-family:'Basin Panel';src:url(panel.woff2) format('woff2');font-display:swap}
+@font-face{font-family:"Creek Audio";src:url(type/speaker.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+html,body,#menu,#sheet,#paper{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
+#menu{touch-action:pan-y pinch-zoom}
+html{background:#fbf7ed;color:#122950;font:700 16px system-ui,sans-serif}
+body{background:#fbf7ed}
+body,button{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+[hidden]{display:none!important}
+#water{display:block;position:fixed;inset:0;border:0;width:100%;height:100%;padding:0;margin:0;transform-origin:center;pointer-events:auto}
+#water.covered{opacity:0}
+#water[inert]{pointer-events:none}
+#menu,#sheet,#paper{position:fixed;inset:0;z-index:1}
+#paper{filter:sepia(.16)}
+#inset{position:absolute;pointer-events:none;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+#stamp{position:absolute;z-index:3;pointer-events:none}
+#keys button,#keys [role=slider]{position:absolute;z-index:2;outline-offset:-2px;border-radius:5px;display:block}
+#keys [role=slider]{cursor:grab;touch-action:pan-y pinch-zoom}
+#keys [role=slider]:active{cursor:grabbing}
+#keys button:focus-visible,#keys div:focus-visible{outline:3px dashed #cd222c}
+#keys button:not(#scene,#start,#plan,#introAudio,#film):active{background:#ffd8182e}
+@media(hover:hover){#keys button:not(#scene,#start,#plan,#introAudio,#film):hover{background:#efbc311a}}
+#loader,#problem{position:absolute;z-index:4;left:50%;top:40%;transform:translate(-50%,-50%);max-width:min(90vw,29rem);width:max-content;text-align:center;background:#fbf7ed;color:#10284b;border-block:1px solid #183451;padding:10px 15px;box-shadow:2px 4px 0 #173052;pointer-events:none;font:700 italic 1.06rem Georgia,serif}
+#problem{pointer-events:auto;line-height:1.42;top:50%;max-height:92vh;overflow:auto}
+#problem a,#problem button{display:inline-flex;align-items:center;min-height:44px;margin:6px 10px 0;color:#0d6045;text-decoration:underline}
+#spoken{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#back{position:fixed;z-index:4;left:max(10px,env(safe-area-inset-left));top:max(9px,env(safe-area-inset-top));min-width:74px;height:44px;color:#103453;background:#fffaf0;border-left:4px solid #bd2631;box-shadow:0 2px 4px #15233c55;border-radius:0;font:bold italic 1.08rem Georgia}
+#back.ramp{top:calc(max(9px,env(safe-area-inset-top)) + 138px)}
+@media(min-width:540px){#back.ramp{top:max(9px,env(safe-area-inset-top))}}
+@media(min-width:951px),(min-width:580px) and (max-height:500px){
+ #back.ramp{left:50%;transform:translateX(-50%)}
+}
+
+#keys :is(#prev,#next){border-radius:50%}
+#keys button:disabled{cursor:default;background:none!important}
+
+/* The swatches live outside the game and appear only at ?view=helm. */
+body:has(#finishes){--strip:calc(54px + env(safe-area-inset-top))}
+#finishes{display:none}
+body:has(#finishes) #water:not([inert]){top:var(--strip);height:calc(100% - var(--strip))}
+#water:not([inert])~#finishes{
+ position:fixed;inset:0 0 auto;z-index:3;height:var(--strip);display:flex;justify-content:center;align-items:start;
+ padding:calc(4px + env(safe-area-inset-top)) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+ background:#fbf6e7;border-bottom:2px solid #132d4e;
+}
+#finishes button{
+ position:relative;flex:1;max-width:155px;min-height:44px;font:16px/1 'Basin Panel',sans-serif;
+ color:#173258;background:none;border:0;padding:0;letter-spacing:.025em;cursor:pointer;text-transform:uppercase;
+}
+#finishes button+button{border-left:1px solid #142c4e33}
+#finishes button[aria-pressed=true]{color:#a02321}
+#finishes button[aria-pressed=true]:after{content:"";position:absolute;bottom:4px;left:24%;right:24%;height:3px;transform:rotate(-2deg);background:#c53534}
+#finishes button{font-size:clamp(13px,3.95vw,16px);white-space:nowrap}
+#finishes button[value=hybrid]{flex:1.24}
+
+:is(#rigDetails,#savedTrip){
+ width:min(25rem,94vw);max-height:90dvh;overscroll-behavior:contain;touch-action:manipulation;
+ padding:16px 20px 6px;color:#102855;background:#fbf7ed;border:3px double #102855;
+ box-shadow:0 6px 24px #0a192d65
+}
+:is(#rigDetails,#savedTrip)::backdrop{background:#081c3596}
+:is(#extras,#currents,#tripChoice) h2{font:italic 700 28px/1.2 Georgia,serif;margin:0 0 10px;color:#0b4785}
+:is(#extras,#currents,#tripChoice) label{display:grid;grid-template-columns:37% 1fr;align-items:center;border-top:1px solid #10285555}
+:is(#extras,#currents,#tripChoice) :is(select,input){width:100%;min-width:0;font:600 16px system-ui,sans-serif;color:inherit;border:none;border-radius:0;background:transparent;min-height:48px}
+:is(#extras,#currents,#tripChoice) input{user-select:text;-webkit-user-select:text}
+#detailsNote{margin:6px 0;color:#98211b}
+:is(#extras,#currents,#tripChoice) footer{display:flex;border-top:3px double #102855}
+:is(#extras,#currents,#tripChoice) button{min-height:48px;flex:1}
+#applyDetails,#resumeTrip{color:#156142;font:bold italic 20px Georgia}
+#savedNote{margin:8px 0;font-size:15px;line-height:1.4}
+@media(min-width:670px) and (max-height:510px){
+ #rigDetails{width:94vw;max-width:780px;padding-top:6px}
+ #extras{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+ #extras :is(h2,p,footer){grid-column:1/-1}
+ #extras h2{font-size:24px}
+}
+/* A VCR's PLAY, white with the colors slipping apart and a line of bad
+   tracking. The button under it keeps still, so every tap lands. */
+.vhs:before{content:"";position:absolute;inset:0;background:url(icons/play.svg) center/contain no-repeat;
+ filter:drop-shadow(-2px 0 #ff2b6ecc) drop-shadow(2px 0 #1ee0ffcc) drop-shadow(0 0 6px #b9e6ff80);
+ -webkit-mask:repeating-linear-gradient(#000 0 2px,#0009 2px 3px);mask:repeating-linear-gradient(#000 0 2px,#0009 2px 3px);
+ animation:tracking 1.3s steps(1) infinite}
+@keyframes tracking{
+ 0%{transform:none;clip-path:none}8%{transform:translate(3px,0) skewX(-9deg)}12%{transform:translate(-2px,1px)}16%{transform:none}
+ 52%{transform:translate(0,-2px)}56%{transform:translate(-4px,0) skewX(12deg);clip-path:inset(0 0 34% 0)}60%{transform:translate(2px,0);clip-path:inset(22% 0 0 0)}64%,100%{transform:none;clip-path:none}
+}
+@media(prefers-reduced-motion:reduce){.vhs:before{animation:none}}
+#keys #introAudio{display:grid;place-items:center;color:#102855;font:400 23px/1 "Creek Audio",sans-serif;text-shadow:0 1px 2px #fffbec}
+#keys #introAudio:active{color:#0647d4}
+#introAudio:before{content:"\1f50a\fe0e"}
+#introAudio[data-muted=true]:before{content:"\1f507\fe0e"}
+#credits{position:absolute;z-index:2;display:grid;place-items:center;padding-bottom:6px;font:700 11px/1 system-ui,sans-serif;letter-spacing:.04em;color:#425573;text-underline-offset:2px}
+#credits:focus-visible,#closeCredits:focus-visible{outline:2px dashed #bd2631;outline-offset:-2px}
+#creditsPage{margin:auto;padding:0;width:100%;height:100%;max-width:100%;max-height:100%;border:0;background:#fcf8ed;color:#102855}
+#creditsPage[open]{display:flex;flex-direction:column}
+#closeCredits{align-self:center;min-height:44px;margin-top:env(safe-area-inset-top);padding:0 16px;font-size:14px}
+#creditsPage iframe{flex:1;min-height:0;width:100%;border:0}
+
+#logo{position:absolute;z-index:2;pointer-events:none}
+#logo>*{position:absolute;background-repeat:no-repeat}
+#logo i{transform-origin:50% 85%;animation:pop .55s calc(.15s + var(--i)*.06s) cubic-bezier(.3,.6,.4,1) backwards,sway 2.1s calc(var(--i)*-.21s) ease-in-out infinite alternate}
+@keyframes sway{0%{translate:0 1.2%;rotate:-.7deg}100%{translate:0 -2.6%;rotate:.7deg}}
+/* Keep the picture full height. Only the corner control opens the shortcuts. */
+#shortcuts{display:none}
+.cover:not(:has(#problem:not([hidden]))) #shortcuts{
+ display:block;position:fixed;z-index:13;top:calc(6px + env(safe-area-inset-top));right:calc(5px + env(safe-area-inset-right))
+}
+#shortcuts summary{margin-left:auto;list-style:none;cursor:pointer;display:grid;place-items:center;width:44px;height:44px}
+#shortcuts summary::-webkit-details-marker{display:none}
+#shortcuts svg{filter:drop-shadow(0 1px 1px #fffbea)}
+#quick{
+ display:grid;max-height:calc(100svh - 60px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;
+ padding:6px 12px;background:#fcf8ed;box-shadow:2px 4px 0 #102855;border:2px solid #102855
+}
+#quick button{--wide:clamp(54px,15svh,82px);display:flex;align-items:center;justify-content:center;min-height:48px}
+#quick span{position:relative;width:calc(var(--wide)*1.75);aspect-ratio:12/5;margin-left:calc(var(--wide)*-.1)}
+#quick img{display:block;width:var(--wide);height:calc(var(--wide)*.86);object-fit:contain;font:24px/2 'Basin Panel',sans-serif;color:#102855}
+#quick i{position:absolute;inset:0;background:0 calc(var(--i)/(var(--n) - 1)*100%)/100% calc(var(--n)*100%) no-repeat;
+ transform-origin:calc((var(--i) + .5)/var(--n)*100%) 80%;
+ animation:pop .55s calc(.25s + var(--i)*.07s) cubic-bezier(.3,.6,.4,1) backwards,swell 1.85s calc(var(--i)*-.18s) ease-in-out infinite alternate}
+/* The same pop and swell as the place names over the water. */
+@keyframes pop{0%{transform:translateY(30%) rotate(-16deg) scale(0)}45%{transform:translateY(-6%) rotate(3deg) scale(1.02,1.28)}
+ 65%{transform:scale(1.12,.86)}82%{transform:scale(.97,1.05)}100%{transform:none}}
+@keyframes swell{0%{translate:0 4%;rotate:-1.6deg;scale:.98}100%{translate:0 -7%;rotate:1.6deg;scale:1.03}}
+#quick button:active,#quick [data-picked]{transform:scale(1.06)}
+#quick:has([data-picked]) button:not([data-picked]){opacity:.3}
+#quick button:focus-visible{outline:3px dashed #cd222c;outline-offset:-2px}
+@media(hover:hover){#quick button:hover{transform:rotate(-1.5deg) scale(1.05)}}
+@media(prefers-reduced-motion:reduce){#quick i,#logo i{animation:none}}
+
+#keys #film:focus-visible{outline-offset:-5vmin}
+
+/* The plate moves inside a stationary, rectangular hit area. */
+#keys :is(#start,#plan).inkChoice{
+ display:flex;align-items:center;justify-content:center;background:none;
+ color:#fff9e9;font:400 clamp(16px,4vw,24px) 'Basin Panel',sans-serif;
+ isolation:isolate;--trim:#fff5d8;--plate:#092344df
+}
+#keys #start.inkChoice{--trim:#ffe06a;--plate:#0b305fe8}
+#keys :is(#start,#plan).inkChoice::before{
+ content:"";position:absolute;z-index:-1;inset:2px 4px;pointer-events:none;
+ transform:skew(-12deg) rotate(-1.7deg);border:1.65px solid var(--trim);
+ border-radius:7px 5px 7px 5px;background:var(--plate);
+ box-shadow:0 0 0 1.2px #081932dc,0 3px 0 #091b36cc,inset 0 1px 1px #fff2
+}
+#keys :is(#start,#plan) canvas{pointer-events:none;max-width:93%}
+#keys .letterLine{position:relative;pointer-events:none;transform:scale(.9)}
+#keys .letterLine canvas{position:absolute}
+#keys .letterLine,#keys #readyCue.inkChoice canvas{
+ filter:drop-shadow(1px 2px #094dbb) drop-shadow(0 1px #071534) drop-shadow(0 2px 3px #081329ab)
+}
+#keys #plan .letterLine{filter:drop-shadow(1px 2px #ac3921) drop-shadow(0 1px #071534) drop-shadow(0 2px 3px #081329aa)}
+
+/* The printed edge can be smaller than the 44px touch area. */
+@media(max-width:759px) and (orientation:portrait){
+ #keys :is(#start,#plan).inkChoice::before{inset:5px 4px;border-radius:6px 4px 6px 4px}
+}
+#keys #plan .letterLine{width:calc(100% - 24px);height:auto;aspect-ratio:184 / 43.2}
+#keys #start .letterLine{width:calc(94.565% - 22.7px);aspect-ratio:174 / 50.4}
+#keys :is(#start,#plan).inkChoice:focus-visible{outline:2px solid white;outline-offset:3px}
+#keys :is(#start,#plan).inkChoice:focus-visible::before{
+ background:#103f78;box-shadow:0 0 0 1px var(--trim),0 3px 0 #091b36cc
+}
+@media(hover:hover) and (pointer:fine){
+ #keys :is(#start,#plan).inkChoice:hover::before{
+  background:#103f78;box-shadow:0 0 0 1px var(--trim),0 3px 0 #091b36cc
+ }
+}
+@media(prefers-reduced-motion:no-preference){
+ #keys .inkChoice>:is(.letterLine,canvas){transition:transform .15s}
+ #keys #readyCue.inkChoice:is(:hover,:focus-visible)>canvas{transform:scale(1.045)}
+ #keys :is(#start,#plan).inkChoice::before{transition:background-color .14s,box-shadow .14s,translate .14s}
+ #keys :is(#start,#plan).inkChoice:focus-visible .letterLine{transform:scale(.955)}
+ #keys :is(#start,#plan).inkChoice:active::before{translate:0 2px}
+ #keys :is(#start,#plan).inkChoice:active .letterLine{scale:.96}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #keys :is(#start,#plan).inkChoice:hover .letterLine{transform:scale(.955)}
+}
+#keys :is(#start,#plan).inkChoice:active::before{box-shadow:0 1px 0 #091b36cc;filter:brightness(.86)}
+#keys :is(#start,#plan).inkChoice:active .letterLine{filter:brightness(1.16)}
+
+body:has(#planner[open]) #keys :is(#start,#plan){visibility:hidden}
+#planner{
+ --unit-type:'Basin Panel',monospace;
+ margin:auto;width:min(100vw,460px);max-width:100vw;max-height:100dvh;
+ padding:0;color:#102855;background:transparent;border:0;overscroll-behavior:contain
+}
+#planner::backdrop{background:#06163172}
+#tripForm{
+ display:grid;position:relative;isolation:isolate;gap:10px;
+ padding-block:32px 36px;padding-inline:clamp(16px,6vw,40px)
+}
+#tripPaper{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#tripForm header{position:relative;display:grid;place-items:center}
+#planTitle{font:400 28px/1 'Basin Panel',sans-serif;text-transform:uppercase;margin:0;color:#16469f}
+#planTitle canvas{
+ display:block;width:100%;height:auto;pointer-events:none;
+ filter:drop-shadow(1px 2px #ffdc17) drop-shadow(0 1px #102855)
+}
+#planTitle{width:min(65vw,236px);text-align:center;transform:rotate(-1deg)}
+#closePlan{position:absolute;left:-6px;top:50%;translate:0 -50%;width:44px;height:44px;display:grid;place-items:center}
+#closePlan span,.nextPort::before{
+ content:"";display:block;width:32px;height:22px;background:#dc2032;
+ clip-path:polygon(0 50%,47% 0,47% 30%,100% 30%,100% 70%,47% 70%,47% 100%)
+}
+#closePlan{filter:drop-shadow(0 1.5px #102855)}
+#crewMode{display:flex;justify-content:center;align-items:center;gap:clamp(12px,6vw,32px)}
+#crewMode button{
+ display:grid;place-items:center;position:relative;min-height:46px;
+ font:400 24px/1 var(--unit-type);text-transform:uppercase
+}
+#crewMode button[aria-pressed=true]{color:#086740}
+#crewMode button[aria-pressed=true]::after{
+ content:"";position:absolute;bottom:0;height:5px;inset-inline:-3px;background:#dc2032;
+ clip-path:polygon(0 51%,17% 17%,72% 0,98% 24%,100% 54%,56% 60%,3% 100%)
+}
+#miniBoat{
+ position:relative;justify-self:center;align-self:center;
+ height:clamp(90px,15dvh,136px);aspect-ratio:140/78;
+ background-repeat:no-repeat;image-rendering:pixelated
+}
+#planner[open] #miniBoat{background-image:url(boats.png)}
+#miniBoat::before{
+ content:"";position:absolute;z-index:-1;left:11%;right:9%;bottom:6%;height:22%;
+ transform:rotate(7deg);border-radius:50%;background:#27579026
+}
+#rigChoices{width:min(100%,330px);margin:auto}
+.tripChoice{
+ display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;
+ min-height:46px;margin-inline:-5px
+}
+.tripChoice button{display:grid;place-items:center;height:44px}
+.tripChoice button::before{
+ content:"";width:17px;height:20px;background:#dc2032;
+ clip-path:polygon(4% 50%,95% 2%,95% 98%)
+}
+.tripChoice button:last-child::before{transform:rotate(180deg)}
+.tripChoice label,.tripChoice span{
+ display:flex;align-items:center;justify-content:center;position:relative;
+ min-width:0;gap:10px;cursor:pointer
+}
+.tripChoice label{min-height:44px;font:400 24px/1 var(--unit-type);white-space:nowrap}
+#paintName::before{
+ content:"";width:21px;height:21px;background:var(--paint);flex:none;
+ border:2px solid #102855;transform:rotate(-5deg);border-radius:50%
+}
+.tripChoice select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.tripChoice label:has(:focus-visible){outline:2px dashed #16469f;outline-offset:2px}
+#fleetOptions label{font:400 20px/1.2 var(--unit-type);margin:0}
+#tripName{
+ display:block;width:100%;height:44px;border:0;border-bottom:2px solid;
+ border-radius:0;padding:0 4px;background:transparent;color:inherit;font:400 21px var(--unit-type);
+ -webkit-user-select:text;user-select:text
+}
+#hearFleet{display:flex;align-items:center;min-height:44px;gap:10px;margin-top:6px}
+#tripVoice{width:21px;height:21px;margin:0;accent-color:#156142}
+#fleetOptions p{font:400 16px/1.2 var(--unit-type);margin:0}
+#pickPlace{display:flex;align-items:center;justify-content:center;gap:14px;min-height:50px;color:#086740;
+ font:400 24px/1 var(--unit-type);text-transform:uppercase}
+.nextPort{
+ width:34px;height:34px;border:3px solid #fff9e9;box-shadow:0 0 0 1.5px #102855;
+ background:#dc2032;border-radius:50%;display:grid;place-items:center
+}
+.nextPort::before{background:white;transform:rotate(180deg);width:23px;height:18px}
+/* Let the printed choices move inside fixed pointer targets. */
+#keys #launch canvas{position:absolute;pointer-events:none}
+#menu:has(#stamp:not([hidden])) #launch canvas{visibility:hidden}
+#keys button:is(#launch,#prev,#next,#titleBack):is(:hover,:active){background:none}
+#keys :is(#prev,#next)::before,#keys #titleBack::before{
+ content:"";display:block;margin:auto;pointer-events:none;background:#dc2032
+}
+#keys :is(#prev,#next)::before{
+ width:min(72%,56px);aspect-ratio:1;border-radius:50%;border:2px solid #fff9e9;
+ box-sizing:border-box;box-shadow:0 0 0 1.5px #102855
+}
+#keys :is(#prev,#next)::after,#keys #titleBack::before{
+ clip-path:polygon(0 50%,47% 0,47% 30%,100% 30%,100% 70%,47% 70%,47% 100%)
+}
+#keys :is(#prev,#next)::after{
+ content:"";position:absolute;inset:0;margin:auto;width:min(41%,32px);aspect-ratio:1.4;background:#fff9e9
+}
+#keys #next::after{rotate:180deg}
+/* The fallback already prints the arrows and Back on the paper. */
+#keys.printed :is(#prev,#next,#titleBack)::before,#keys.printed :is(#prev,#next)::after{content:none}
+#keys :is(#prev,#next):disabled{opacity:.28}
+#keys #titleBack::before{width:34px;height:22px}
+#keys #titleBack{filter:drop-shadow(0 1.5px #102855) drop-shadow(-1px 0 #fff9e9) drop-shadow(1px 0 #fff9e9) drop-shadow(0 1px #fff9e9) drop-shadow(0 -1px #fff9e9)}
+#crewMode span,#placeWord{display:block;pointer-events:none}
+#tripForm button:active,.tripChoice label:active span,#keys button:is(#launch,#prev,#next,#titleBack,#readyCue):active{filter:brightness(.78)}
+@media(prefers-reduced-motion:no-preference){
+ #crewMode span,.tripChoice span,#placeWord,.nextPort,#closePlan span,.tripChoice button::before,#tripVoice,
+ #keys :is(#prev,#next,#titleBack)::before,#keys :is(#prev,#next)::after{
+  transition:scale .15s,translate .15s,rotate .15s
+ }
+ #crewMode button:focus-visible span,.tripChoice label:has(:focus-visible) span,#pickPlace:focus-visible #placeWord{translate:0 -2px;scale:1.045}
+ #tripForm button:active span,.tripChoice label:active span,.tripChoice button:active::before,
+ #keys :is(#prev,#next,#titleBack):active::before,#keys :is(#prev,#next):active::after,
+ #keys #readyCue:active canvas{scale:.91}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #crewMode button:hover span,.tripChoice label:hover span,#pickPlace:hover #placeWord{
+  translate:0 -2px;scale:1.045;rotate:-1deg
+ }
+ #keys :is(#prev,#next,#titleBack):enabled:hover::before,#keys :is(#next,#prev):enabled:hover::after,#hearFleet:hover #tripVoice,
+ .tripChoice button:hover::before,#pickPlace:hover .nextPort,#closePlan:hover span{scale:1.12}
+}
+
+#hearFleet,#tripVoice{cursor:pointer}
+#hearFleet:active{color:#086740}
+#tripForm :focus-visible{outline:2px dashed #16469f;outline-offset:2px}
+@media(hover:hover){
+ .tripChoice button:hover::before{background:#a71522}
+ #crewMode button:hover,.tripChoice label:hover span,#hearFleet:hover,#tripName:hover,#keys #introAudio:hover{color:#16469f}
+ #keys :is(#prev,#next,#titleBack):enabled:hover::before{background:#b91627}
+ #pickPlace:hover{filter:brightness(1.13)}
+}
+@media(max-height:690px){
+ #tripForm{gap:4px;padding-block:21px}
+ #planTitle{width:min(61vw,184px)}
+ #miniBoat{height:80px}
+ #crewMode button,.tripChoice label,#pickPlace{font-size:21px}
+ #pickPlace{min-height:44px}
+}
+@media(orientation:landscape) and (max-height:550px) and (min-width:544px){
+ #planner{width:min(100vw,710px)}
+ #tripForm{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:"title title" "mini mode" "mini choices" "go go";
+  gap:6px 24px;padding:18px 22px 24px
+ }
+ #tripForm:has(#fleetOptions:not([hidden])){
+  grid-template-areas:"title mode" "mini fleet" "choices fleet" "go go"
+ }
+ #tripForm header{grid-area:title}
+ #planTitle{width:164px}
+ #crewMode{grid-area:mode;gap:18px}
+ #crewMode button{font-size:20px}
+ #miniBoat{grid-area:mini;height:min(31vh,116px)}
+ #rigChoices{grid-area:choices}
+ .tripChoice label{font-size:clamp(17px,3vw,22px)}
+ #fleetOptions{grid-area:fleet;align-self:center}
+ #pickPlace{grid-area:go}
+}
+@media(orientation:landscape) and (max-height:355px){
+ #tripForm{gap:3px 22px;padding-block:14px 18px}
+ #miniBoat{height:76px}
+ #planTitle{width:152px}
+}
+
+/* Let the whole picture start the film. The speaker and credits stay on top. */
+#keys button#readyCue,#keys button#readyCue:is(:hover,:active){
+ display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;
+ padding:0;isolation:isolate;color:#fff9e9;font:400 40px 'Basin Panel',sans-serif;
+ background:radial-gradient(ellipse 65% 24% at 50% 52%,#06132585,transparent);
+}
+#readyCue::after{
+ content:attr(data-hint);pointer-events:none;font:800 clamp(15px,2.1vmin,19px)/1.3 system-ui,sans-serif;
+ color:#fffcf0;text-shadow:0 1px 2px #091735,0 0 6px #021435
+}
+#readyCue canvas{pointer-events:none}
+#keys #readyCue.inkChoice canvas{width:clamp(130px,42vmin,208px);height:auto}
+#keys #readyCue:focus-visible{outline-offset:-6px}
+
+/* The recording a slow phone plays while the game loads, where the film will be. */
+#early{position:fixed;overflow:hidden;pointer-events:none}
+html:not(.early) #early{display:none}
+#early video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+#early video.shown{opacity:1}

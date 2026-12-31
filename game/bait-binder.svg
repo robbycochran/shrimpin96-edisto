@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="202" viewBox="0 0 640 202" role="img" aria-labelledby="title desc">
+  <title id="title">The Original Bait Binder · Mock ad, not sponsored</title>
+  <desc id="desc">A painted shrimp on a tackle shop sign. Add water. Press ’em flat.</desc>
+  <defs>
+    <linearGradient id="cream" x2="0" y2="1">
+      <stop stop-color="#fff9da"/><stop offset="1" stop-color="#ffdf98"/>
+    </linearGradient>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".9" fill="#a05c32" opacity=".26"/>
+      <circle cx="4" cy="4" r=".9" fill="#a05c32" opacity=".26"/>
+    </pattern>
+    <path id="star" d="m0 -9 2.35 6.25 6.65 .32 -5.2 4.25 1.74 6.49L0 3.6l-5.54 3.71L-3.8.82-9-3.43l6.65-.32z"/>
+    <path id="screw" d="M-4 0A4 4 0 1 0 4 0A4 4 0 1 0-4 0"/>
+  </defs>
+  <rect x="4" y="4" width="632" height="194" rx="16" fill="#0a3441" stroke="#ffedb9" stroke-width="4"/>
+  <rect x="10" y="10" width="620" height="150" rx="11" fill="url(#cream)"/>
+  <rect x="10" y="10" width="620" height="150" rx="11" fill="url(#dots)"/>
+  <g fill="#935c34">
+    <use href="#screw" x="22" y="23"/><use href="#screw" x="618" y="23"/>
+    <use href="#screw" x="22" y="147"/><use href="#screw" x="618" y="147"/>
+  </g>
+  <g transform="translate(9 -1)">
+    <circle cx="85" cy="86" r="66" fill="#0a3b48"/>
+    <circle cx="85" cy="86" r="60" fill="none" stroke="#40b1aa" stroke-width="3"/>
+    <g fill="none" stroke="#ffefba" stroke-linecap="round" stroke-width="2.3">
+      <path d="M44 72C17 46 66 13 117 50M49 72C-12 61 40 122 80 112"/>
+      <path d="M59 84Q58 102 44 102M68 85Q68 101 54 105M77 84Q79 98 67 104M86 85Q91 96 79 101"/>
+    </g>
+    <g fill="#f0643d" stroke="#082d39" stroke-width="3" stroke-linejoin="round">
+      <path d="M51 68 27 58 55 60Q80 39 103 53Q148 76 120 105Q104 120 81 122L68 119Q63 107 80 104Q103 102 98 88Q94 79 80 86Q56 96 38 79L50 76Z" stroke="#fff3cc" stroke-width="7"/>
+      <path d="M51 68 27 58 55 60Q80 39 103 53Q148 76 120 105Q104 120 81 122L68 119Q63 107 80 104Q103 102 98 88Q94 79 80 86Q56 96 38 79L50 76Z"/>
+      <path d="M51 69Q45 76 66 75L54 79Q70 89 84 79L77 85 56 86 39 79Z" fill="#ffbd77" stroke="none"/>
+      <path d="M86 50Q97 66 86 82M106 56Q113 69 96 84M122 70Q124 84 100 90M129 89Q119 99 99 96M118 107Q98 113 93 102M96 118Q85 116 83 104" fill="none"/>
+      <path d="M77 110Q58 101 42 111Q49 120 59 120Q48 123 46 132Q63 137 75 120Q76 130 86 134L87 121Z" stroke="#ffedbc" stroke-width="2"/>
+      <path d="M57 116 78 115 60 127M72 66Q78 66 81 62" fill="none" stroke-width="2"/>
+      <circle cx="61" cy="65" r="6" stroke="#ffefc0" fill="#062d39" stroke-width="2"/>
+      <path d="M66 57Q75 51 82 54M93 55 99 58M109 62 114 67" fill="none" stroke="#ffd398" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="bold">
+    <g fill="#b33921">
+      <path d="M178 33L263 30V36ZM605 33L520 30V36Z"/>
+      <use href="#star" x="282" y="33"/><use href="#star" x="501" y="33"/>
+      <text x="392" y="40" font-size="21" letter-spacing="2.8" textLength="183" lengthAdjust="spacingAndGlyphs">THE ORIGINAL</text>
+    </g>
+    <g transform="translate(12 0) skewX(-8)" stroke-linejoin="round">
+      <text x="391" y="109" font-size="75" font-weight="900" letter-spacing="-2" textLength="426" lengthAdjust="spacingAndGlyphs" fill="#ed7440" stroke="#ed7440" stroke-width="6">BAIT BINDER</text>
+      <text x="389" y="105" font-size="75" font-weight="900" letter-spacing="-2" textLength="426" lengthAdjust="spacingAndGlyphs" fill="#073541" stroke="#073541" stroke-width="3.5">BAIT BINDER</text>
+    </g>
+    <text x="390" y="143" font-size="26" font-style="italic" fill="#84311f">Add water. Press ’em flat.</text>
+    <text x="320" y="186" fill="#fff7da" font-size="20" letter-spacing="2">MOCK AD  ·  NOT SPONSORED</text>
+  </g>
+</svg>

@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "courses": [
+    {
+      "id": "edisto-beans",
+      "title": "Bean Run",
+      "place": "South Edisto River",
+      "kind": "beans",
+      "radio": {"at": "first-can", "call": "beans", "offer": "offer-beans"},
+      "pickupRadiusM": 6,
+      "start": [-1125, -1878],
+      "cans": [
+        [-1196, -1969, "Original"],
+        [-1277, -2095, "Baked"],
+        [-1345, -2233, "Barbeque"],
+        [-1444, -2346, "Chilee"],
+        [-1562, -2444, "Smoked Hickory"],
+        [-1671, -2549, "Zestee"],
+        [-1753, -2675, "Carolina Gold"],
+        [-1817, -2816, "Ghost Pepper"],
+        [-1905, -2938, "Lowcountry Boil"]
+      ],
+      "need": 5,
+      "finish": [-1991, -3035],
+      "finishRadiusM": 35
+    },
+    {
+      "id": "sound-pots",
+      "title": "Crab Pot Slalom",
+      "place": "St. Helena Sound",
+      "kind": "slalom",
+      "radio": {"at": "halfway", "call": "helena", "offer": "offer-pots"},
+      "count": 12,
+      "need": 6,
+      "passFirst": "left",
+      "laneM": [3, 22],
+      "start": [-1139, 3960],
+      "finish": [-2503, 4018],
+      "finishRadiusM": 35
+    },
+    {
+      "id": "fenwick-bend",
+      "title": "Beat the Bend",
+      "place": "Fenwick Cut",
+      "kind": "sprint",
+      "radio": {"at": "start", "call": "fenwick", "offer": "offer-bend"},
+      "limitSec": 30,
+      "slowSec": 45,
+      "start": [-5303, -4098],
+      "guides": [[-5414, -3984], [-5544, -3848]],
+      "finish": [-5882, -3887],
+      "finishRadiusM": 35
+    }
+  ],
+  "additional": [
+    {
+      "id": "inlet-buckets",
+      "title": "Three Overboard",
+      "place": "South Edisto Inlet",
+      "kind": "recovery",
+      "radio": {"at": "start", "call": "pine", "offer": "offer-buckets"},
+      "start": [-165, 145],
+      "objects": [[-310, 225], [-160, 495], [-130, 320]],
+      "pickupRadiusM": 10
+    },
+    {
+      "id": "edisto-jump",
+      "title": "Stick the Landing",
+      "place": "South Edisto River",
+      "kind": "jump",
+      "radio": {"at": "start", "call": "south", "offer": "offer-jump"},
+      "ramp": "South Edisto jump",
+      "approachM": 190,
+      "offsetM": -18,
+      "boosts": ["Chilee", "Smoked Hickory"],
+      "pickupRadiusM": 5.5
+    },
+    {
+      "id": "ashepoo-throw",
+      "title": "One Good Throw",
+      "place": "Ashepoo River",
+      "kind": "shrimp",
+      "radio": {"at": "start", "call": "ash", "offer": "offer-throw"},
+      "start": [-7766, -3605],
+      "yaw": -1.55
+    },
+    {
+      "id": "mosquito-bonanza",
+      "title": "Shrimp Bonanza",
+      "place": "Mosquito Creek",
+      "kind": "shrimp",
+      "radio": {"at": "start", "call": "mosquito", "offer": "offer-bonanza"},
+      "start": [-9530, -5702],
+      "yaw": -0.1,
+      "schoolSize": 32
+    },
+    {
+      "id": "four-at-the-dock",
+      "title": "Four at the Dock",
+      "place": "Bennett’s Point",
+      "kind": "gators",
+      "radio": {"at": "start", "call": "dot-gators", "chase": "dot-off", "offer": "offer-dock"},
+      "start": [-9384.19, -6434.51],
+      "pickupRadiusM": 7,
+      "yaw": 2.1656,
+      "gators": [
+        [-9409.94, -6400.01, 1.8],
+        [-9432.16, -6354.68, 21],
+        [-9463.25, -6310.51, 38],
+        [-9487.20, -6255.48, 15]
+      ]
+    },
+    {
+      "id": "blue-cooler",
+      "title": "The Blue Cooler",
+      "place": "Mosquito Creek",
+      "kind": "delivery",
+      "radio": {"at": "start", "call": "bucket", "pickup": "dock", "offer": "offer-cooler"},
+      "start": [-9475, -5900],
+      "pickup": [-9521, -6075],
+      "pickupRadiusM": 7,
+      "destination": "B&B dock",
+      "finish": [-9428, -6376],
+      "finishRadiusM": 21
+    },
+    {
+      "id": "cut-the-line",
+      "title": "Cut the Line",
+      "place": "South Edisto River",
+      "kind": "poles",
+      "radio": {"at": "start", "call": "wade-poles", "chase": "wade-chase", "offer": "offer-poles"},
+      "start": [-1010.05, -1126.45],
+      "owner": "Wade",
+      "skiff": [-973.86, -1006.51, 1.0866],
+      "pickupRadiusM": 3,
+      "poles": [
+        [-930.52, -1043.99],
+        [-944.69, -1036.54],
+        [-958.85, -1029.09],
+        [-973.01, -1021.65],
+        [-987.17, -1014.20]
+      ]
+    },
+    {
+      "id": "ice-run",
+      "title": "Ice Run",
+      "place": "Ashepoo River",
+      "kind": "ice",
+      "radio": {"at": "start", "call": "ash", "offer": "scales"},
+      "start": [-9152, -4790],
+      "yaw": -0.1,
+      "schoolSize": 4,
+      "iceSec": 100,
+      "pickupRadiusM": 6,
+      "cans": [
+        [-9169, -4950, "Original"],
+        [-9189, -5148, "Barbeque"],
+        [-9282, -5401, "Zestee"],
+        [-9428, -5671, "Carolina Gold"],
+        [-9511, -5970, "Lowcountry Boil"]
+      ],
+      "finish": [-9418.5, -6389.5],
+      "finishRadiusM": 35,
+      "destination": "B&B dock"
+    },
+    {
+      "id": "ticket",
+      "title": "Local Catch",
+      "place": "North Edisto River",
+      "kind": "errand",
+      "radio": {"at": "turn", "call": "ticket-turn", "offer": "offer-ticket"},
+      "start": [13099, -9355],
+      "points": [[12950, -9441], [12753, -9503]],
+      "other": [12798, -9581]
+    },
+    {
+      "id": "wedding",
+      "title": "One for Luck",
+      "place": "St. Helena Sound",
+      "kind": "errand",
+      "radio": {"at": "turn", "call": "wedding-turn", "offer": "offer-wedding"},
+      "start": [-2820, 4157],
+      "points": [[-2820, 4003]]
+    },
+    {
+      "id": "butter",
+      "title": "Save the Roses",
+      "place": "Ashepoo River",
+      "kind": "errand",
+      "radio": {"at": "turn", "call": "butter-turn", "offer": "offer-butter"},
+      "start": [-6177, 920],
+      "points": [[-6143, 796], [-6101, 711], [-6108, 613], [-6071, 510]]
+    },
+    {
+      "id": "stern",
+      "title": "Stern First",
+      "place": "Steamboat Creek",
+      "kind": "errand",
+      "radio": {"at": "turn", "call": "stern-turn", "offer": "offer-stern"},
+      "start": [6820, -12130],
+      "points": [[6749, -12006], [6770, -12044]]
+    },
+    {
+      "id": "paper",
+      "title": "Paper Route",
+      "place": "Edisto Beach",
+      "kind": "errand",
+      "radio": {"at": "turn", "call": "paper-turn", "offer": "offer-paper"},
+      "start": [7092, -1157],
+      "points": [[7020, -1290]],
+      "heading": 285
+    },
+    {
+      "id": "pinball",
+      "title": "Loose Change",
+      "place": "South Edisto River",
+      "kind": "errand",
+      "radio": {"at": "turn", "call": "pinball-turn", "offer": "offer-pinball"},
+      "start": [-3222, -3690],
+      "points": [[-3095, -3656], [-3030, -3607], [-2947, -3631], [-2883, -3601], [-2822, -3535]]
+    },
+    {
+      "id": "bridge",
+      "title": "Bridge Tender",
+      "place": "Dawhoo River",
+      "kind": "errand",
+      "radio": {"at": "turn", "call": "bridge-turn", "offer": "offer-bridge"},
+      "start": [6258, -13781],
+      "points": [[6398, -13862], [6545, -13967]]
+    },
+    {
+      "id": "tow",
+      "title": "Tow Me Home",
+      "place": "Combahee River",
+      "kind": "errand",
+      "radio": {"at": "turn", "call": "tow-turn", "offer": "offer-tow"},
+      "start": [-13065, 1586],
+      "points": [[-12942, 1586], [-12811, 1548], [-12662, 1599]]
+    },
+    {
+      "id": "radio",
+      "title": "Hot Mic",
+      "place": "Otter Island",
+      "kind": "errand",
+      "radio": {"at": "turn", "call": "radio-turn", "offer": "offer-radio"},
+      "start": [-6461, 2161],
+      "points": [[-6399, 2459]],
+      "heading": 135
+    },
+    {
+      "id": "photo",
+      "title": "Hold Still",
+      "place": "Coosaw River",
+      "kind": "errand",
+      "radio": {"at": "turn", "call": "photo-turn", "offer": "offer-photo"},
+      "start": [-13403, -365],
+      "points": [[-13357, -195]]
+    }
+  ]
+}

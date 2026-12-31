@@ -1,0 +1,77 @@
+/* Each instrument uses the same grid cells. The map stays mounted at
+   its original dimensions so switching pages preserves the projection. */
+#game #chartroom :is(#depthPage,#depthStrip,.depthTool){display:none}
+#game #chartroom #depthKey{
+ grid-area:echo;position:relative;align-self:stretch;justify-self:stretch;min-width:0;min-height:44px;
+ display:flex;align-items:flex-start;justify-content:flex-start;padding:4px 7px;width:auto;height:auto;
+ font:400 17px/1 var(--unit-type);color:#fffbe3;background:transparent;
+ text-shadow:1px 1px 0 #001736;border:none;border-radius:0;box-shadow:none;backdrop-filter:none
+}
+#game #chartroom[data-page=depth] #depthKey{
+ align-items:center;justify-content:center;font-size:22px;background:var(--key);color:var(--carbon);
+ border:1px solid #183e52;text-shadow:none;box-shadow:inset 1px 1px #dfffff,inset -1px -2px #3591b6
+}
+#game #chartroom[data-page=depth] :is(#plotWell,.plotStrip){visibility:hidden}
+#game #chartroom[data-page=depth] #depthPage{
+ display:grid;grid-area:map;grid-template-rows:minmax(0,1fr) 22px;min-width:0;min-height:0;background:#0a2650
+}
+#historyPlot{display:block;width:100%;height:100%;min-width:0;min-height:0;image-rendering:pixelated}
+#depthPage .times,#game #chartroom[data-page=depth] #depthStrip{
+ display:flex;align-items:center;justify-content:space-between;padding:0 7px;
+ font:400 17px/1 var(--unit-type);color:#e6f6fd;background:#0d284e
+}
+#game #chartroom[data-page=depth] #depthStrip{
+ grid-area:strip;color:var(--carbon);background:var(--film);border-bottom:1px solid var(--carbon)
+}
+#depthStrip b{font-weight:400}
+#depthPage .times{padding-right:43px}
+#game.finderKeys #chartroom[data-page=depth] #chartTools > :is(button:not(.depthTool),#placeList){display:none}
+#game.finderKeys #chartroom[data-page=depth] #chartTools{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(min-aspect-ratio:13/10) and (min-width:540px){
+ #game.finderKeys #chartroom[data-page=depth] #chartTools{
+  grid-template-columns:1fr;grid-template-rows:repeat(5,minmax(44px,1fr))
+ }
+}
+#game.finderKeys #chartroom[data-page=depth] #chartTools button.depthTool{display:flex;justify-content:center;align-items:center}
+#game.finderKeys #chartroom[data-page=depth] #chartTools [aria-pressed=true]{background:#103d63;color:#efffff;box-shadow:inset 1px 1px 2px #0a1e38}
+#game.finderKeys #chartroom #chartTools button:disabled{opacity:.68}
+#game.finderKeys #chartroom button:focus-visible{outline:2px solid #e7a72e;outline-offset:-3px}
+#game.finderKeys #chartroom :is(button:enabled:active,#placeList:active){
+ filter:brightness(.81);box-shadow:inset 1px 3px 4px #00142a99
+}
+
+/* Identify the settings tray without shifting the common pause and drive keys. */
+#game.finderKeys #chartroom[data-mode=settings] #waterway{display:none}
+#game.finderKeys #chartroom[data-mode=settings] .place:before{
+ content:'SETTINGS';font:400 21px/1 var(--unit-type);color:var(--carbon)
+}
+
+/* The depth readout is the whole touch target. Keep the cast on deck
+   behind the instrument, with just the range controls and a way back. */
+#game.finderKeys #rodView .rodPlace{position:relative;padding-right:78px}
+#game.finderKeys #rodSonar{
+ position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;
+ padding:0 10px;border:0;border-radius:0;background:none;color:#a9f0ff;box-shadow:none;
+ -webkit-backdrop-filter:none;backdrop-filter:none;
+ font:bold 14px ui-monospace,monospace;text-shadow:1px 2px 1px #021017
+}
+#game.finderKeys #rodSonar:focus-visible{outline:2px solid #ffdc79}
+#game.finderKeys #rodView #stowRod{flex-shrink:0}
+@media(max-width:385px){
+ #game.finderKeys #rodView #stowRod .skiff{display:none}
+ #game.finderKeys #rodView .rodPlace{padding-right:68px}
+ #game.finderKeys #rodSonar{font-size:13px;padding-right:8px}
+}
+#game.finderKeys #rodView[inert]{visibility:hidden}
+#game.finderKeys #chartroom[data-fishing] :is(#depthKey,#boatMenu),
+#game.finderKeys #chartroom[data-fishing] #chartTools :is(#holdTrace,#snackKey){display:none}
+#game.finderKeys #chartroom[data-fishing] #chartTools{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-aspect-ratio:13/10) and (min-width:540px){
+ #game.finderKeys #chartroom[data-fishing] #plotGrid{
+  grid-template-areas:'echo data keys' 'strip strip keys' 'map map keys';
+  grid-template-rows:var(--readings) var(--page-title) minmax(0,1fr)
+ }
+ #game.finderKeys #chartroom[data-fishing] #chartTools{
+  grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(44px,1fr))
+ }
+}

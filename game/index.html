@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="renderer" content="auto">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#102e39">
+  <title>Shrimpin’ ’96 · Edisto, SC</title>
+  <link rel="manifest" href="dock.webmanifest">
+  <link rel="apple-touch-icon" href="dock-180.png">
+  <meta name="apple-mobile-web-app-title" content="Shrimpin’ ’96">
+  <link rel="icon"  href="captain.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="club.css">
+  <link rel="stylesheet" href="viewer.css">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="touch.css">
+  <link rel="stylesheet" href="missions/rescue.css">
+  <link rel="stylesheet" href="outdoors.css">
+  <link rel="stylesheet" href="missions/patrol.css">
+  <script type="importmap">
+    {"imports":{"three":"./node_modules/three/build/three.core.js","three/webgpu":"./node_modules/three/build/three.webgpu.js","three/tsl":"./node_modules/three/build/three.tsl.js","three/addons/":"./node_modules/three/examples/jsm/"}}
+  </script>
+  <script type="module" async src="crew/crew-art.js" data-solo data-crew="crew/crew-faces.webp crew/crew-prints.webp"></script>
+</head>
+<body>
+  <main id="game">
+    <canvas id="view" aria-label="3D driving view of the Montauk in Big Bay Creek"></canvas>
+    <div class="shade"></div>
+    <div id="hud">
+      <div class="airwaves">
+        <div class="extras">
+          <button id="radio" title="Fleet radio (Q)" aria-haspopup="dialog" aria-controls="radioCard" aria-keyshortcuts="Q">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M8 8a5.7 5.7 0 0 0 0 8m8-8a5.7 5.7 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>
+            <span><span class="radioTitle">Radio · </span><span id="fleetCount">…</span></span>
+          </button>
+        </div>
+        <button class="micSwitch" id="mic" aria-keyshortcuts="X" aria-pressed="false" aria-label="Microphone" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6"/><path class="slash" d="M3 3l18 18"/></svg>
+          <span id="micLabel">Mic off</span><i class="vu tx" aria-hidden="true"></i>
+        </button>
+        <span id="incoming" role="status" hidden><i class="vu rx" aria-hidden="true"></i><span id="caller"></span></span>
+      </div>
+      <div id="callsigns"></div>
+      <div id="aidCard" hidden>
+        <svg id="aidArrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 21 22 12 17 3 22Z" fill="currentColor"/></svg>
+        <div><small id="aidTitle"></small><strong id="aidDetail"></strong></div>
+        <button type="button" id="aidAction" hidden><span id="aidVerb"></span><kbd>V</kbd></button>
+        <button type="button" id="aidCancel" aria-label="Dismiss rescue call">×</button>
+      </div>
+      <button id="patrolSignal" aria-label="Hold to look back at the patrol boat" aria-keyshortcuts="Space Enter" hidden>
+        <svg id="patrolArrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 21 22 12 17 3 22Z"/></svg>
+        <small>Look back</small>
+      </button>
+      <output id="metrics" hidden></output>
+      <div class="compass"><canvas id="tape" width="800" height="86"></canvas><i></i></div>
+      <div class="tools">
+        <div class="tripTools" role="group" aria-label="Activities">
+          <button id="fish" title="Shrimping & trolling motor (B)" aria-label="Shrimping" aria-pressed="false">
+            <img src="captain.svg" alt="" width="26" height="23">
+            <span id="fishLabel">Shrimp</span>
+          </button>
+          <button id="openRod" aria-keyshortcuts="Z" title="Rod fishing (Z)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q9-9 18 0-9 9-18 0Zm18 0 3-5v10l-3-5ZM10 8q2 4 0 8m-3-5v.25"/></svg>Fish</button>
+          <button id="openLens" aria-keyshortcuts="K" title="Wildlife camera (K)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg>Camera</button>
+        </div>
+        <div class="viewTools" role="group" aria-label="View">
+          <button id="touchView" data-key="c" aria-label="Switch boat view" title="Switch boat view (C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          <button type="button" id="wideView" aria-label="Full screen" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path class="off" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path class="on" d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></svg>
+          </button>
+          <button type="button" id="pause" title="Pause and menu (P)" aria-label="Pause and menu">
+            <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span>
+          </button>
+        </div>
+      </div>
+      <button class="chart" id="overhead" aria-expanded="false" aria-controls="chartroom" aria-label="Expand map" aria-describedby="here" title="Live depth map">
+        <canvas id="map" width="440" height="440" aria-label="Channel map with the bow pointing up"></canvas>
+        <span id="mapHeading" aria-hidden="true"></span><strong>MAP ↗︎</strong>
+        <span id="here" role="status" aria-atomic="true" hidden><b id="areaName"></b><small id="nearName"></small></span>
+      </button>
+      <button id="logbook" aria-label="Weather and tides" title="Weather, trip clock and tides">
+        <span id="tripClock"></span><strong id="tideDepth"></strong>
+        <span id="currentMeter" hidden></span>
+        <span class="sounder"><span id="shortTime"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10M6 8l4 4 4-4M2 16q2-2 4 0t4 0 4 0 4 0"/></svg><span id="shortDepth"></span></span>
+      </button>
+      <div id="trim" hidden><button data-key="[" aria-label="Trim down">[ −</button><b></b><button data-key="]" aria-label="Trim up">+ ]</button></div>
+      <div class="instruments">
+        <button id="snackCount" title="See snacks in the cooler" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="2.5"/><path d="M5 5v14a7 2.5 0 0 0 14 0V5M5 14a7 2.5 0 0 0 14 0"/></svg>
+          <span id="canTally"></span><span id="canText"></span>
+        </button>
+        <div class="cluster">
+          <svg id="scale" viewBox="0 0 180 180" aria-hidden="true"></svg>
+          <strong id="speed">0</strong><span class="unit">KNOTS</span>
+          <span id="gear" aria-label="Gear">N</span>
+        </div>
+      </div>
+      <div id="line" hidden>
+        <button class="trip" id="cooler" title="Open the ice chest"><span><b id="count">0 / 48</b><span id="countLink"> · COOLER ↗</span></span><span id="marks"></span></button>
+        <div class="task">
+          <div class="cue"><span id="guide"></span><div id="meter" aria-hidden="true" hidden><i></i></div></div>
+          <button id="net" aria-describedby="guide"><kbd>Space</kbd><span id="verb"></span></button>
+        </div>
+        <button id="plant" title="Set one pole (E)">+ Pole</button>
+        <i id="soak"></i>
+        <div id="intel"><span id="conditions"></span> <b id="spread"></b></div>
+      </div>
+      <div class="hints">
+        <span><kbd data-key="w">W</kbd>Throttle</span>
+        <span><kbd data-key="s">S</kbd>Reverse</span>
+        <span><kbd data-key="a">A</kbd><kbd data-key="d">D</kbd>Steer</span>
+        <span><kbd data-key="c">C</kbd>View</span>
+        <span><kbd data-key="b">B</kbd><span id="activity">Shrimping</span></span>
+      </div>
+      <div class="touch">
+        <button data-key="a" aria-label="Steer left">‹</button><button data-key="d" aria-label="Steer right">›</button>
+        <button data-key="s" aria-label="Reverse">REV</button><button data-key="w" aria-label="Throttle">FWD</button>
+      </div>
+      <div class="padHints" aria-hidden="true">
+        <span><kbd>RT</kbd>Throttle</span><span><kbd>LT</kbd>Reverse</span><span><kbd>L</kbd>Steer</span><span><kbd>R</kbd>Look</span>
+        <span><kbd>A</kbd>Net</span><span><kbd>LB</kbd>Pole</span><span><kbd>Y</kbd>View</span><span><kbd>☰</kbd>Menu</span>
+      </div>
+      <button id="landingRig" class="dockAction" hidden title="Trailer up to customize (L)"><small></small><b>Trailer up</b></button>
+      <button id="market" class="dockAction" hidden><small>B&amp;B Seafood · Bennett’s Point</small><b></b></button>
+      <div id="towCall">
+        <svg aria-hidden="true" viewBox="0 0 42 42">
+          <circle cx="21" cy="21" r="14" fill="none" stroke="#fdf3d2" stroke-width="10"/>
+          <circle cx="21" cy="21" r="14" fill="none" stroke="#f15632" stroke-width="11" stroke-dasharray="10 12" stroke-dashoffset="5"/>
+        </svg>
+        <div role="status"><small id="towHint"></small><strong id="towMessage"></strong></div>
+        <button type="button" id="towAction" hidden><span id="towLabel"></span><kbd>Space</kbd></button>
+      </div>
+      <button id="pilotStatus" hidden>Take helm</button>
+      <div id="toast" role="status" aria-atomic="true"></div>
+    </div>
+    <button id="returnHome" hidden><b id="ticketTitle"></b><span id="returnPort"></span></button>
+    <div id="rodView" hidden role="region" aria-label="Rod fishing">
+      <div id="rodAim"></div>
+      <header><div class="rodPlace"><b id="rodZone"></b><small id="rodDepth"></small></div>
+        <button id="rodZoom" title="Zoom into this catch (+) or reset (0)">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21M7 10h6"/><path id="rodPlus" d="M10 7v6"/></svg>
+          <span><b id="rodZoomTitle">Zoom in</b><small>Drag to turn</small></span>
+        </button>
+        <button id="stowRod" title="Stow rod (Esc)" aria-label="Stow rod and drive">Drive <span>×</span></button>
+      </header>
+      <div class="rodFoot">
+        <div class="rodCue">
+          <strong role="status" id="rodPrompt" aria-describedby="rodFish"></strong>
+          <div id="rodFish" class="fishNotes" hidden></div>
+          <small id="rodNote"></small>
+          <div id="rodGauge" hidden><i></i></div>
+        </div>
+        <button id="rodAction" title="Cast, strike or reel (Space)">Cast</button>
+      </div>
+    </div>
+    <div id="fieldCamera" hidden role="region" aria-label="Wildlife camera">
+      <div id="panGlass"></div>
+      <div id="ocular">
+        <svg class="optics" width="0" height="0" aria-hidden="true">
+          <filter id="glassBend" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feImage id="ocularMap" width="100%" height="100%" preserveAspectRatio="none" result="bend"/>
+            <feDisplacementMap id="ocularBend" in="SourceGraphic" in2="bend" xChannelSelector="R" yChannelSelector="G" result="signal"/>
+            <feOffset in="signal" dx="2" result="trail"/>
+            <feColorMatrix in="trail" values=".48 0 0 0 0  0 .09 0 0 0  0 0 .24 0 0  0 0 0 1 0" result="late"/>
+            <feColorMatrix in="signal" values=".52 0 0 0 0  0 .91 0 0 0  0 0 .76 0 0  0 0 0 1 0" result="now"/>
+            <feComposite in="now" in2="late" operator="arithmetic" k2="1" k3="1"/>
+          </filter>
+        </svg>
+        <div class="static"></div>
+        <svg class="tapeMode" viewBox="0 0 46 10" aria-hidden="true">
+          <path d="M1 1h17v8H1zM4 7h11M6 4.5h.1m6.9 0h.1"/>
+          <text x="23" y="9">SP</text>
+        </svg>
+        <svg class="tapeZoom" viewBox="0 0 70 10" aria-hidden="true">
+          <text x="0" y="9">W</text><path d="M13 5h43"/><text x="62" y="9">T</text>
+          <rect id="zoomMark" x="12" y="1" width="3" height="8"/>
+        </svg>
+        <span class="targetMark" aria-hidden="true"></span>
+        <canvas id="cameraStamp" role="img" width="268" height="72"></canvas>
+      </div>
+      <div class="lensTop">
+        <button type="button" id="nextSubject" title="Follow the next animal or landmark (N)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V4h5m8 0h5v4m0 8v4h-5M8 20H3v-4"/><circle cx="12" cy="12" r="3"/></svg>
+          <span id="subject">Free aim</span><span aria-hidden="true">›</span>
+        </button>
+        <button id="followSubject" type="button" aria-pressed="true" title="Follow wildlife and landmarks (F)">
+          <i aria-hidden="true"></i> Follow
+        </button>
+        <button id="closeLens" aria-label="Close camera" title="Back to boat (Esc)">×</button>
+      </div>
+      <div class="lensBottom">
+        <p id="photoNote" role="status" aria-atomic="true"></p>
+        <div class="cameraBar">
+          <button id="wider" aria-label="Zoom out">−</button>
+          <output id="lensPower"></output>
+          <button id="closer" aria-label="Zoom in">+</button>
+          <button id="shutter" aria-label="Take photo" title="Take photo (Space)"><i></i></button>
+          <button id="openRoll" title="Trip photos" aria-label="Open trip photos">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M5 15l4-4 3 3 3-4 5 5M4 17h16"/><circle cx="9" cy="8" r="1"/></svg>
+            <b id="rollCount">0</b>
+          </button>
+        </div>
+      </div>
+    </div>
+    <dialog id="tripRoll" aria-labelledby="rollTitle">
+      <header>
+        <h2 id="rollTitle"><b>VHS</b> Tape review</h2>
+        <button type="button" id="closeRoll" aria-label="Close trip photos">×</button>
+      </header>
+      <div id="photoReview" hidden>
+        <div class="monitor">
+          <img alt="" id="photoPrint">
+          <div class="tapeOSD" aria-hidden="true"><span id="tapeState"></span><span id="frameCount"></span></div>
+        </div>
+        <div class="transport">
+          <div id="photoCaption"></div>
+          <div class="deckKeys">
+            <button type="button" id="previousPrint" aria-label="Previous photo" title="Previous photo (←)">◀◀</button>
+            <button type="button" id="playTape">▶ Play</button>
+            <button type="button" id="nextPrint" aria-label="Next photo" title="Next photo (→)">▶▶</button>
+            <a id="savePrint" download>Save photo</a>
+          </div>
+          <div id="negatives" role="group" aria-label="Choose a photo"></div>
+        </div>
+      </div>
+      <p id="filmHelp">Use the white shutter to record your first frame.</p>
+    </dialog>
+    <div id="sheet" hidden>
+      <section role="dialog" aria-modal="true" aria-label="Paused">
+        <header>
+          <div class="crewPatch">
+            <img class="captain" src="captain.svg" width="64" height="56" alt="">
+            <div><img class="masthead" src="decals/first-light.webp" width="168" height="53" alt="Shrimpin’ ’96">
+              <h2 id="location">Big Bay Creek</h2></div>
+          </div>
+          <div class="utilities">
+        <button type="button" id="pauseRadio" aria-keyshortcuts="Q" aria-haspopup="dialog" aria-controls="radioCard" title="Fleet radio" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M8 8a5.7 5.7 0 0 0 0 8m8-8a5.7 5.7 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>
+          <span id="pauseCount">Radio</span>
+        </button>
+        <button type="button" id="captions" aria-label="Recorded radio and ramp captions" aria-pressed="false"><span aria-hidden="true">CC</span></button>
+        <button type="button" id="audio" title="Game sound (M)" aria-label="Game sound" aria-pressed="true">
+          <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M15.8 8.5a5 5 0 0 1 0 7M18.7 5.6a9 9 0 0 1 0 12.8"/></svg>
+        </button>
+        <button type="button" id="expand" title="Fullscreen (F)" aria-label="Fullscreen" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path class="off" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path class="on" d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></svg>
+        </button>
+          </div>
+        </header>
+        <p id="spec"></p>
+        <button id="resume" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg><span>Resume</span></button>
+        <button id="updateGame" hidden>Update ready · Restart</button>
+        <div class="shortcuts">
+          <button id="rig"><svg viewBox="0 0 24 24"><path d="M3 9h18v11H3zM8 9V5h8v4M3 13h18M10 12h4v3h-4z"/></svg>Loadout</button>
+          <button data-go="time"><svg viewBox="0 0 24 24"><path d="M3 15h18M6 15a6 6 0 0 1 12 0M12 3v3M3 6l2 2M21 6l-2 2M3 20q3-2 6 0t6 0t6 0"/></svg>Weather</button>
+          <button id="inspect"><svg viewBox="0 0 24 24"><path d="M2 7h20v4H2zM4 11v9h16v-9M8 7V4h8v3M10 14h4"/></svg><span id="inspectLabel">Cooler</span> <span class="hold"><b id="iceCount"></b><span id="balance" hidden></span></span></button>
+          <button id="crew" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 5a3 3 0 0 1 0 6m2 3q4 1 4 6"/></svg><span id="crewLabel">Crew view</span></button>
+          <button data-go="controls"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.3 2.8Q12 12.5 12 14m0 3v.1"/></svg>How to play</button>
+          <button id="relaunch"><svg viewBox="0 0 24 24"><path d="m2 13 10-4 10 4-3 5M2 13l3 5M7 11V6h10v5M12 6V3M2 20q3-2 6 0t6 0t6 0"/></svg>New trip</button>
+        </div>
+        <button type="button" id="minimalHelm" role="switch" aria-checked="false" hidden>
+          <span>Minimalist controls<small>Steering and throttle</small></span><i aria-hidden="true"></i>
+        </button>
+        <div id="releaseBar">
+          <button id="feedback" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-5l-6 4zM7 9h10M7 13h6"/></svg>
+            <span>Feedback</span>
+          </button>
+          <button id="alertMenu" data-go="alerts" hidden>Alerts</button>
+          <button id="devMenu" data-go="dev">Dev</button>
+        </div>
+      </section>
+    </div>
+    <dialog class="port" id="screenGuide" aria-labelledby="screenTitle">
+      <button class="dismiss" id="dismissGuide" aria-label="Close full screen help">×</button>
+      <div class="eyebrow">Shrimpin’ ’96 &nbsp; / &nbsp; Display</div>
+      <h2 id="screenTitle">Play full screen</h2>
+      <div id="safariSteps">
+        <p>To get rid of Safari’s bars, launch the game from your Home Screen.</p>
+        <ol>
+          <li>Tap <strong>Share</strong> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9H4v13h16V9h-4M12 15V2M7 7l5-5 5 5"/></svg> or <strong>••• → Share</strong>.</li>
+          <li>Choose <strong>Add to Home Screen</strong>. Turn on <strong>Open as Web App</strong> and tap <strong>Add</strong>.</li>
+          <li><img alt="" loading="lazy" width="38" height="38" src="dock-180.png"> Open the new <strong> Shrimpin’ ’96 </strong> icon.</li>
+        </ol>
+      </div>
+      <p id="noFullscreen" hidden>This browser blocked full screen. You can still hide the gauges and keep driving.</p>
+      <button type="button" class="send" id="clearHere">Hide gauges in this tab</button>
+    </dialog>
+    <div id="towFade" aria-hidden="true"></div>
+    <dialog class="port" id="historyPanel" aria-labelledby="historyTitle">
+      <button type="button" class="dismiss" id="closeHistory" aria-label="Close play history">×</button>
+      <div class="eyebrow">Shrimpin’ ’96 &nbsp; / &nbsp; Dev</div>
+      <h2 id="historyTitle">Play history</h2>
+      <div class="historyPick">
+        <select id="sessionPick" aria-label="Choose play session"></select>
+        <button type="button" id="issuesOnly" aria-pressed="false">Issues</button>
+      </div>
+      <div id="noReports" hidden>No errors or graphics interruptions recorded.</div>
+      <div id="logContent">
+        <div class="sessionHead">
+          <strong id="sessionState"></strong>
+          <span id="sessionBuild"></span>
+        </div>
+        <dl id="sessionStats">
+          <div><dt>Underway</dt><dd id="logTime"></dd></div>
+          <div><dt>Shrimp</dt><dd id="logCatch"></dd></div>
+          <div><dt>Top speed</dt><dd id="logSpeed"></dd></div>
+        </dl>
+        <p id="logActivity"></p>
+        <div id="lastIncident" hidden></div>
+        <div class="logButtons">
+          <button id="reportSession" type="button">Add to feedback</button>
+          <button id="saveSession" type="button">Save JSON</button>
+        </div>
+        <small id="logPrivacy"></small>
+        <details id="logMetrics">
+          <summary>Performance</summary>
+          <div id="logPace" aria-hidden="true"></div>
+          <small id="logPaceNote"></small>
+          <dl id="logMeasures"></dl>
+        </details>
+        <div class="eventTitle"><strong>Timeline</strong><small>Latest first</small></div>
+        <ol id="logTimeline"></ol>
+        <button type="button" id="moreEvents" hidden>Show earlier events</button>
+        <small id="earlierEvents" hidden></small>
+      </div>
+      <div id="logOptions">
+        <label><input id="saveHistory" type="checkbox"> Keep recent sessions</label>
+        <button type="button" id="clearHistory">Clear history</button>
+      </div>
+      <small id="storageNote"></small>
+    </dialog>
+    <dialog class="port" id="feedbackPanel" aria-labelledby="noteTitle">
+      <button class="dismiss" id="dismissNote" aria-label="Close feedback">×</button>
+      <div class="eyebrow">Shrimpin’ ’96 &nbsp; / &nbsp; Playtest</div>
+      <h2 id="noteTitle">Feedback</h2>
+      <form id="noteForm">
+        <fieldset aria-label="Type of feedback">
+          <label><input type="radio" name="kind" value="Issue" checked>Issue</label>
+          <label><input type="radio" name="kind" value="Idea">Idea</label>
+          <label><input type="radio" name="kind" value="Highlight">Highlight</label>
+        </fieldset>
+        <div class="noteHeading"><label for="note" id="noteQuestion">What went wrong?</label><span id="characters">0 / 1200</span></div>
+        <textarea id="note" rows="4" maxlength="1200" required placeholder="What were you doing when it happened?"></textarea>
+        <label class="contextOption"><input type="checkbox" id="includeTrip" checked>Include game details</label>
+        <p id="tripDetails"></p>
+        <p id="privacy"></p>
+        <button type="submit" class="send" id="submitNote">Send feedback</button>
+      </form>
+      <p id="noteStatus" role="status"></p>
+      <button class="send" id="noteDone" hidden>Done</button>
+    </dialog>
+    <div id="club" hidden>
+      <section role="dialog" aria-modal="true" aria-labelledby="headline">
+        <header>
+          <div><div class="eyebrow">SHRIMPIN’ ’96 &nbsp; / &nbsp; ACE BASIN</div>
+            <h2 id="headline"></h2></div>
+          <button id="closeRig" aria-label="Back">×</button>
+        </header>
+        <div class="scrollPanel">
+          <div id="schedule" hidden>
+            <small id="fleetWeather" hidden></small>
+            <label>Weather<select id="weather"></select></label>
+            <small id="weatherHint"></small>
+            <label>Light<select id="lightPreset">
+              <option value="0">Sunrise</option><option value="1">Early morning</option>
+              <option value="2">Midday</option><option value="3">Evening</option><option value="4">Night</option>
+            </select></label>
+            <label>Time speed<select id="rate"><option value="0">Hold time</option><option value="1">1× · real time</option><option value="6">6×</option><option value="12">12×</option><option value="30">30×</option><option value="60">60×</option><option value="120">120×</option><option value="300">300×</option></select></label>
+            <div id="forecast"></div>
+            <label>Tidal drift<input type="checkbox" id="tidalDrift" aria-describedby="driftInfo"></label>
+            <label id="holdField" hidden>Hold while fishing<input type="checkbox" id="holdTide" checked></label>
+            <small id="driftInfo"></small>
+            <details id="dateSettings">
+              <summary id="dateSummary">Set date &amp; time</summary>
+              <label>Edisto date<input type="date" min="2025-01-02" max="2028-12-30" id="tripDate" required></label>
+              <label>Local time<input type="time" id="tripHour" required></label>
+              <button id="now">Now in Edisto</button>
+              <small>NOAA 8667676 · Edisto Marina, feet above MLLW. Weather is simulated. For play only.</small>
+            </details>
+          </div>
+          <div id="dev" hidden>
+            <button type="button" id="openHistory" hidden aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-9 2 2h3"/></svg>
+              Play history <span id="historyBadge">On device</span>
+            </button>
+            <label id="reportControl" hidden>Share play history<input type="checkbox" id="reportPlay"></label>
+            <details open><summary>Driving</summary><div id="driving"></div></details>
+            <details><summary>Shrimping</summary><div id="fishing"></div>
+              <small id="poleNote" hidden>Pole changes apply to your next line.</small>
+            </details>
+            <details id="crewSettings"><summary>Crew</summary>
+              <div id="crewList" role="group" aria-label="Assign crew" aria-describedby="crewNote"></div>
+              <small id="crewNote" role="status"></small>
+            </details>
+            <details id="videoSettings"><summary>Graphics</summary>
+              <div class="graphicsPicks">
+                <label>Renderer<select id="rendererChoice" autocomplete="off" aria-describedby="rendererNote">
+                  <option value="a">Auto</option>
+                  <option value="g">WebGPU</option>
+                  <option value="f">WebGL 2</option>
+                </select></label>
+                <small id="rendererNote" role="status"></small>
+                <label>Quality<select id="quality" autocomplete="off" aria-describedby="qualityNote">
+                  <option value="auto" selected>Performance</option>
+                  <option value="fidelity">Fidelity</option>
+                </select></label>
+                <small id="qualityNote" role="status"></small>
+                <label>Picture<select id="picture" autocomplete="off" aria-describedby="pictureNote">
+                  <option value="off" selected>Clean</option>
+                  <option value="film">90s film</option>
+                  <option value="vhs">VHS tape</option>
+                </select></label>
+                <small id="pictureNote"></small>
+              </div>
+              <div id="nightSettings" hidden>
+                <label>Helm LCD<select id="nightLCD"><option value="off">Original</option><option value="amber">Amber</option><option value="mint">Mint</option><option value="ice">Ice</option></select></label>
+                <label>Lamp glow<input type="checkbox" id="nightGlow"></label>
+                <label>Creek mist<select id="nightAir"><option value="off">Off</option><option value="mist">Mist</option><option value="rays">Mist + light rays</option></select></label>
+                <small>Use Weather &amp; tides to try night, sunrise or evening. Switch to Helm to see the LCD.</small>
+              </div>
+              <div id="lookRows"></div>
+              <label>Bodycam at the helm in landscape<input type="checkbox" id="bodycam"></label>
+              <label>Show graphics data<input type="checkbox" id="showStats"></label>
+              <div class="benchLinks">
+                <a class="gpuTrial" id="goBenchmark" href="?benchmark" target="_blank" rel="noopener">Compare renderers ↗</a>
+                <a class="gpuTrial" href="gpu/" target="_blank" rel="noopener">Creek benchmark ↗</a>
+              </div>
+            </details>
+            <details id="adPreview"><summary>Bait Binder mock ad</summary>
+              <img class="tackleAd" loading="lazy" src="bait-binder.svg" width="640" height="202" alt="Mock ad for The Original Bait Binder. Add water. Press ’em flat. Not sponsored.">
+              <small>Unpaid playtest preview. No links, tracking or countdown.</small>
+            </details>
+            <div class="devFooter"><span><span id="buildTag">Local build</span> · <span id="graphicsApi">Auto</span></span><button id="defaults">Restore defaults</button></div>
+          </div>
+          <div id="howTo" hidden>
+            <ol>
+              <li>Tap the <b>minimap</b> for fishing spots<span data-fleet-help> or another skipper’s <b>Crew poles</b></span>. Drive, use Auto drive or jump.</li>
+              <li>Slow below 5 knots. <b>Shrimp</b> <span data-fleet-help>joins the closest line within 25 m or </span>sets poles. Bait the green ring. After the soak, cast on green, let the net sink and haul on green.</li>
+              <li>When the cooler fills, your trip continues. To sell shrimp, switch to <b>Drive</b> and idle beside <b>B&amp;B Seafood</b> at Bennett’s Point.</li>
+              <li><b>Fish</b> takes out a rod. Drag to aim. Cast, wait for the strike, then hold to reel. When it runs, pause and swipe with the fish. Try Pine Island, Fenwick Cut and Edisto Forty.</li>
+              <li><b>Camera</b> opens the wildlife viewfinder. Try <b>Morgan Island</b> on the map. Tap the name to switch subjects or drag to frame your own shot.</li>
+              <li>Game limits per trip are <b>3 rod fish and 384 shrimp</b>. Sold shrimp count toward the limit. Mission shrimp don’t. Extra net finds don’t count. Keep clear of dolphins and turtles. In the idle zone, lift off the throttle when the officer calls or your speed turns amber. DNR takes your catch and earnings if they stop you. The camera pulls back during a chase. Hold Look back or Space to check behind you.</li>
+              <li>Try a ramp under <b>Challenges</b> or cross a wake at speed. Steer left or right in the air. In mud, hold reverse to pull the bow free.</li>
+              <li>Crab lines, shoals and hard hits damage the motor. If you stall, <b>Fire flare</b> calls for help. After a blast, Darlene and Jo pick you up automatically.</li>
+              <li data-fleet-help>The first skipper sets weather and time. To meet a friend, pick the same boat under <b>Shrimp boats</b> on the map.</li>
+              <li data-fleet-help>See an SOS? Tap <b>Answer</b>. Drive over or use <b>Jump near</b> and <b>Close in</b>. Stay 3–16 m away at 5 knots or less for four seconds.</li>
+            </ol>
+            <p class="touchHelp"><span class="classicHelp">Hold FWD or REV and steer with your other thumb. Drag to look around or tap the eye to switch views.</span><span class="slimHelp">Press either side of the wheel to steer. Push the throttle up for forward or pull down for reverse. On an upright phone, hold the bottom right corner for full power. To back out, start on the water just above the throttle and slide down. Slide your left thumb sideways near the wheel to steer. Lights show your turn and power. Lift to center. Drag higher up to look around, tap the eye to switch views or tap the camcorder for Camera.</span> Tap Drive to return to the outboard.</p>
+            <p class="touchHelp"><span class="classicHelp">Tap the four corners for full screen options or the depth for weather and tides.</span><span id="chartHelp" class="slimHelp">Tap the depth to expand the bottom trace. Tap the minimap for the menu, with full screen, sound, weather and minimalist controls.</span><span data-fleet-help> Tap the boat count in Menu or at the helm for Fleet radio. Tap the mic to talk and tap again to mute.</span></p>
+            <details><summary>Keyboard shortcuts</summary>
+        <div class="keys">
+          <span>Throttle / Reverse</span><span>W / S &nbsp; or &nbsp; ↑ / ↓</span>
+          <span>Steer or bank in air</span><span>A / D &nbsp; or &nbsp; ← / →</span>
+          <span>Look around</span><span>Drag</span>
+          <span>Zoom</span><span>Scroll</span>
+          <span>Controller</span><span>Triggers drive · Left stick steers · A nets · D-pad left fishes · D-pad right opens Camera · Y switches view · Start pauses</span>
+          <span>Switch boat view</span><span>C</span>
+          <span>Rod fishing / Action</span><span>Z / Space</span>
+          <span>VHS camera / Follow</span><span>K / F</span>
+          <span>Next subject / Shutter</span><span>N / Space</span>
+          <span>Live depth map</span><span>Tap minimap</span>
+          <span>Crew close-ups</span><span>G</span>
+          <span id="inspectKey">Open cooler</span><span>I</span>
+          <span id="rigShortcut">Loadout</span><span>L</span>
+          <span>Radio</span><span>Q</span>
+          <span data-fleet-help>Toggle mic</span><span data-fleet-help>X</span>
+          <span>Plant one pole</span><span>E</span>
+          <span>Manual trim down / up</span><span>[ / ]</span>
+          <span>Light / Weather</span><span>T / J</span>
+          <span>Shrimping / Free drive</span><span>B</span>
+          <span>Bait / Cast / Haul</span><span>Space</span>
+          <span>Fire flare / Call crew / Board</span><span>Space</span>
+          <span>Answer SOS / Approach</span><span>V</span>
+          <span>Reset to start</span><span>R</span>
+          <span>Sound / Fullscreen</span><span>M / F</span>
+          <span>Hide instruments</span><span>H</span>
+          <span>Pause / Resume</span><span>P</span>
+        </div>
+            </details>
+            <details><summary>Map credits</summary>
+              <small>Game map only. Depths adapted from NOAA ENC Direct. Land cover reclassified from <a href="https://doi.org/10.5281/zenodo.7254221" target="_blank" rel="noopener noreferrer">ESA WorldCover 10 m 2021 v200</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</small>
+              <small>© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.</small>
+            </details>
+            <button id="restart">Reset boat &amp; clear trip</button>
+          </div>
+          <div id="joinAlerts" hidden><span id="alertHint">Checking join alerts…</span><button id="alertAction" hidden>Alerts off</button></div>
+        </div>
+        <div class="actions"><button class="primary" id="apply">Apply</button></div>
+      </section>
+    </div>
+    <div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Shrimp cooler">
+      <div id="tank"></div>
+      <div id="hootenanny" hidden><strong>Cooler out!</strong><span><b>yEEee</b> <b>Yeeeee</b> <b>yeeee!</b></span></div>
+      <header>
+        <div><small><span>EDISTO ISLAND &nbsp; / &nbsp; </span><span id="haulId"></span></small>
+        <h2 id="landed"></h2><i id="previous"></i></div>
+        <div class="coolerActions">
+          <button id="bagCount" aria-controls="bagList" aria-expanded="false" hidden></button>
+          <div id="bagList" hidden></div>
+          <button id="canCount" aria-controls="canList" aria-expanded="false" hidden></button>
+          <button id="back" aria-label="Close cooler" title="Continue (Esc)">×</button>
+          <button class="micSwitch" id="iceMic" title="Mute microphone" hidden>Mic on <i class="vu tx" aria-hidden="true"></i></button>
+          <div id="canList" hidden></div>
+        </div>
+      </header>
+      <footer>
+        <div id="limitNote" hidden></div>
+        <div id="findNotice" role="status" hidden><span id="findName"></span><div id="coolerFish" class="fishNotes" hidden></div></div>
+        <div id="fact" role="status"></div>
+        <div class="detailBar">
+          <button id="dump" aria-label="Replay haul">Replay<span> haul</span></button>
+          <div><button id="less" aria-label="Zoom out">−</button><button id="scaleText" title="Reset view">1×</button><button id="more" aria-label="Zoom in">+</button></div>
+          <button id="continueTrip">Back to boat</button>
+        </div>
+        <small id="how">Drag to rotate &nbsp; · &nbsp; Scroll or pinch to zoom &nbsp; · &nbsp; Space to continue</small>
+      </footer>
+    </div>
+    <div id="chartroom" role="region" aria-labelledby="waterway" aria-describedby="nearTitle nearPlaces" tabindex="-1" hidden>
+      <canvas id="region" aria-label="Live north-up depth chart of Edisto. Drag to pan and pinch or scroll to zoom."></canvas>
+      <div class="chartText">
+        <h3 id="nearTitle">Nearest chart labels from your boat at map open</h3>
+        <ol id="nearPlaces" aria-labelledby="nearTitle"></ol>
+      </div>
+      <div class="chartReadout">
+        <h2 id="waterway"></h2>
+        <div id="track"></div>
+        <div id="fix"></div>
+        <div class="legend">Shoals <i></i> Deep</div>
+      </div>
+      <div id="chartTools">
+        <button id="chartClose" aria-label="Close map">×</button>
+        <button id="inward" aria-label="Zoom in">+</button><button id="outward" aria-label="Zoom out">−</button>
+        <button id="follow" aria-label="Find boat" title="Find boat"><svg viewBox="0 0 24 24"><path d="M12 2 21 21 12 17 3 21Z" fill="currentColor"/></svg></button>
+        <button id="extent" aria-label="Full basin" title="Full basin"><svg viewBox="0 0 24 24"><path d="M9 4H4V9M15 4H20V9M4 15V20H9M15 20H20V15" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>
+      </div>
+      <div id="routeBar">
+        <label><span id="routeHint">Shrimp spot · tap map</span>
+          <select id="destination" aria-label="Choose a shrimp spot or waterfront"></select>
+        </label>
+        <button id="autoDrive">Auto drive</button><button id="jump">Jump</button>
+      </div>
+      <div id="chartNote">N ↑ &nbsp; Game depths only <span id="scaleBar"></span></div>
+    </div>
+    <div id="radioPanel" hidden>
+      <section role="dialog" aria-modal="true" id="radioCard" aria-labelledby="radioTitle" aria-describedby="radioInfo">
+        <div class="console">
+          <header>
+            <div>
+              <div class="eyebrow">Edisto fleet <span id="berths"></span></div>
+              <h2 id="radioTitle">Fleet radio</h2>
+            </div>
+            <button id="radioClose" aria-label="Close radio">×</button>
+          </header>
+          <div id="radioInfo"></div>
+          <div id="radioNotice" role="status" hidden></div>
+          <div id="transmit" hidden>
+            <div id="meters">
+              <div><small>You</small><i class="vu tx" aria-hidden="true"></i><span id="ownVoice">Mic off</span></div>
+              <div><small>Fleet</small><i class="vu rx" aria-hidden="true"></i><span id="otherVoice">Standby</span></div>
+            </div>
+            <button id="speak" class="micSwitch" aria-pressed="false" hidden>Turn mic on</button>
+            <button id="tune">Tune in</button>
+            <button id="listen" hidden>Resume radio audio</button>
+            <div id="received" role="status">Radio off</div>
+          </div>
+        </div>
+        <div class="shipmates">
+          <div id="roster" role="region" aria-label="Other boats" hidden></div>
+          <div class="actions">
+            <button id="joinRoom">Join Edisto</button>
+            <button id="leaveRoom">Play solo</button>
+            <button id="radioFeedback" aria-haspopup="dialog">Feedback</button>
+          </div>
+          <details id="airGuide" data-fleet-help>
+            <summary>About fleet &amp; voice</summary>
+            <p>Tap the mic or press X to talk. Tap again to mute. Everyone in the fleet can hear an open mic. You can talk at the same time.</p>
+            <p>Muting game sound leaves voice on. Leaving voice mutes you and stops incoming calls.</p>
+            <p>Other boats see your name, outfit, game position and catch.</p>
+          </details>
+          <p class="disclosure" data-fleet-help>Direct voice connections can reveal your IP address to other players.</p>
+        </div>
+      </section>
+    </div>
+    <div id="alertPrompt" hidden>
+      <img loading="lazy" src="dock-180.png" width="46" height="46" alt="">
+      <div><strong>Meet at the landing?</strong><br>Get one alert when another tester joins.</div>
+      <button id="skipAlerts">Later</button><button id="allowAlerts">Enable alerts</button>
+    </div>
+    <div id="launchMenu" hidden>
+      <form id="quickStart" hidden>
+        <input name="callsign" maxlength="16">
+        <select name="harbor"></select><select name="model"></select><select name="shirt"></select><select name="flag"></select><select name="canopy"></select><select name="cooler"></select><select name="hp"></select><select name="hull"></select><select name="decal"></select>
+        <select id="launchDrift"><option value="">Off</option><option value="on">Trip tide</option><optgroup label="Hold"></optgroup></select>
+        <button id="trailer" type="button">Back down ramp</button><button id="skipRamp" type="button">Start afloat</button>
+      </form>
+      <div id="rigView"></div>
+    </div>
+    <div id="ramp" hidden>
+      <div class="instructions">
+        <div class="launchGrade"><span id="laneName">Live Oak Landing</span><span id="towBest"></span></div>
+        <span id="rampCurrent"></span>
+        <b id="rampHint">Back between the lines</b>
+        <span id="distanceLeft"></span>
+        <div id="alignment" aria-label="Predicted stern alignment"><i></i></div>
+        <div class="floatZone"><progress id="backed" max="1"></progress></div>
+      </div>
+      <div class="rampKeys"><button data-tow="a">‹ Left</button><button data-tow="d">Right ›</button><button data-tow="w">Pull up</button><button data-tow="s">Back</button></div>
+      <div class="rampActions">
+        <button id="crooked" title="Switch starting position">Crooked start</button>
+        <button id="towView" title="Change ramp camera (C)">View</button>
+        <button id="retry">Retry</button><button id="skipTow">Skip</button>
+      </div>
+    </div>
+    <div id="callCaption" role="status" aria-atomic="true"><b id="callFrom"></b> <span id="callWords"></span></div>
+    <div id="loading">
+      <div class="bootTitle">
+        <span role="status" aria-label="Loading Shrimpin’ ’96">Loading</span>
+      </div>
+      <div id="launchHelp" role="alert" aria-labelledby="startTitle">
+        <img src="decals/first-light.webp" alt="Shrimpin’ ’96" width="520" height="164">
+        <h1 id="startTitle">Still at the landing?</h1>
+        <p id="startDetail">Open this link in Safari or Chrome. Check that JavaScript is enabled and try loading the game again.</p>
+        <p id="startWarning" hidden>Restarting ends this trip and empties the cooler.</p>
+        <a id="reloadGame" href="?solo">Reload solo</a>
+        <button type="button" id="restartGraphics" hidden></button>
+        <button type="button" id="startHistory" hidden aria-haspopup="dialog">Play history</button>
+      </div>
+    </div>
+  </main>
+  <div role="region" id="benchmark" hidden aria-label="Renderer benchmark">
+    <div id="benchRun" hidden>
+      <div><b id="benchPass"></b><span id="benchScene"></span></div>
+      <strong id="benchTime"></strong>
+      <button id="benchStop">Stop</button>
+      <progress id="benchProgress" value="0" max="60000" aria-label="Current pass"></progress>
+    </div>
+    <div id="benchCard" hidden>
+      <article>
+        <img src="decals/first-light.webp" alt="Shrimpin’ ’96" width="192" height="60">
+        <h1 id="benchTitle">Renderer benchmark</h1>
+        <p id="benchIntro">Ride the same route on WebGL 2 and WebGPU. Each available renderer gets one minute plus a short warm-up. Keep this tab open and your screen in one orientation.</p>
+        <p id="benchNotice" role="status"></p>
+        <table id="benchTable" hidden>
+          <thead><tr><th>Renderer</th><th>FPS</th><th>p95</th><th>&gt;33.5 ms</th></tr></thead>
+          <tbody id="benchRows"></tbody>
+        </table>
+        <div id="benchShare" hidden>
+          <label>Device (optional)<input id="benchDevice" maxlength="40" placeholder="iPhone 13 mini" autocomplete="off"></label>
+          <p id="benchPrivacy">Results stay in this tab. Copy the report to share it yourself.</p>
+          <details id="benchDetails"><summary>Full report by scene</summary><textarea readonly id="benchReport" aria-label="Benchmark report"></textarea></details>
+          <div class="benchActions"><button id="benchCopy">Copy report</button><button id="benchSend" hidden>Send results</button></div>
+          <p id="benchStatus" role="status"></p>
+        </div>
+        <button id="benchStart">Start 3-minute test</button>
+        <button id="benchBack">Back to game</button>
+        <small>Fixed resolution · No automatic uploads</small>
+      </article>
+    </div>
+  </div>
+  <script type="module" src="boot.js"></script>
+</body>
+</html>

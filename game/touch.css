@@ -1,0 +1,598 @@
+/* On a phone, keep the box art at launch and the controls at the edges. */
+.viewTools,.instruments{display:contents}
+#hud #touchView,#hud #wideView,#radio svg,#mic svg,#logbook .sounder,
+#snackCount svg,#canTally{display:none}
+#sheet #updateGame{width:100%;background:var(--reef);color:var(--ink);margin-top:8px}
+#game:has(#updateGame:not([hidden])) #pause{position:relative}
+#game:has(#updateGame:not([hidden])) #pause:after{
+  content:"";position:absolute;top:5px;right:4px;width:7px;height:7px;
+  background:var(--reef);border:1px solid var(--ink);border-radius:50%
+}
+
+.airwaves{position:absolute;top:calc(var(--foot) + 65px);left:var(--pad);display:flex;align-items:center;gap:7px}
+#hud .airwaves .extras{position:static}
+#radio,#callsigns span{position:absolute;color:var(--paper);background:#071e2ee8;border:1px solid #f8efca66;box-shadow:1px 2px var(--ink);border-radius:7px}
+#hud .extras #radio{position:static;color:var(--paper);padding-inline:9px;white-space:nowrap}
+#hud .extras #radio[data-online=yes]{color:var(--reef)}
+#callsigns{position:fixed;inset:0;pointer-events:none}
+#callsigns span{transform:translate(-50%,-100%);font:bold 11px Arial;color:#90fff4;padding:4px 6px;white-space:nowrap}
+/* One channel card for the helm and pause. The console stays in reach
+   while the boat list scrolls, including with all eight berths in use. */
+#radioPanel{
+  position:absolute;inset:0;display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr);
+  z-index:10;background:#0216239e;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+}
+#radioCard{
+  --gutter:clamp(15px,5vw,22px);
+  padding:0;width:min(394px,100%);max-height:100%;display:flex;flex-direction:column;
+  font:600 14px/1.38 Arial;overflow:auto;overscroll-behavior:contain;touch-action:manipulation;
+}
+#radioCard button{
+  min-height:44px;border-radius:10px;background:#234453;border:1px solid #badad53b;
+  color:var(--paper);font:700 14px Arial;backdrop-filter:none;-webkit-backdrop-filter:none
+}
+#radioCard button:disabled{opacity:.68;cursor:default}
+#radioCard :is(button,summary):focus-visible{outline:2px solid var(--mustard);outline-offset:2px}
+#radioNotice{margin:6px 0;padding:5px 9px;color:#ffe69c;border-left:3px solid currentColor;background:#091827}
+#radioCard .console{padding:var(--gutter);flex:none}
+#radioCard header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#radioCard .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px}
+#radioTitle{font:italic clamp(32px,9vw,42px)/1.08 var(--block);color:var(--mustard);text-transform:uppercase;margin:4px 0 0}
+#radioCard #radioClose{flex:none;width:44px;border-radius:50%;font:26px Arial;background:#19394a}
+#radioInfo{margin-top:6px;color:#d8e8ed;overflow-wrap:anywhere}
+#transmit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:14px}
+#transmit #listen,#radioCard #joinRoom{color:var(--ink);background:var(--mustard)}
+#transmit #received,#listen,#meters{grid-column:1/-1}
+#received{font-size:13px;color:var(--reef);margin-top:2px}
+#meters{display:grid;grid-template-columns:inherit;gap:inherit}
+#meters>div{
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:3px 8px;
+  background:#02151f91;border:1px solid #d6efef1f;border-radius:9px;padding:9px 10px
+}
+#meters small{grid-column:1/-1;font:700 10px Arial;letter-spacing:.14em;text-transform:uppercase;color:#b3cfd7}
+#meters .tx{color:#ff9779}
+#meters .rx,#roster .speaking b{color:var(--reef)}
+#radioCard .shipmates{
+  border-top:1px solid #c7f2f224;padding:0 var(--gutter) 14px;
+  overflow:auto;min-height:min(152px,32dvh);overscroll-behavior:contain;touch-action:manipulation
+}
+#roster{color:#c3dce3;line-height:1.5;font-size:13px;padding-top:10px}
+#roster [data-berth]{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:8px 0;border-bottom:1px solid #c7f2f21f}
+#roster [data-berth]:first-child{padding-top:0}
+#roster span{min-width:0;overflow-wrap:anywhere}
+#roster b{color:var(--paper);font-size:15px}
+#roster small{display:block;font:500 12px/1.35 Arial;margin-top:1px}
+#roster .speaking b:before{content:'● ';font-size:11px}
+#roster button{font-size:13px;min-width:72px}
+#radioCard .actions{margin-top:14px;display:flex;gap:7px;flex-wrap:wrap}
+#radioCard .actions button{flex:1 1 101px;white-space:nowrap;min-width:0;padding:0 8px}
+#airGuide{margin-top:4px}
+#airGuide summary{cursor:pointer;min-height:44px;line-height:44px;color:var(--reef);font-size:13px}
+#radioCard p{font:12px/1.45 Arial;color:#bfd5dc;margin:0 0 8px}
+#radioCard .disclosure{margin-bottom:0}
+@media(max-height:600px){
+  #radioCard{--gutter:13px}
+  #radioTitle{font-size:29px}
+  #transmit{margin-top:9px}
+  #meters>div{padding:6px}
+}
+@media(max-height:500px) and (min-width:505px){
+  /* A long roster must move only its own column when the phone turns. */
+  #radioCard{width:min(730px,100%);display:grid;grid-template:minmax(0,1fr)/repeat(2,minmax(0,1fr));overflow:clip}
+  #radioCard .shipmates{border-top:0;border-left:1px solid #c7f2f224;min-height:0}
+  #radioCard .console{min-height:0;overflow:auto;touch-action:manipulation;overscroll-behavior:contain}
+  #transmit{gap:5px}
+  #radioCard #received{font-size:12px}
+  #radioTitle{font-size:clamp(23px,4.4vw,33px)}
+  #meters{font-size:12px}
+  #radioInfo{font-size:13px}
+}
+.micSwitch{touch-action:manipulation;-webkit-touch-callout:none;user-select:none;pointer-events:auto}
+#mic,#incoming,#viewer #iceMic{
+  display:flex;align-items:center;justify-content:center;gap:7px;min-height:37px;padding:0 12px;
+  color:var(--mustard);background:#061e2df2;border-radius:9px;border:1px solid #f8efca66;box-shadow:1px 2px var(--ink);
+  font:14px var(--block);text-transform:uppercase;
+}
+#hud #mic svg{display:block;width:18px;height:18px}
+#mic[aria-pressed=true] .slash,#mic[aria-pressed=false] .vu{display:none}
+#game .micSwitch[aria-pressed=true],#game #viewer #iceMic{color:white;background:#bb3b23}
+#game #viewer #iceMic{min-height:44px;width:auto;text-transform:none;font:700 13px Arial}
+#transmit #speak[aria-pressed=false]{color:var(--ink);background:var(--mustard)}
+#incoming{
+  position:absolute;top:calc(100% + 6px);left:0;color:var(--reef);font:700 12px/1.1 Arial;
+  min-height:27px;white-space:nowrap;pointer-events:none;text-transform:none;padding:5px 10px;
+  border-radius:16px;box-shadow:none;max-width:185px;width:max-content
+}
+#incoming.working{color:var(--paper)}
+#incoming.working .vu{display:none}
+/* The launch hides the helm. Keep recorded words separate from live VHF
+   meters so both the spotters and working boats reach the same live region. */
+#callCaption{
+  position:absolute;z-index:4;pointer-events:none;
+  left:50%;bottom:18%;transform:translateX(-50%);width:max-content;
+  max-width:min(32em,100% - var(--left,0px) - var(--right,0px) - 28px);
+  border-radius:6px;background:#051a26f5;color:#fff;text-align:center;
+  font:600 clamp(15px,1.7vw,18px)/1.35 Arial,sans-serif;text-wrap:balance
+}
+#callCaption:has(#callWords:not(:empty)){padding:7px 13px}
+#callFrom{color:#ffe27a;font-weight:800}
+#callFrom:not(:empty)::after{content:" · "}
+@media(max-width:950px){
+  #callCaption{bottom:auto;top:calc(var(--top,0px) + 19%)}
+  #ramp:not([hidden])~#callCaption{top:auto;bottom:calc(var(--bottom,0px) + 130px)}
+}
+@media(max-height:500px) and (min-width:580px){
+  #callCaption,#ramp:not([hidden])~#callCaption{top:auto;bottom:calc(var(--bottom,0px) + 76px);max-width:min(30em,60%)}
+}
+#incoming.working::before{content:"VHF";font:700 10px/1 Arial;letter-spacing:.075em;color:var(--mustard)}
+#caller,#meters span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vu{display:inline-block;flex:none;width:19px;height:16px;position:relative;
+  clip-path:polygon(0 75%,20% 75%,20% 55%,42% 55%,42% 37%,63% 37%,63% 18%,84% 18%,84% 0,100% 0,100% 100%,0 100%)}
+.vu:before,.vu:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 4px)}
+.vu:before{opacity:.3}
+.vu:after{width:calc(var(--level,0) * 4px)}
+
+#joinAlerts,#alertPrompt{display:flex;align-items:center;gap:12px;font:13px/1.35 Arial}
+#joinAlerts{margin-top:10px;justify-content:space-between}
+#alertAction,#alertPrompt button{font:bold 14px Arial;border-radius:8px;padding:8px 11px;min-height:41px;white-space:nowrap;width:auto}
+#alertAction[aria-pressed=true],#alertPrompt #allowAlerts{background:var(--mustard);color:var(--ink)}
+#alertPrompt{position:absolute;z-index:8;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);border-radius:14px;padding:13px;background:#071e2efa;border:1px solid #f8efca66;box-shadow:0 8px 28px #00121bcc;max-width:min(94vw,554px);width:max-content;color:var(--paper)}
+#alertPrompt img{border-radius:10px}
+#alertPrompt strong{color:var(--mustard);font-size:16px}
+@media(max-width:575px){
+  #alertPrompt{display:grid;grid-template-columns:1fr 2fr;gap:7px}
+  #alertPrompt img{display:none}
+  #alertPrompt div{grid-column:1/-1}
+}
+
+#snackCount{position:absolute;bottom:calc(var(--foot) + var(--dial) + 10px);right:var(--pad);font:bold 13px Arial;background:linear-gradient(90deg,#89631c var(--boost),#071b29e8 var(--boost));color:#ffe49b;border:1px solid #f5d48488;padding:5px 11px;border-radius:12px}
+#snackCount{pointer-events:auto;min-height:29px}
+.liveChart #snackCount{display:none}
+
+/* First launch and the replayable ramp. Keep the center of the image open. */
+#ramp button{border-radius:9px;background:#082433;color:#fff3c4;min-height:43px;border:1px solid #fff5cc80;padding:8px 14px;font:17px/1.08 var(--block);text-transform:uppercase;letter-spacing:.02em;pointer-events:auto}
+
+#launchMenu,#ramp{position:absolute;inset:0;z-index:3;pointer-events:none}
+#ramp button[data-tow=s]{background:var(--mustard);color:var(--ink)}
+#ramp .instructions,.rampKeys{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;width:max-content;max-width:96%}
+#ramp .instructions{top:max(14px,env(safe-area-inset-top));flex-direction:column;background:#041c2bef;padding:12px 23px;border-radius:12px;color:var(--paper);font:bold 13px Arial;text-align:center}
+#rampHint{font:italic 23px/1 var(--block);text-transform:uppercase;color:var(--mustard)}
+#backed{width:100%;height:7px;accent-color:var(--reef)}
+.rampKeys{bottom:max(14px,env(safe-area-inset-bottom))}
+#ramp button{touch-action:none;min-height:49px;-webkit-touch-callout:none}
+#ramp button.down{color:var(--ink);background:var(--reef);transform:translateY(2px)}
+.rampActions{position:absolute;right:max(18px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));display:flex;gap:6px}
+#ramp .rampActions button{min-height:40px;font-size:14px}
+@media(max-width:780px),(orientation:portrait){
+  #ramp button{padding:7px 10px;font-size:15px}
+  .rampActions{top:auto;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 57px)}
+}
+@media(max-height:525px) and (orientation:landscape){
+  #ramp .instructions{top:5px;gap:3px;padding:6px 12px}
+  .rampKeys{bottom:4px}
+}
+
+/* Aim the stern, then coast into the green end of the ramp. */
+#ramp .instructions{width:min(326px,94vw);gap:6px;padding:12px 17px}
+.launchGrade{display:flex;width:100%;justify-content:space-between;text-transform:uppercase;letter-spacing:.1em;font-size:10px;color:#a7e6dc}
+#rampCurrent{color:var(--reef);font-variant-numeric:tabular-nums}
+#rampCurrent:empty{display:none}
+#alignment,.floatZone{width:100%;height:5px;position:relative;border-radius:5px;background:#668592}
+#alignment{margin:5px 0;background:linear-gradient(90deg,#bc6a49,#655c51 23.6%,#5ee0c5 23.6% 76.4%,#655c51 76.4%,#bc6a49)}
+#alignment i{position:absolute;left:var(--offset);top:50%;width:13px;height:13px;transform:translate(-50%,-50%) rotate(45deg);background:white;border-radius:2px;border:2px solid #051e30}
+.floatZone{height:8px;background:linear-gradient(to right,#49616c 88.6%,#55ceb1 88.6%)}
+#ramp #backed{position:absolute;inset:0;width:100%;appearance:none;-webkit-appearance:none;background:none;border:none;height:100%}
+#backed::-webkit-progress-bar{background:transparent}
+#backed::-webkit-progress-value{background:var(--mustard);border-radius:5px}
+#backed::-moz-progress-bar{background:var(--mustard);border-radius:5px}
+#ramp.ready .instructions{box-shadow:0 0 0 3px var(--reef)}
+#ramp.ready #rampHint{color:var(--reef)}
+#ramp.result #alignment,#ramp.result .floatZone,#ramp.result .rampKeys{display:none}
+#ramp.result #skipTow{background:var(--mustard);color:var(--ink)}
+@media(min-width:951px){
+  #ramp .instructions{left:max(18px,env(safe-area-inset-left));transform:none}
+  .rampActions{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(max-width:950px){
+  .rampActions{left:50%;right:auto;transform:translateX(-50%);top:auto;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 56px);width:max-content}
+  #ramp .rampActions button{padding:7px 11px}
+}
+@media(max-height:500px) and (min-width:580px){
+  #ramp .instructions{top:max(7px,env(safe-area-inset-top));width:min(265px,40vw);left:max(9px,env(safe-area-inset-left));transform:none;padding:7px 11px;gap:3px;font-size:11px}
+  .launchGrade{font-size:9px}
+  #rampHint{font-size:18px}
+  #ramp .rampActions{display:grid;grid-template-columns:auto auto;bottom:auto;left:auto;right:max(9px,env(safe-area-inset-right));top:8px;transform:none;gap:4px}
+  #ramp .rampActions button{padding:5px 8px;font-size:13px;min-height:36px}
+  .rampKeys{bottom:max(5px,env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){#ramp button,#ramp .rampActions button{padding:5px 8px;font-size:13px}}
+
+/* The chase camera looks straight over the stern. Leave that entire column
+   free, even on a short landscape viewport with a cutout on one side. */
+@media (any-pointer:coarse),(max-width:600px){
+  #game{
+    --left:env(safe-area-inset-left);--right:env(safe-area-inset-right);
+    --top:env(safe-area-inset-top);--bottom:env(safe-area-inset-bottom);
+    --foot:clamp(10px,2.1vh,18px);
+  }
+  #hud,#ramp.truck{
+    --pad:clamp(9px,3vw,20px);
+    --dial:clamp(76px,20vw,94px);--row:calc(var(--foot) + 61px);
+    --panel:rgba(5,27,41,.73);--rim:inset 0 0 0 1px rgba(233,251,255,.24);
+    inset:var(--top) var(--right) var(--bottom) var(--left);
+    width:auto;height:auto;
+  }
+  #hud .compass,#hud .hints,#hud .radioTitle,
+  #hud #pause span,#hud #scale,#hud #tripClock,#hud #tideDepth,#hud #canText{display:none}
+  #hud button:active,#chartroom button:active{transform:none}
+  #hud button{backdrop-filter:none;-webkit-backdrop-filter:none;touch-action:none}
+  #hud .airwaves,#hud .tools{position:absolute;top:8px;display:flex;align-items:center;height:44px}
+  #hud .airwaves{left:var(--pad);gap:0}
+  #hud .tools{right:var(--pad);gap:7px}
+  #hud .viewTools,#hud .airwaves{
+    display:flex;align-items:center;border-radius:24px;background:var(--panel);box-shadow:var(--rim);
+  }
+  #hud .extras{position:static}
+  #hud .tools button,#hud .extras #radio,#hud #mic{
+    position:static;display:flex;justify-content:center;align-items:center;gap:4px;min-width:44px;
+    height:44px;min-height:44px;padding:0;border:0;background:transparent;border-radius:24px;
+    color:#fff;box-shadow:none;font:700 13px/1 "Helvetica Neue",Arial,sans-serif;text-transform:none;letter-spacing:0;
+  }
+  #hud .tools button:hover,#hud .extras button:hover{filter:none}
+  #hud .viewTools button:active,#hud .extras #radio:active,#hud #mic:active{background:#ffffff26}
+  #hud .tools .viewTools button{width:44px}
+  #hud #touchView,#hud #wideView{display:flex}
+  #hud .tools .viewTools svg{width:21px;height:21px;stroke-width:2}
+  #hud .tripTools{gap:3px}
+  #hud .tripTools button{
+    flex-direction:column;gap:2px;width:58px;padding:0;border-radius:15px;
+    font-size:12px;color:var(--paper);background:var(--panel);box-shadow:var(--rim)
+  }
+  #hud .tripTools button:active{background:#12434d}
+  #hud .tripTools :is(img,svg){display:block;width:20px;height:18px;stroke-width:2}
+  #hud .tools #fish{background:var(--mustard);color:var(--ink);border:0;box-shadow:0 1px 5px #00131e38}
+  #hud .tools #fish[aria-pressed=true]{background:var(--reef)}
+  #hud .extras #radio{padding:0 9px 0 11px;font-variant-numeric:tabular-nums}
+  #hud .extras #radio[data-online=yes],#hud #wideView[aria-pressed=true]{color:#7effe6}
+  #hud #radio svg,#hud #mic svg{display:block;flex:none;width:18px;height:18px;stroke-width:2}
+  #hud #mic{position:relative;top:auto;left:auto;padding:0 10px;color:#ffe477}
+  #hud #mic:before{content:"";position:absolute;left:0;height:19px;border-left:1px solid #d9eff14a}
+  #game #hud #mic[aria-pressed=true]{background:#b03622;color:white}
+  #game #hud #mic[aria-pressed=true]:before{display:none}
+  #hud #mic .vu{height:13px}
+  #hud #mic[aria-pressed=true] #micLabel{display:none}
+  #hud .touch{
+    bottom:var(--foot);width:calc(100% - 2 * var(--pad));max-width:none;
+    display:flex;gap:4px;pointer-events:none;
+  }
+  #hud .touch button{
+    border:none;pointer-events:auto;width:clamp(53px,15vw,68px);height:52px;box-shadow:var(--rim);
+    color:#fff;background:rgba(5,27,41,.60);font:800 13px/1 Arial;letter-spacing:.035em;
+    border-radius:8px 21px 21px 8px;-webkit-touch-callout:none;
+  }
+  #hud .touch button:nth-child(odd){border-radius:21px 8px 8px 21px}
+  #hud .touch button:nth-child(-n+2){font:500 32px/.85 Arial;padding:0 0 4px}
+  #hud .touch button[data-key=s]{margin-left:auto}
+  #hud .touch button.pressed{background:var(--mustard);color:var(--ink)}
+  #hud .chart{
+    bottom:var(--row);border:1.5px solid #fff9e7d6;box-shadow:0 1px 7px #001b2cb0;
+    background:#0d3c4b;
+  }
+  #hud .chart strong{font-size:0;bottom:4%;padding:0;background:none}
+  #hud .chart strong:after{content:"MAP";display:block;font:800 9px/1 Arial;letter-spacing:.075em;text-shadow:0 1px 3px #051a25,0 0 3px #051a25}
+  #hud .chart span{font-size:9px}
+  #hud .instruments{
+    position:absolute;bottom:calc(var(--row) + 38px);right:var(--pad);display:flex;gap:3px;
+  }
+  #hud .cluster,#hud #logbook,#hud #snackCount{
+    top:auto;width:auto;height:44px;padding:0;
+    background:none;border:0;box-shadow:none;color:#fff;white-space:nowrap;
+    text-shadow:0 1px 3px #001725,0 2px 9px #001725a6;
+  }
+  #hud .cluster{position:static;gap:5px;align-items:baseline}
+  #hud .cluster>*{position:static}
+  #hud #speed{font:750 36px/44px "Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+  #hud .unit{font-size:0}
+  #hud .unit:after{content:"kt";font:700 15px/1 Arial}
+  #hud #gear{order:-1;width:18px;height:18px;align-self:center;font:700 11px/1 Arial;background:#031e2a65}
+  #hud #logbook{right:var(--pad);bottom:calc(var(--row) - 6px);justify-content:center;min-width:90px}
+  #hud #logbook .sounder{display:flex;align-items:center;gap:5px;font:650 13px/1 Arial;font-variant-numeric:tabular-nums}
+  .sounder svg{color:#8ffff0;width:17px;height:17px;filter:drop-shadow(0 1px 2px #03131c);margin-left:3px}
+  #shortDepth{color:#a3fff2}
+  #hud #snackCount{
+    position:relative;bottom:4px;right:auto;display:flex;
+    min-width:44px;gap:2px;justify-content:center;align-items:center;color:#ffdf73;
+    font:800 14px/1 Arial;
+  }
+  #snackCount svg,#canTally{display:block}
+  #snackCount svg{width:17px;height:17px;transform:rotate(-14deg);filter:drop-shadow(0 1px 2px #03131c)}
+  #snackCount.boosting:after{
+    content:"";position:absolute;bottom:5px;width:100%;height:3px;border-radius:2px;
+    background:linear-gradient(90deg,#ffdc59 var(--boost),#0621329c var(--boost));
+  }
+  #hud #trim,#hud:has(#snackCount:not([hidden])) #trim{bottom:calc(var(--row) + 91px);margin:0;gap:3px;font:700 11px Arial;border-radius:14px}
+  #hud #trim b{max-width:76px}
+  #trim button{min-height:44px;min-width:44px;border:none;border-radius:14px}
+  #hud #metrics{bottom:calc(var(--row) + var(--dial) + 7px);font-size:11px}
+  #hud #toast,#hud #pilotStatus{
+    top:59px;max-width:calc(100% - 20px);font:700 12px/1.2 Arial;
+    border-radius:17px;padding:7px 12px;text-transform:none;
+  }
+  #hud #toast{width:max-content;opacity:0;pointer-events:none;text-shadow:none}
+  #hud #toast.visible{opacity:1}
+  #hud #pilotStatus{min-height:44px;display:flex;align-items:center;justify-content:center}
+  #hud:has(#pilotStatus:not([hidden])) #toast{top:107px}
+  #game.clean #hud button{pointer-events:none}
+  .shade{background:linear-gradient(#0423343b,transparent 18%,transparent 65%,#0215235c 93%,#01172261)}
+
+  /* Only show the working pole and action row during a set. */
+  #game #line{
+    container-type:inline-size;bottom:var(--row);width:calc(100% - 2 * var(--pad));max-width:420px;border:none;
+    gap:6px;padding:4px 5px 4px 8px;background:var(--panel);box-shadow:var(--rim);border-radius:16px;
+    backdrop-filter:none;pointer-events:auto;
+  }
+  #game #line button{min-height:44px;min-width:44px;border-radius:12px;pointer-events:auto}
+  #game #line .task{flex:1;min-width:0;justify-content:space-between;white-space:normal;font-size:12px;gap:5px;padding-left:7px}
+  #game #guide{min-width:0}
+  #game #line .cue{min-width:0;flex:1;width:auto}
+  #game #net,#game #plant{font-size:13px;padding:5px 9px;white-space:nowrap}
+  #game #net kbd,#game #intel{display:none}
+  #game #cooler{font:bold 10px/1 Arial;gap:1px;display:flex;align-items:center;flex-direction:column;justify-content:center}
+  #game #cooler>span:first-child{font-size:0}
+  #game #count{display:block;font-size:12px}
+  #game #count:before{content:"Cooler";display:block;font:700 10px/1.3 Arial;color:var(--paper)}
+  #marks{margin-top:4px;min-width:52px;gap:3px}
+  #soak{bottom:0}
+  #hud:has(#line:not([hidden])){--row:calc(var(--foot) + 122px)}
+  #game #hud #line{bottom:calc(var(--foot) + 61px)}
+
+  /* The optional clear view keeps a way back to the map and the helm. */
+  #game.immersive #hud :is(.cluster,#logbook,#touchView,#snackCount,#metrics){display:none}
+  #game.immersive #hud .airwaves:has(#mic:not([hidden])) .extras,
+  #game.immersive #hud .airwaves:has(#mic[hidden]),#game.immersive #hud #mic:before,
+  #game.immersive #hud #micLabel{display:none}
+  #game.immersive #hud #mic{padding:0 9px}
+  #game.immersive #hud .chart{height:44px;width:44px;background:var(--panel);box-shadow:var(--rim);border:0}
+  #game.immersive #hud .chart :is(canvas,span){display:none}
+  #game.immersive #hud .chart strong{position:static}
+  #game.immersive #hud .chart strong:after{font-size:11px}
+  #game.immersive #hud .touch button:not(.pressed){background:#00172745}
+
+  #game.liveChart #hud .airwaves{top:102px;left:12px}
+  #game.liveChart #hud :is(.tools,.cluster,.chart,.extras,#trim,#logbook,#snackCount,#pilotStatus){display:none}
+  #game.liveChart #hud #mic:before{display:none}
+  #game.liveChart #hud #mic{padding-inline:10px;top:auto;left:auto}
+  #game.liveChart #hud .airwaves:has(#mic[hidden]){display:none}
+  #game.liveChart #hud #toast{top:calc(50% - 80px)}
+  #game.liveChart #hud #line{bottom:calc(var(--foot) + 61px)}
+  #game.liveChart #routeBar{bottom:calc(var(--foot) + 61px + var(--bottom));max-width:calc(100% - 14px)}
+  #game.liveChart #routeBar label{grid-template-columns:minmax(0,1fr);min-width:0;width:clamp(126px,42vw,210px)}
+  #game.liveChart #routeBar select{grid-area:1/1;min-width:0;font-size:clamp(12px,3.6vw,14px);width:100%;height:44px;padding-top:14px}
+  #game.liveChart #routeHint{grid-area:1/1;align-self:start;z-index:1;pointer-events:none;font-size:11px;line-height:1.2}
+  #chartroom .chartReadout{top:max(10px,var(--top));left:max(10px,var(--left))}
+  #chartroom #chartTools{top:max(10px,var(--top));right:max(10px,var(--right))}
+  #club,#sheet{padding:max(9px,var(--top)) max(9px,var(--right)) max(9px,var(--bottom)) max(9px,var(--left))}
+}
+@media(max-width:619px){
+  #game.liveChart:has(#line:not([hidden])) #routeBar{bottom:calc(var(--foot) + 122px + var(--bottom))}
+}
+@media(max-width:600px),(any-pointer:coarse) and (max-width:619px){
+  #hud .extras #radio{width:44px;padding:0;flex-direction:column;gap:1px;font-size:11px}
+  #game #hud .airwaves #mic{padding:0 6px;width:44px;flex-direction:column;gap:1px}
+  #game #micLabel{display:none}
+  #hud #mic .vu{height:9px}
+  #incoming{max-width:148px}
+  #hud:has(#incoming:not([hidden])) :is(#toast,#pilotStatus){top:91px}
+  #hud:has(#incoming:not([hidden])):has(#pilotStatus:not([hidden])) #toast{top:130px}
+}
+@media(max-width:451px){
+  #hud .airwaves{left:6px}
+  #hud .tools{right:6px;gap:5px}
+  #hud .tripTools{gap:2px}
+  #hud .tripTools button{width:clamp(44px,(100vw - 246px)/3,58px);font-size:11px}
+  #hud:has(.airwaves[hidden]) .tripTools button{width:min(17vw,60px);font-size:12px}
+}
+@media(max-width:379px){
+  /* With the fleet radio open, give the activities their own row. */
+  #game:not(.pursuit,.adrift,.liveChart,.immersive) #hud:has(.airwaves:not([hidden])){
+    top:calc(var(--top) + 51px)
+  }
+  #game:not(.immersive) #hud:has(.airwaves:not([hidden])) .tripTools{
+    position:absolute;top:-51px;right:calc(50vw - 6px);transform:translateX(50%);gap:4px
+  }
+  #game:not(.immersive) #hud:has(.airwaves:not([hidden])) .tripTools button{width:62px;font-size:12px}
+  #game #net,#game #plant{font-size:12px;padding-inline:6px}
+  #hud .touch button{width:51px}
+}
+@media(any-pointer:coarse) and (orientation:landscape) and (max-height:525px){
+  #game{--foot:6px}
+  #hud,#ramp.truck{--dial:72px;--pad:14px;--row:64px}
+  #hud .airwaves,#hud .tools{top:5px}
+  #hud .touch button{height:50px;width:60px}
+  #hud #speed{font-size:32px}
+  #hud #toast,#hud #pilotStatus{top:54px}
+  #game.liveChart #hud .airwaves{left:10px;top:110px}
+}
+@media(any-pointer:coarse) and (min-width:620px){
+  #hud:has(#line:not([hidden])){--row:calc(var(--foot) + 61px)}
+  #game #hud #line,#game.liveChart #hud #line{
+    bottom:var(--foot);width:clamp(260px,100% - 2 * var(--pad) - 268px,392px);z-index:1
+  }
+}
+@container(max-width:295px){
+  #game #line .task{gap:2px;font-size:11px;padding-left:3px;line-height:1.1}
+  #game #line #net,#game #line #plant{padding-inline:4px;font-size:12px;flex:none}
+  #game #line .cue{font-size:11px}
+  #game #line #marks{min-width:44px;gap:1px}
+}
+@media(any-pointer:coarse) and (orientation:landscape) and (min-width:620px) and (min-height:275px) and (max-height:525px){
+  /* Use the sea beside the square chart, leaving the water tappable. */
+  #game.liveChart #routeBar{
+    top:calc(50% - var(--bottom) * .5);bottom:auto;left:auto;right:calc(var(--right) + 10px);
+    transform:translateY(-50%);display:grid;grid-template-columns:1fr 48px;width:148px;padding:6px;gap:4px;
+  }
+  #game.liveChart #routeBar label{grid-column:span 2;width:100%;max-width:none}
+  #game.liveChart #routeBar button{padding:0 4px;font-size:14px}
+  #game.liveChart #routeBar select{font-size:14px}
+}
+
+/* Keep cooler controls outside the camera cutout and home indicator. */
+@media(any-pointer:coarse),(max-width:600px){
+  #viewer header{
+    padding-top:max(12px,var(--top));padding-inline:max(14px,var(--left)) max(14px,var(--right));
+  }
+  #viewer footer{padding-bottom:max(10px,var(--bottom))}
+  #viewer #previous{display:block;color:#fff;text-shadow:0 1px 3px #011720,0 1px 6px #011720}
+  #viewer .detailBar{gap:6px}
+  #viewer #dump{display:inline-flex;align-items:center;justify-content:center;gap:3px}
+  #viewer .detailBar>div{padding:0}
+  #viewer .detailBar button,#viewer .detailBar #scaleText,#viewer .detailBar #dump,
+  #viewer .detailBar #continueTrip,#viewer header #canCount,#viewer header #bagCount,
+  #viewer :is(#bagList,#canList) button{min-height:44px;min-width:44px}
+  #viewer button:active{transform:none}
+  #viewer #canList,#viewer #bagList{max-height:min(49vh,calc(100dvh - var(--top) - var(--bottom) - 246px))}
+}
+@media(any-pointer:coarse) and (orientation:landscape) and (max-height:550px){
+  #viewer .coolerActions{flex-direction:row;align-items:center}
+  #viewer #bagList,#viewer #canList{max-height:min(58vh,calc(100dvh - var(--top) - var(--bottom) - 121px))}
+  /* Leave room for the previous selection's caption above the zoom controls. */
+  #viewer:has(#findNotice:not([hidden])) #canList{max-height:min(58vh,calc(100dvh - var(--top) - var(--bottom) - 156px))}
+}
+@media(max-width:375px){
+  #viewer footer{padding-inline:6px}
+  #viewer .detailBar{gap:4px}
+  #viewer #dump span{display:none}
+  #viewer .detailBar #continueTrip{font-size:13px;padding-inline:6px}
+}
+@media(any-pointer:coarse) and (orientation:landscape) and (max-height:550px){
+  #viewer footer{
+    inset:0;justify-content:flex-end;padding-top:0;background:linear-gradient(transparent 76%,#00131cbb);
+  }
+  #viewer header{padding-top:max(8px,var(--top))}
+  #viewer #previous{font-size:13px}
+  #viewer #fact{
+    position:absolute;top:calc(72px + var(--top));left:max(14px,var(--left));max-width:128px;
+    font-size:13px;line-height:1.3;padding:6px 10px;border-radius:12px
+  }
+  #viewer .detailBar{flex-wrap:nowrap;max-width:none}
+  #viewer .detailBar #continueTrip{font-size:15px;padding:0 12px}
+}
+
+@media(pointer:coarse){
+  #hud #here{
+    left:-1px;bottom:calc(100% + 6px);transform:none;justify-items:start;gap:1px;
+    padding:5px 8px;font-size:11px;border-radius:7px;
+  }
+  #hud #here small{font-size:10px}
+  #hud #metrics{bottom:calc(var(--row) + var(--dial) + 49px)}
+  #game.immersive #hud #here{display:none}
+}
+@media(pointer:coarse) and (max-height:340px){
+  #here b:not(:empty)+small{display:none}
+}
+
+@media(any-pointer:coarse),(max-width:600px),(max-height:550px){
+  #viewer header small{display:block;font:700 11px/1.25 Arial,sans-serif;letter-spacing:.01em}
+  #viewer header small>span:first-child{display:none}
+  #viewer header h2{margin:3px 0}
+}
+@media(any-pointer:coarse) and (orientation:landscape) and (max-height:550px){
+  #viewer #fact{top:calc(78px + var(--top))}
+}
+.dockAction{
+  pointer-events:auto;position:absolute;left:50%;bottom:calc(var(--foot) + 56px);transform:translateX(-50%);
+  padding:8px 15px;border-radius:10px;border:1px solid #fff3bb88;background:#ffda38;
+  color:#092434;box-shadow:0 4px 18px #02182480;white-space:nowrap;
+  text-align:center;font:800 16px/1.25 var(--body,Arial,sans-serif)
+}
+.dockAction small{display:block;font-size:11px;letter-spacing:.24px}
+.dockAction:disabled{background:#082338eb;color:#ffe084}
+#game.liveChart .dockAction,#game.adrift .dockAction{display:none}
+#balance{color:var(--reef)}
+@media (pointer:coarse){
+  .dockAction{bottom:var(--foot);height:50px;font-size:14px}
+  #hud .dockAction:active{transform:translateX(-50%)}
+}
+@media(max-width:560px){
+  .dockAction{
+    bottom:var(--foot);height:52px;width:min(calc(100% - 242px),110px);
+    padding:3px;font-size:12px;white-space:normal;line-height:1.15;border-radius:11px
+  }
+  #market :is(small,b){font-size:0}
+  #market small:after{content:"B&B Seafood";display:block;font-size:10px}
+  #market b:after{content:attr(data-price);display:block;margin-top:3px;font-size:13px}
+  #hud .dockAction:active{transform:translateX(-50%)}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:525px){
+  .dockAction{bottom:var(--foot);height:49px}
+}
+
+/* A controller in use: its button hints stand in for the thumb controls and
+   the keyboard row. Touching the screen brings the thumb controls back. */
+.padHints{display:none}
+#game.gamepad #hud :is(.touch,.hints){display:none}
+#game.gamepad #hud .padHints{
+  position:absolute;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));
+  display:flex;flex-wrap:wrap;justify-content:center;gap:5px 12px;width:max-content;max-width:calc(100% - 2*var(--dial) - 40px);
+  font:600 11px/1 "Helvetica Neue",Arial,sans-serif;color:var(--paper);white-space:nowrap;pointer-events:none;
+  text-shadow:0 1px 2px #02141ecc;transition:opacity .6s
+}
+#game.gamepad #hud.underway .padHints{opacity:.55}
+.padHints span{display:flex;align-items:center}
+.padHints kbd{min-width:22px;height:20px;padding:0 4px;margin-right:4px;border-radius:10px;font-size:10px}
+#game.gamepad #net kbd{display:inline-grid;font-size:0;margin-right:5px}
+#game.gamepad #net kbd:after{content:"A";font-size:11px}
+#game.gamepad:is(.adrift,.pursuit,.outdoors,.liveChart,.clean) #hud .padHints,
+#game.gamepad #hud:has(#line:not([hidden]),.dockAction:not([hidden])) .padHints{display:none}
+/* Use the space vacated by the touch row. The radio, VHF caption,
+   speed and tide stay in their regular positions during handoff. */
+@media(any-pointer:coarse){
+  #game.gamepad #hud .padHints{
+    bottom:var(--foot);padding:5px 8px;background:var(--panel);border-radius:13px;
+    width:fit-content;max-width:calc(100% - 12px);display:grid;gap:3px 11px;
+    grid-template-columns:repeat(4,auto);animation:padHintsOut .7s 7s forwards
+  }
+  #game.gamepad #hud.underway .padHints{opacity:1}
+  .padHints kbd{height:19px;border:1px solid #c5dfe985;box-shadow:none}
+}
+@media(any-pointer:coarse) and (max-width:375px){
+  #game.gamepad #hud .padHints{padding-inline:6px;font-size:10px;column-gap:7px}
+  .padHints kbd{min-width:18px;padding-inline:2px;margin-right:3px}
+}
+@media(any-pointer:coarse) and (min-width:734px){
+  #game.gamepad #hud .padHints{grid-template-columns:repeat(8,auto);bottom:calc(var(--foot) + 6px);padding:7px 14px}
+}
+@keyframes padHintsOut{to{opacity:0;visibility:hidden}}
+#game.postcard > :not(#view){visibility:hidden!important;pointer-events:none!important}
+#game.postcard #rigView{position:fixed!important;inset:11% 8% 17% 6%;margin:0!important}
+
+/* Opaque plates keep white type readable over both glare and night water.
+   Leave the chart and sounder canvases visible inside their controls. */
+@media (prefers-contrast:more){
+  #game #hud :is(.tools button,.touch button,#logbook,#mic,#radio,#incoming,#here,.cluster,#snackCount,#toast),
+  #game :is(#chartroom button,.chartReadout,#routeBar,#callCaption,#ramp .instructions){
+    background:#04131c!important;color:#fff!important;text-shadow:none
+  }
+  #game #hud :is(.tools button,.touch button,#logbook,#mic,#radio,#overhead,#snackCount),
+  #game :is(#chartroom,#ramp) button{outline:2px solid white;outline-offset:-2px}
+  #game #hud :is(#speed,#gear,.unit,#tripClock,#tideDepth,#areaName,#nearName,#shortTime,#shortDepth,#micLabel,#fleetCount),
+  #game #chartroom :is(#track,#fix,#waterway){color:inherit}
+  #game #hud .tools button:before{background:none!important}
+  #game #hud #logbook .sounder{padding-inline:9px}
+  #game #hud .cluster{padding-inline:6px;border-radius:6px}
+  #game #hud :is(.tools button,.touch button,#mic):is(:active,.pressed,[aria-pressed=true]){
+    color:#04131c!important;background:#ffea74!important;outline-color:#04131c
+  }
+  #game #hud :is(.tools button,.touch button,#mic) svg{color:inherit}
+  #game #hud button:focus-visible,#game :is(#chartroom,#ramp) button:focus-visible{
+    outline:3px solid #73ffdc;outline-offset:1px
+  }
+}
+@media (forced-colors:active){
+  #game :is(#hud,#chartroom,#ramp) button{outline:2px solid ButtonText;outline-offset:-2px}
+  #game :is(#hud,#chartroom,#ramp) button:is(:focus-visible,[aria-pressed=true],.pressed){outline:3px solid Highlight}
+  #game :is(#hud,#chartroom,#ramp) :is(button,#here,.cluster,#incoming),#game #callCaption{
+    background-color:Canvas;box-shadow:none
+  }
+}

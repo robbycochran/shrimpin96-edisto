@@ -1,0 +1,153 @@
+/* The picker uses the depthfinder's LCD and native Back behavior.
+   Results stay on the live helm. Only the buttons take input. */
+#game #missionBoard.deviceDialog[open]{display:flex;flex-direction:column;overflow:hidden}
+#game #missionBoard.deviceDialog .dismiss{width:68px;font-size:22px}
+#missionFilters:not([hidden]){display:flex;flex:none;gap:2px;padding:4px 5px;background:#bad5d7}
+#game #missionBoard #missionFilters button{
+ flex:1;min-width:0;margin:0;padding:5px 2px;min-height:36px;
+ border:0;border-radius:3px;box-shadow:none;background:transparent;
+ color:#153648;font:400 19px/1 var(--unit-type)
+}
+#game #missionBoard #missionFilters button[aria-pressed=true]{background:#17485c;color:white}
+#game #missionBoard #missionFilters button:disabled{opacity:.56}
+#game #missionBoard #missionList{overflow:auto;overscroll-behavior:contain;min-height:70px;touch-action:pan-y}
+#game #missionBoard #missionList button{
+ display:grid;width:100%;min-height:68px;text-align:left;align-content:center;
+ grid-template-columns:minmax(0,1fr) auto;padding:9px 12px;gap:3px 8px;
+ margin:0;background:#e7f6f8;border-width:0 0 1px;box-shadow:none;
+ font:400 clamp(20px,5.8vw,26px)/1.08 var(--unit-type)
+}
+#game #missionBoard #missionList button:after{
+ content:'›';grid-column:2;grid-row:1/4;align-self:center;font-size:32px
+}
+#missionBoard #missionList span{grid-column:1;overflow-wrap:anywhere}
+#missionBoard #missionList span+span{color:#1e5065;font-size:.85em}
+#missionBoard #missionList span:nth-child(3){color:#09633c}
+#game #missionBoard #missionList button:is(:active,:focus-visible){background:#ffe586;outline-offset:-3px}
+#game #missionBoard #missionNote{margin:0;padding:12px;color:#173852;font:inherit;text-align:left}
+@media(max-height:420px){
+ #game #missionBoard #missionNote{font-size:17px;padding:6px 10px}
+ #game #missionBoard #missionList button{padding:6px 12px;font-size:20px;min-height:56px}
+}
+@media(orientation:portrait) and (max-height:850px){
+ #game #missionBoard #missionList button{min-height:54px;padding:4px 10px;font-size:clamp(18px,3.1dvh,22px);line-height:1;gap:0 6px}
+ #game #missionBoard #missionNote{padding:5px 10px;font-size:17px}
+}
+/* Keep ten saved courses in reach on the small portrait finder.
+   Put each record beside the name and leave a full line for the task. */
+@media(orientation:portrait) and (max-height:680px){
+ #game #missionBoard #missionList:has(button:nth-child(8)) button{
+  grid-template-columns:auto 1fr auto;gap:0 4px;min-height:clamp(44px,7.7dvh,52px);
+  padding:3px 8px;text-align:left
+ }
+ #game #missionBoard #missionList:has(button:nth-child(8)) button:after{grid-column:3;grid-row:1/3}
+ #missionBoard #missionList:has(button:nth-child(8)) span:nth-child(2){grid-column:1/3;grid-row:2}
+ #missionBoard #missionList:has(button:nth-child(8)) span:nth-child(3){grid-column:2;grid-row:1;text-align:right}
+ #game #missionBoard #missionList:has(button:nth-child(10)) + #missionNote{
+  font-size:16px;line-height:1.1;padding:2px 8px
+ }
+}
+#game #missionResult{
+ width:min(286px,var(--measure));pointer-events:none;padding:0;overflow:hidden;
+ color:#fff;background:#071e30ed;border:1px solid #9fc4d6;border-radius:6px;
+ box-shadow:0 3px 9px #00132250;text-shadow:none;font:400 19px/1.12 var(--unit-type);text-align:center
+}
+#coursePlace{color:#b4e2f5;font-size:16px;padding-top:5px}
+#coursePlace:empty{padding-top:3px}
+#game #missionResult h2{font:inherit;color:#fff;margin:3px 0;letter-spacing:0}
+#game #finishTime{display:block;font:400 26px/1 var(--unit-type);color:#ffdc70}
+#courseRecord{color:#8ef7c9;padding:3px 8px 6px;text-wrap:balance}
+#game #missionResult button{
+ pointer-events:auto;touch-action:manipulation;padding:0;width:50%;border:0;border-top:1px solid #90c1d4;min-height:44px;
+ border-radius:0;color:#10283c;background:#d5eef6;box-shadow:none;
+ font:400 19px/1 var(--unit-type);text-transform:none;text-shadow:none
+}
+#game .finishKeys:not([hidden]){display:flex}
+#missionReward{color:#fff;padding:0 4px 7px;font-size:.9em}
+#game #missionResult button:first-child{background:#225270;color:#fff}
+#game #missionResult button:focus-visible{outline:3px solid #eda01c;outline-offset:-4px}
+#game #missionResult button:active{background:#ffd355;color:#0d1c32}
+@media(orientation:landscape) and (max-height:380px){
+ /* A radio caption can disappear mid-tap. Keep the result on the left. */
+ #game.slimHelm #missionResult{align-self:flex-start;margin-left:8px;max-width:46cqw}
+ #game.slimHelm #hud:has(.handset):has(#line:not([hidden])) #helmMessages #callCaption{top:0}
+}
+#game:is(.liveChart,.clean) :is(#courseHUD,#missionResult){display:none}
+@media(orientation:landscape) and (max-height:500px){
+ #game #missionResult{width:min(248px,var(--measure));font-size:17px}
+ #game #finishTime{font-size:22px}
+}
+/* These activities are locked during a run. Keep View and Menu usable
+   on both the icon toolbar and the wider one with text labels. */
+#game.slimHelm #hud:has(#courseHUD:not([hidden])) .tripTools{display:none}
+#courseHUD{position:absolute;inset:0;pointer-events:none;z-index:2;font:400 20px/1 var(--unit-type)}
+#courseBar{
+ position:absolute;color:#fff;background:#061e30ef;box-shadow:0 1px 3px #0017296b;
+ white-space:nowrap;border-radius:4px;text-shadow:none;letter-spacing:0;
+}
+#courseBar{
+ top:calc(var(--foot) + 54px);left:50%;transform:translateX(-50%);display:flex;
+ align-items:center;gap:9px;padding:6px 10px
+}
+#courseHUD[data-errand] #courseBar{font-size:clamp(15px,4.75cqw,19px)}
+#courseHUD[data-light=go] #courseCue{color:#90ffce}
+#courseHUD[data-light=wait] #courseCue{color:#ffad87}
+#courseClock{color:#ffdc70;font-variant-numeric:tabular-nums}
+#courseHUD[data-flash="+1"] #courseCue{color:#90ffce}
+#courseHUD[data-flash=Miss] #courseCue{color:#ffad87}
+#courseHUD[data-chase] #courseBar{box-shadow:inset 0 -3px #619cff,0 1px 3px #0017296b}
+#courseHUD[data-poles] #courseBar{box-shadow:inset 0 -3px #ff9b42,0 1px 3px #0017296b}
+#courseHUD[data-flash="Cooler aboard"] #courseCue{color:#90ffce}
+#courseHUD[data-flash="Pole clipped"] #courseCue{color:#ffca7c}
+/* On a narrow helm the timer gets its own row under the toolbar.
+   Radio calls and captions keep their usual spacing below it. */
+#hud:has(#courseHUD:not([hidden])) :is(#incoming,#helmMessages){margin-top:40px}
+@media(any-pointer:coarse),(max-width:600px){
+ #courseBar{top:60px}
+}
+@media(max-width:360px){
+ #courseBar{font-size:17px;padding-inline:7px}
+}
+@media(orientation:landscape) and (min-width:540px){
+ #courseBar{top:10px;font-size:clamp(16px,3vw,20px)}
+ #game #hud:has(#courseHUD:not([hidden])) :is(#incoming,#helmMessages){margin-top:0}
+}
+@media(orientation:landscape) and (min-width:540px) and (max-width:700px){
+ /* Make room for Look back at the end of the left toolbar. */
+ #courseHUD[data-chase] #courseBar{left:57%;font-size:16px}
+}
+@media(orientation:landscape) and (min-width:1041px){
+ /* The compass tape leaves the former activity keys' space on the right. */
+ #courseBar{top:calc(var(--foot) + 7px);left:auto;right:calc(var(--pad) + 204px);transform:none}
+}
+@media(orientation:portrait){
+ #game.slimHelm #hud:has(#courseHUD:not([hidden])) #helmMessages:has(#callWords:not(:empty)){top:60px}
+}
+/* Painted titles sit in the sky, behind every key and line of text. */
+#lettering{position:absolute;pointer-events:none;user-select:none}
+#lettering canvas,#lettering img{position:absolute;display:block}
+#lettering img{transform-origin:50% 90%}
+/* Hide the splash that would show below the letters. */
+#lettering .redfish:not(.aside){clip-path:inset(0 0 30%)}
+#lettering[hidden],#lettering img[hidden],#game:is(.liveChart,.clean) #lettering{display:none}
+/* The letters say it all, so a painted win only shows its keys. */
+#game #hud #missionResult.painted{
+ position:fixed;top:var(--title-end);left:50%;transform:translateX(-50%);width:250px;max-width:none;margin:4px 0 0
+}
+/* Leave the pouring shrimp in view. Tuck the keys under the chest in
+   portrait. A wide screen has room beside the lid. */
+@media(orientation:portrait){
+ #game #hud #missionResult.painted.pour{top:68dvh;margin:0}
+}
+@media(orientation:landscape){
+ #game #hud #missionResult.painted.pour{top:10px;left:auto;right:max(100px,12cqw);transform:none;width:min(250px,27cqw);margin:0}
+}
+/* The keys come up once the catch has landed. The words are there to hear. */
+#missionResult.landing .finishKeys,#missionResult.painted.landing{visibility:hidden}
+#missionResult.landing>[role=status]:first-child{visibility:visible}
+#missionResult.painted>[role=status]:first-child{position:absolute;clip-path:inset(50%)}
+
+/* Next names the game it leads to, so it takes the wider half. */
+#game #hud#hud #helmMessages .finishKeys #missionNext{flex:2;padding-block:6px;white-space:normal;text-wrap:balance}
+#missionNext span{display:block;pointer-events:none;color:#ffe170;font-size:17px;padding-top:3px}
+#game #hud#hud #missionNext:not(:first-child) span{color:#0d3f66}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1152" height="180" viewBox="0 0 1024 160">
+  <title>Haulin’ Tail</title>
+  <defs>
+    <linearGradient id="ice" x1="0" x2=".08" y2="1">
+      <stop stop-color="#f7ffb1"/><stop offset=".43" stop-color="#94feca"/>
+      <stop offset=".45" stop-color="#61ffca"/><stop offset="1" stop-color="#20bfd7"/>
+    </linearGradient>
+    <linearGradient id="pink" x1="0" x2=".3" y2="1">
+      <stop stop-color="#ffbee0"/><stop offset=".53" stop-color="#ff6184"/><stop offset="1" stop-color="#ff2773"/>
+    </linearGradient>
+    <path id="A" d="M-5 101 31 0 65-2 80 101 48 103 48 81 30 83 26 100Z M37 61 48 59 47 23Z" fill-rule="evenodd"/>
+    <path id="L" d="M7 2 41-3 32 77 79 66 67 98 0 104Z"/>
+    <path id="I" d="M6 6 38-2 28 100-2 104Z"/>
+    <g id="haul">
+      <path d="M1 4 36-3 30 43 55 39 60-2 93-10 79 104 47 110 52 67 27 71 22 107-11 114Z"/>
+      <use xlink:href="#A" x="92"/>
+      <path d="M185 6 216-2 206 72Q205 87 222 76L232 6 262-3 252 74Q248 104 206 106 172 106 176 74Z"/>
+      <use xlink:href="#L" x="262"/><use xlink:href="#I" x="341"/>
+      <path d="M390 6 416-1 432 49 439 5 467-1 454 100 429 104 413 59 407 98 378 104Z M474 4 503-1 496 26 469 47 479 26 471 27Z"/>
+    </g>
+    <g id="tail">
+      <path d="M515 0 619-3 607 26 582 26 572 108 536 113 550 27 506 32Z"/>
+      <use xlink:href="#A" x="599"/><use xlink:href="#I" x="686"/><use xlink:href="#L" x="725"/>
+    </g>
+    <g id="all"><use xlink:href="#haul"/><use xlink:href="#tail"/></g>
+  </defs>
+  <g stroke="#12192d" stroke-linejoin="round" stroke-linecap="round" stroke-width="6">
+    <path fill="#f44e85" d="M15 41 339 24 280 38 910 12 827 48 926 57 782 112 853 137 329 126 393 140 15 129 95 97 7 94 75 60Z"/>
+    <path fill="#ffdb36" d="M20 64 206 59 188 103 33 113 99 83Z M790 82 989 40 912 95 996 98 762 144Z"/>
+    <!-- Fan and segmented shrimp tail. -->
+    <path fill="#ff7348" d="M790 105Q876 111 907 73 871 6 938 14 977 14 957 64 993 27 1010 59 1028 87 991 95L955 87Q998 122 965 145 924 159 915 106 877 161 784 127Z"/>
+    <path fill="#fa417e" d="M900 68Q919 83 918 110L954 88 960 61 948 67Z"/>
+    <path fill="#ffae59" d="M908 65Q875 33 901 14 946-14 948 67Z"/>
+    <path fill="#ffcc7d" d="M907 66Q873 122 792 95L782 122Q870 160 923 96Z"/>
+    <path fill="#ff7348" d="M880 88Q885 125 878 136L843 141Q856 119 852 96Z"/>
+    <path fill="none" stroke-width="4" d="M908 28 927 52M926 19 936 50M966 76l26-9M944 99l15 25M932 114l6 15"/>
+    <path stroke="#fff8ba" d="m913 54-7-9m19 60 8 26M885 104l12-11"/>
+    <g transform="translate(102 27) skewX(-15) scale(.954 .98)">
+      <use xlink:href="#all" stroke-width="22"/>
+      <use xlink:href="#all" stroke="#fffccc" stroke-width="16"/>
+      <use xlink:href="#all" y="5" stroke-width="12"/>
+      <use xlink:href="#all" stroke-width="10"/>
+      <use xlink:href="#haul" stroke="none" fill="url(#ice)"/>
+      <use xlink:href="#tail" stroke="none" fill="url(#pink)"/>
+    </g>
+  </g>
+</svg>

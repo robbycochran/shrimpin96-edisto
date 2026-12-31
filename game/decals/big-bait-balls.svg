@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1152" height="180" viewBox="0 0 1024 160">
+  <title>Big Bait Balls</title>
+  <defs>
+    <linearGradient id="heat" x1="0" x2=".02" y2="1">
+      <stop stop-color="#ffed41"/><stop offset=".46" stop-color="#ffd326"/>
+      <stop offset=".48" stop-color="#ffb624"/><stop offset="1" stop-color="#ff5112"/>
+    </linearGradient>
+    <path id="B" fill-rule="evenodd" d="M1 0H43Q74-1 70 24 69 40 54 47 75 52 67 78 61 99 31 101L-2 105Z M27 17 26 40Q44 39 44 22 44 15 27 17ZM26 57 25 83Q41 81 42 64 42 55 26 57Z"/>
+    <path id="I" d="M2 1 31-1 28 100 0 102Z"/>
+    <path id="A" fill-rule="evenodd" d="M19 1 55-1 75 101H46L44 81 26 82 22 102H-6ZM37 19 29 62 42 61Z"/>
+    <path id="L" d="M2 0 29-1 26 81 56 77 52 101 0 102Z"/>
+    <g id="type">
+      <use xlink:href="#B"/><use xlink:href="#I" x="76"/>
+      <path d="M187 34 162 37Q165 17 158 17 144 17 144 65 143 87 159 80L160 65 152 66 153 48 187 44 182 94Q112 121 115 62L117 37Q119-2 159-2 194-2 187 34Z"/>
+      <use xlink:href="#B" x="212"/><use xlink:href="#A" x="295"/><use xlink:href="#I" x="374"/>
+      <path d="M413 0H482L477 23 458 22 454 101 427 102 431 23 409 25Z"/>
+      <use xlink:href="#B" x="502"/><use xlink:href="#A" x="585"/>
+      <use xlink:href="#L" x="664"/><use xlink:href="#L" x="723"/>
+      <path d="M855 30 829 35Q831 14 821 17 815 18 817 31L843 54Q856 64 848 83 837 112 782 100L785 72 810 68Q808 90 820 84 824 82 822 72L797 51Q781 38 791 16 799-6 857 0Z"/>
+    </g>
+    <g id="chum">
+      <path d="M-37-16Q-16-53 21-35 57-10 31 22 10 53-25 29-47 12-37-16Z" fill="#a15428"/>
+      <path d="M-35-15Q-14-46 17-33 45-16 17 5-6 22-34 4Z" fill="#d78939" stroke-width="3"/>
+      <path d="M-26-13Q-17-26-6-26" stroke="#ffe897"/>
+      <path d="M-13 1h1M-17 18h1M-2-9h1M11-20l3 1M15 19l5-2" stroke-width="5"/>
+    </g>
+  </defs>
+  <g stroke="#071e2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="6">
+    <path fill="#20d8b0" d="M7 47 54 59 29 12 83 33 135 7 138 32 207 8 190 26 352 8 342 25 752 9 716 23 1018 8 994 48 1016 58 986 94 1003 107 956 113 982 143 745 131 762 145 387 132 428 145 145 136 164 153 96 143 26 151 55 111 7 99 38 88Z"/>
+    <path fill="#fff5cd" stroke="none" d="M32 61 63 71 54 44 85 66 123 33 109 76 173 52 148 95 248 118 164 122 64 142 79 115 39 99 68 91Z"/>
+    <use xlink:href="#chum" transform="translate(119 54) rotate(15)"/>
+    <use xlink:href="#chum" transform="translate(73 94) rotate(-13) scale(1.16)"/>
+    <path fill="#46eac6" d="M80 138Q118 103 166 100L135 114 208 106 158 128 180 134Z"/>
+    <g transform="translate(188 22) skewX(-13) scale(.948 1.05)">
+      <use xlink:href="#type" stroke-width="23"/>
+      <use xlink:href="#type" stroke="#fff4be" stroke-width="17"/>
+      <use xlink:href="#type" y="5" stroke-width="13"/>
+      <use xlink:href="#type" stroke-width="10"/>
+      <use xlink:href="#type" fill="url(#heat)" stroke="none"/>
+    </g>
+  </g>
+</svg>

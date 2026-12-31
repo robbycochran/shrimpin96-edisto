@@ -1,0 +1,753 @@
+/* Dimensions are relative to the safe part of the helm. */
+@media (min-aspect-ratio: 11/10){
+  #game.postcard #rigView{inset:24% 8% 18% 6%!important}
+}
+#game.portHelm :is(#hud,#ramp.truck) {
+  container-type:inline-size;
+  --gate-width:clamp(66px,20vw,80px);
+  --gate:clamp(128px,19vh,152px);
+  --u:min(1cqw,4.5px,1.04vh);
+  --mount:calc(var(--foot) + 71px);
+}
+#game.portHelm #hud :is(.cluster,#logbook,.hints),
+#game.portHelm #hud .touch :is([data-key=w],[data-key=s]),
+#game.portHelm.liveChart #hud .touch,
+#game.portHelm:is(.clean,.liveChart) #hud #portUnit,
+#game.portHelm:is(.clean,.liveChart,.adrift) #hud #binnacle,
+#game.portHelm.gamepad #binnacle {display:none}
+/* Clear view keeps the wheel, the throttle and a Menu key that brings this back. */
+#game.portHelm.gaugesOff:not(.boatFinder) #hud #portUnit{visibility:hidden;pointer-events:none}
+#game.portHelm #hud .touch {
+  left:var(--pad);bottom:var(--foot);transform:none;pointer-events:none;
+  width:auto;display:flex;gap:5px;
+}
+#game.portHelm #hud .touch button {
+  width:clamp(52px,15vw,68px);height:52px;pointer-events:auto;
+  border:1px solid #fff4c343;box-shadow:none;
+  font:600 35px/.9 Arial;color:#fff5df;padding:0 0 6px;
+  background:#041d30a3;border-radius:20px 7px 7px 20px
+}
+#game.portHelm #hud .touch button:nth-child(2){border-radius:7px 20px 20px 7px}
+#game.portHelm #hud .touch button.pressed{color:#092334;background:#eee1b9dc}
+#game.portHelm:is(.adrift,.gamepad,.clean) #hud .touch{display:none}
+#portUnit {
+  --map-width:calc(31 * var(--u));--data-width:calc(24.6 * var(--u));
+  --height:calc(26.4 * var(--u));
+  position:absolute;left:calc(var(--pad) + 4px);bottom:var(--mount);
+  width:calc(var(--map-width) + var(--data-width) + 17px);
+  height:calc(var(--height) + 16px);pointer-events:none;
+  perspective:680px;text-shadow:none;
+}
+#portUnit.expanded {--data-width:calc(33 * var(--u))}
+#portUnit #finderTide,#portUnit #currentMeter{
+  flex:none;text-align:center;white-space:nowrap;overflow:hidden;color:#e3fbf9;background:#0a1423;
+  font:700 calc(3.5 * var(--u))/1.2 Arial;font-variant-numeric:tabular-nums
+}
+#portUnit #finderTide{text-transform:uppercase}
+#portUnit:not(.expanded) #currentMeter{display:none}
+#portUnit.expanded #finderTide{font-size:calc(3 * var(--u))}
+#portUnit.expanded #currentMeter{font-size:calc(3.1 * var(--u))}
+#portUnit.expanded .housing:has(#currentMeter:not([hidden])) .numbers strong{height:calc(3.8 * var(--u))}
+#portUnit.expanded .housing:has(#currentMeter:not([hidden])) .numbers b{font-size:.94em;line-height:.9}
+.rodPlace #currentMeter{
+  display:block;white-space:pre;pointer-events:none;margin-top:3px;color:#a3fff2;text-align:left;
+  font:700 12px/1.35 ui-monospace,monospace;font-variant-numeric:tabular-nums
+}
+#portUnit .housing {
+  display:flex;flex-direction:column;
+  pointer-events:none;position:absolute;inset:0;padding:8px;
+  rotate:0 0 1 -1.6deg;transform-origin:40% 94%;
+  border-radius:11px;background:linear-gradient(148deg,#696b60,#383b36 8%,#31322f 31%,#242724 64%,#32332d);
+  box-shadow:inset 0 1px 1px #f6f0d794,inset 1px 2px 2px #dbdbc159,
+    inset -1px -2px 2px #060d0f,inset 0 0 0 1px #151a18,
+    0 1px #42423b,-1px 3px #101718,-1px 4px #3d4039,-1px 5px #101816,-2px 8px 8px #02131a80;
+  will-change:transform
+}
+#portUnit .lens {
+  position:relative;display:flex;gap:1px;overflow:hidden;border-radius:3px;height:100%;width:100%;
+  background:linear-gradient(145deg,#d2d5b8,#eeeac9 45%,#c4cba9);
+  box-shadow:0 1px 1px #adac9499,0 -1px 1px #0d100e,0 0 0 2px #151816;
+}
+#portUnit .lens::after,#portUnit .glint {
+  content:'';position:absolute;inset:0;pointer-events:none
+}
+#portUnit .lens::after {
+  box-shadow:inset 1px 2px 2px #141d17ac,inset -1px -1px 1px #e8d493c9,inset 0 0 7px #5740084f;
+  background:radial-gradient(ellipse at 48% 57%,transparent 32%,#d8962040 87%,#895c2996),
+    linear-gradient(157deg,#e6a31c45,transparent 56%,#e6a31c45);
+  mix-blend-mode:multiply;
+}
+#portUnit .glint {
+  inset:-63% 0;will-change:transform;
+  background:linear-gradient(90deg,transparent 22%,#ffffff2b 36%,#fffbeaa6 37%,#fffef5de 52%,#fffef04a 53%,#f5fff71a 58%,#effaff57 61%,transparent 74%)
+}
+#portUnit .mini {
+  position:relative;width:var(--map-width);background:#343423;border:1px solid #343423;
+  display:flex;flex-direction:column;overflow:hidden
+}
+#portUnit strong {
+  display:block;flex:none;text-align:center;color:#f2eace;background:#343423;
+  height:calc(4.4 * var(--u));font:700 calc(3.28 * var(--u))/1.34 'Courier New',monospace;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;letter-spacing:0
+}
+#portUnit .mini strong{padding-inline:2px 2.4em;font-size:calc(3.12 * var(--u))}
+#portUnit .mini canvas{height:0;min-height:0;flex:1;width:100%;image-rendering:pixelated;filter:sepia(.13) saturate(.96)}
+#portUnit .mini #mapHeading {
+  position:absolute;top:0;right:2px;color:#fffce4;
+  font:bold calc(3.2 * var(--u))/1.3 Arial
+}
+#portUnit .numbers {
+  flex:1;display:grid;grid-template-rows:1fr 1fr;gap:1px;
+  color:#25261d;font:900 calc(7.2 * var(--u))/1 'Arial Black',Arial,sans-serif;
+  font-variant-numeric:tabular-nums
+}
+#portUnit .numbers .easeOff{background:#ffcb69}
+#portUnit .numbers div{position:relative;border:1px solid #393a28}
+#portUnit .numbers b{
+  display:block;text-align:center;margin-right:16%;font-weight:800;letter-spacing:-.045em;
+  transform:scaleX(1.12);-webkit-text-stroke:.023em
+}
+#portUnit small{position:absolute;top:43%;right:3%;font:bold calc(2.35 * var(--u)) Arial}
+#portUnit .bed{width:calc(11.5 * var(--u));height:100%;border:1px solid #393a28}
+#portUnit:not(.expanded) .bed{display:none}
+#portUnit.expanded .numbers{font-size:calc(6.15 * var(--u))}
+#portUnit.expanded .numbers b{line-height:1.24}
+#portUnit.expanded small{font-size:calc(2.1 * var(--u))}
+/* Fixed hit boxes. Neither the chrome lever nor the sounder's moving face
+   changes a thumb's neutral position, even at full steering lock. */
+#game.portHelm #portUnit button{
+  position:absolute;inset:0 auto 0 0;pointer-events:auto;touch-action:manipulation;
+  /* These buttons sit over the live LCD. Keep the menu glass off both halves. */
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  background:transparent;box-shadow:none;border:0;padding:0;border-radius:7px;
+  width:calc(var(--map-width) + 8px);height:auto;transform:none;overflow:hidden
+}
+#game.portHelm #portUnit #toggleTrace{left:auto;right:0;width:calc(var(--data-width) + 9px)}
+#game.portHelm #overhead>:not(#menuTag){display:none}
+/* Marks the map as the way into the menu, just above the tide. */
+#game.portHelm #menuTag{
+ position:absolute;left:9px;bottom:calc(6px + 17%);padding:2px 5px 1px;border-radius:2px;
+ background:#f3f6e9;color:#14243a;box-shadow:0 1px 2px #00142a99;
+ font:400 max(11px,4.2 * var(--u))/1.15 var(--unit-type,Arial);text-transform:uppercase
+}
+/* Clear view and a dead motor both hide the map. Leave a Menu key in its
+   place, or a thumb has no way back to Settings. */
+#game.portHelm:is(.adrift,.gaugesOff:not(.boatFinder)) #hud #portUnit #overhead{
+ visibility:visible;pointer-events:auto;inset:auto auto 0 0;width:72px;height:46px
+}
+#game.portHelm:is(.adrift,.gaugesOff:not(.boatFinder)) #hud #portUnit #menuTag{
+ position:absolute;inset:5px 0;padding:0;display:grid;place-items:center;border-radius:2px;
+ background:#f3f6e9;color:#14243a;box-shadow:0 1px 2px #00142a99;
+ font:400 16px/1 var(--unit-type,Arial);text-transform:uppercase
+}
+/* Above the tow card on an upright phone, beside it on a sideways one. */
+#game.portHelm.adrift #hud #portUnit{
+ right:var(--pad);bottom:calc(max(4.7vh,env(safe-area-inset-bottom) + 10px) + 76px);width:72px;height:46px
+}
+@media(max-height:465px) and (orientation:landscape){
+ #game.portHelm.adrift #hud #portUnit{bottom:max(7px,env(safe-area-inset-bottom))}
+}
+#game.portHelm.adrift #portUnit :is(.housing,#toggleTrace){display:none}
+#game.portHelm #hud{--can-bottom:calc(var(--foot) + var(--gate) + 7px)}
+#game.portHelm #hud .instruments{
+  position:absolute;display:flex;right:var(--pad);bottom:var(--can-bottom);
+  width:var(--gate-width);justify-content:center
+}
+#game.portHelm #hud #snackCount{position:static;min-height:38px;white-space:nowrap}
+#game.portHelm #hud #trim{margin:0;bottom:calc(var(--foot) + var(--gate) + 56px)}
+#game.portHelm #hud:has(#snackCount:not([hidden])) #trim{bottom:calc(var(--can-bottom) + 49px)}
+#game.portHelm #hud .dockAction{left:auto;right:calc(var(--pad) + var(--gate-width) + 8px);transform:none}
+#game.portHelm:not(.liveChart) #hud #line:not([hidden]){
+  bottom:calc(var(--mount) + 28 * var(--u) + 24px);
+  width:min(420px,100% - 2 * var(--pad));left:50%;transform:translateX(-50%)
+}
+@media (min-width:660px) {
+  #game.portHelm:not(.liveChart) #hud #line:not([hidden]){
+    bottom:var(--foot);left:calc(var(--pad) + 150px);
+    width:min(445px,100% - 2 * var(--pad) - 244px);transform:none
+  }
+  #game.portHelm #hud .dockAction {bottom:var(--foot)}
+}
+@media (max-height:490px) {
+  #game.portHelm #hud{--mount:calc(var(--foot) + 65px)}
+}
+#game.portHelm :is(#binnacle,#truckGate){
+ display:block;position:absolute;right:var(--pad);bottom:var(--foot);
+ height:var(--gate);width:var(--gate-width);border-radius:19px;perspective:680px;
+ pointer-events:auto;touch-action:none;cursor:grab;user-select:none;
+ -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
+}
+#binnacle .gateFace{position:absolute;inset:0;transform-origin:50% 94%;will-change:transform;pointer-events:none}
+#binnacle .gateFace>*{position:absolute}
+#binnacle:focus-visible{outline:3px solid ivory;outline-offset:2px}
+#binnacle.held{cursor:grabbing}
+#binnacle .sector{
+ inset:0 9%;filter:drop-shadow(0 2px .35px #0e1523) drop-shadow(0 3px 3px #07101ac4);
+ background:url(quadrant.svg) center / 100% 100% no-repeat;
+}
+/* The control still accepts a full thumb sweep. Only the drawing stops
+   short of the end fittings, allowing for half of the rubber grip. */
+#binnacle{
+ --stroke:calc(var(--gate) * .33 - var(--gate-width) * .2);
+ --offset:calc(var(--stroke) * var(--throw));
+ isolation:isolate
+}
+#binnacle .sector::after{
+ content:'';position:absolute;inset:0;background:#bbffdb;
+ clip-path:polygon(39% 14.5%,50% 7.9%,61% 14.5%);opacity:0
+}
+#binnacle[data-gear=ahead] .sector::after{opacity:1}
+#binnacle[data-gear=astern] .sector::after{
+ opacity:1;background:#ff9175;clip-path:polygon(39% 85.5%,61% 85.5%,50% 91.5%)
+}
+#binnacle .arm{
+ left:44%;width:12%;top:calc(50% - max(0px,var(--offset)) - 1px);
+ bottom:calc(50% + min(0px,var(--offset)) - 1px);
+ box-shadow:0 0 0 .8px #060b12,2px 0 3px #000a;
+ background:linear-gradient(90deg,#404954,#c5d7e1 15%,#fff 29%,#94adc2 43%,#2c3746 61%,#7c7063 80%,#d4cdb4 92%,#71695f)
+}
+#binnacle .pivot{
+ width:19%;aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-50%);
+ border-radius:50%;box-shadow:0 1px 2px 1px #000b,inset 0 0 0 1px #0b1420;
+ background:radial-gradient(circle,#4e5661 12%,#151921 17% 36%,transparent 41%),
+  linear-gradient(#fff,#92a6b8 34%,#323c4c 50%,#141820 59%,#d8d0bd 91%)
+}
+#binnacle .grip{
+ width:106%;left:-2%;top:50%;aspect-ratio:2.36;
+ /* The trim cap faces inboard, toward the driver's right thumb. */
+ transform:translate3d(0,calc(-50% - var(--offset)),0) scaleX(-1);
+ background:url(grip.webp) center / 100% 100% no-repeat;
+ filter:drop-shadow(0 1.25px 0 #0b1117) drop-shadow(-2px 4px 2px #000b);
+}
+@media(prefers-reduced-motion:no-preference){
+ #binnacle:not(.held) :is(.arm,.grip){
+  transition-property:top,bottom,transform;
+  transition-duration:.14s;transition-timing-function:cubic-bezier(.18,.8,.24,1)
+ }
+}
+
+/* Low helm. Reserve both thumb areas first, then fit the chart in between. */
+#game.compactHelm :is(#hud,#ramp.truck){
+ --gate-width:clamp(58px,16.9cqw,72px);
+ --gate:clamp(116px,16.4vh,136px);
+ --wheel:clamp(89px,28.6cqw,152px);
+ --finder-gap:11px;
+ --room:calc(100cqw - 2 * (var(--pad) + var(--finder-gap)) - var(--gate-width) - var(--wheel));
+ --u:clamp(2.1px,(var(--room) - 12px)/55.6,3.38px)
+}
+#game.compactHelm #hud .touch{display:none}
+#game.compactHelm #portUnit {
+ left:auto;bottom:calc(var(--foot) + 7px);
+ right:calc(var(--pad) + var(--gate-width) + var(--finder-gap));
+ width:min(202px,var(--room));height:calc(13px + 26.4 * var(--u));
+ --map-width:53%;--data-width:47%
+}
+#game.compactHelm #portUnit .housing {padding:6px;border-radius:8px;rotate:-.85deg;transform-origin:70% 80%}
+#game.compactHelm #portUnit .lens{border-radius:2px}
+#game.compactHelm #portUnit #overhead{width:var(--map-width)}
+#game.compactHelm #portUnit #toggleTrace{width:var(--data-width)}
+#game.compactHelm #portUnit strong{height:calc(4.65 * var(--u));font-size:max(9px,3.6 * var(--u));line-height:calc(4.65 * var(--u))}
+#game.compactHelm #portUnit .mini strong{font-size:max(8px,3.31 * var(--u));letter-spacing:-.18px}
+#game.compactHelm #portUnit .mini #mapHeading{font-size:max(9px,3.35 * var(--u))}
+#game.compactHelm #portUnit small{font-size:max(7px,2.52 * var(--u))}
+#game.compactHelm #portUnit.expanded .mini{width:40%}
+#game.compactHelm #portUnit.expanded .bed{width:20%}
+#game.compactHelm #portUnit.expanded{--map-width:40%;--data-width:60%}
+#game.compactHelm #portUnit.expanded .mini strong{font-size:max(7.5px,3.07 * var(--u))}
+#game.compactHelm #portUnit.expanded .numbers{font-size:calc(5.95 * var(--u))}
+#game.compactHelm :is(#wheelSlide,#truckWheel){
+ position:absolute;left:var(--pad);bottom:var(--foot);
+ height:64px;width:var(--wheel);pointer-events:auto;touch-action:none;
+ cursor:ew-resize;border-radius:18px;-webkit-touch-callout:none
+}
+#game.compactHelm:is(.adrift,.clean,.liveChart,.gamepad) #hud #wheelSlide{display:none}
+#wheelSlide:focus-visible{outline:2px solid ivory}
+#wheelSlide .wheelTrack{
+ position:absolute;inset:14px 0;pointer-events:none;border-radius:22px;
+ background:linear-gradient(#0a1c28ed,#081821c4);
+ box-shadow:inset 0 1px 1px #dfe9dd61,inset 0 -1px .5px #aec4bb33,0 2px 4px #02162147
+}
+#wheelSlide .wheelTrack:before,#wheelSlide .wheelTrack:after{
+ content:'';position:absolute;top:12px;width:8px;height:12px;
+ background:#fff2d8;clip-path:polygon(0 50%,100% 0,100% 100%)
+}
+#wheelSlide .wheelTrack:before{left:9%}
+#wheelSlide .wheelTrack:after{right:9%;transform:scaleX(-1)}
+#wheelSlide i{
+ display:block;position:absolute;inset:16px 22% 15px;
+ border-radius:4px;box-shadow:0 1px 0 #d1e0d538;
+ background:#040e13
+}
+#wheelSlide i:before{
+ content:'';position:absolute;inset:-7px 0 auto;height:4px;
+ background:repeating-linear-gradient(90deg,#fff2d88f 0 1px,transparent 1px 12.5%)
+}
+#wheelSlide b{
+ display:block;position:absolute;z-index:1;left:calc(50% + 36% * var(--throw));top:50%;
+ transform:translate(-50%,-50%);width:23px;height:30px;border-radius:7px;
+ background:linear-gradient(90deg,#6c736e,#283237 11%,#394349 32%,#19262b 79%,#575d57);
+ box-shadow:inset 0 1px 1px #f7f2e798,inset 0 -1px #000,0 2px 4px #000b
+}
+#wheelSlide b:after{
+ content:'';position:absolute;inset:5px 44% 6px;border-radius:1px;
+ background:#f6e7bc;box-shadow:-5px 0 0 #101a1d,5px 0 0 #101a1d
+}
+#wheelSlide.held b:after{background:#ffd472}
+@media(prefers-reduced-motion:no-preference){
+ #wheelSlide:not(.held) b{transition:left 115ms ease-out}
+}
+#game.compactHelm:not(.liveChart) #hud #line:not([hidden]){
+ left:var(--pad);bottom:calc(var(--foot) + var(--gate) + 10px);
+ width:min(420px,100% - 2 * var(--pad));transform:none
+}
+#game.compactHelm #hud .dockAction{left:var(--pad);right:auto;bottom:calc(var(--foot) + 72px);max-width:var(--wheel)}
+@media(min-width:561px) and (min-height:526px){
+ #game.compactHelm #hud .dockAction{max-width:none;height:auto}
+}
+/* The wheel, unit and throttle stay put for a controller, so its button
+   hints go above them. */
+@media(any-pointer:coarse){
+ #game.compactHelm.gamepad #hud .padHints{
+  left:50%;transform:translateX(-50%);bottom:calc(var(--foot) + var(--gate) + 22px);grid-template-columns:repeat(4,auto)
+ }
+}
+/* On its side there is room over the wheel, clear of the boat. */
+@media(any-pointer:coarse) and (min-width:560px) and (max-height:525px){
+ #game.compactHelm.gamepad #hud .padHints{left:var(--pad);transform:none}
+}
+@container (min-width:655px){
+ #game.compactHelm:not(.liveChart) #hud #line:not([hidden]){
+   bottom:calc(var(--foot) + 71px);width:min(420px,100% - 2 * var(--pad) - 304px)
+ }
+}
+
+/* The boat's own screens stand in for this one. Split its two tap areas where
+   the chart and the readout meet. */
+#game.boatFinder #portUnit .housing{display:none}
+#game.boatFinder.portHelm #portUnit #overhead{width:58%}
+#game.boatFinder.portHelm #portUnit #toggleTrace{width:42%}
+/* These remain fixed hit areas even as the meshes turn. */
+#helmModels{
+ /* Before the first draw the canvas can still have its backing-store
+    width. Keep it from expanding the mobile layout during warm-up. */
+ max-width:100vw;
+ position:absolute;bottom:0;left:0;pointer-events:none;
+ filter:drop-shadow(0 2px 1px #02121beb) drop-shadow(0 4px 3px #08142270)
+}
+#game:not(.helmModels) #helmModels,
+#game:is(.clean,.adrift,.liveChart) #helmModels,
+#game.helmModels .gateFace,#game.helmModels .housing,#game.helmModels .wheelTrack{display:none}
+#game.helmModels :is(#hud,#ramp.truck){--wheel-height:clamp(85px,25cqw,105px)}
+#game.helmModels :is(#wheelSlide,#truckWheel){height:var(--wheel-height)}
+/* The HUD already ends at the phone's safe edge. Don't add the full
+   floating-control margin above the home indicator a second time. */
+#game.helmModels.mountedHelm #hud{
+ --rim-gap:max(4px,var(--foot) - var(--bottom,0px))
+}
+#game.slimHelm :is(#hud,#ramp.truck){
+ --rim-gap:max(0px,var(--foot) - var(--bottom,0px) - 8px);
+ /* Fit between the controls first. Limit Auto by both dimensions so
+    a wide, shallow window keeps the water in view. */
+ --finder-gap:6px;
+ --finder-width:clamp(216px,min(22cqw,36vh),320px);
+ --finder-fit:.94;
+ --finder-space:max(132px,var(--finder-fit) * var(--room));
+ --screen:min(var(--finder-width),var(--room),var(--finder-space));
+ --unit-height:max(66px,.5 * var(--screen));
+ --unit-right:calc(var(--pad) + var(--gate-width) + var(--finder-gap));
+ --unit-bottom:calc(var(--rim-gap) + .12 * var(--gate))
+}
+#game.slimHelm[data-finder-size=small] :is(#hud,#ramp.truck){--finder-width:152px;--finder-fit:.78}
+#game.slimHelm[data-finder-size=medium] :is(#hud,#ramp.truck){--finder-width:clamp(192px,56vh,248px)}
+#game.slimHelm[data-finder-size=large] :is(#hud,#ramp.truck){--finder-width:clamp(240px,68vh,384px);--finder-fit:1}
+/* In landscape the stern reaches down between the controls. Keep Auto
+   clear of the center and let Large use more of that space. */
+@media(orientation:landscape){
+ #game.slimHelm :is(#hud,#ramp.truck){--finder-space:max(172px,50cqw - var(--unit-right) - 16vh)}
+ #game.slimHelm[data-finder-size=medium] :is(#hud,#ramp.truck){--finder-space:max(200px,50cqw - var(--unit-right) - 10vh)}
+ #game.slimHelm[data-finder-size=large] :is(#hud,#ramp.truck){--finder-space:max(clamp(204px,60vh,264px),50cqw - var(--unit-right) - 4vh)}
+}
+@media(min-width:900px) and (min-height:540px){
+ #game.slimHelm :is(#hud,#ramp.truck){
+  --wheel-height:122px;--gate-width:83px;--gate:clamp(134px,19vh,158px)
+ }
+}
+#game.helmModels:is(.mountedHelm,.slimHelm) :is(#hud,#ramp.truck) :is(#wheelSlide,#binnacle,#truckWheel,#truckGate){bottom:var(--rim-gap)}
+#game.helmModels.mountedHelm #portUnit{bottom:calc(var(--rim-gap) + 7px)}
+#game.helmModels.mountedHelm #portUnit:not(.expanded){--map-width:47%;--data-width:53%}
+#game.slimHelm #portUnit{
+ --u:calc((var(--screen) - 12px) / 55.6);
+ width:var(--screen);height:var(--unit-height);
+ right:var(--unit-right);
+ /* Match the visible foot of the smaller lever, inside its full touch area. */
+ bottom:var(--unit-bottom)
+}
+#game.helmModels.slimHelm #portUnit:not(.expanded){--map-width:56%;--data-width:44%}
+#game.helmModels.gamepad:not(.liveChart,.clean,.adrift) #hud :is(#wheelSlide,#binnacle){
+ display:block;visibility:hidden;pointer-events:none
+}
+#game.helmModels #wheelSlide,#game.helmModels #binnacle,#game.helmModels #portUnit{z-index:1}
+#game.helmModels #hud .dockAction{bottom:calc(var(--foot) + var(--wheel-height) + 6px)}
+/* Leave the neutral pull above the gear lamps free even with a can aboard. */
+#game.helmModels.pilotHelm:not(.minimalHelm) #hud .dockAction{bottom:calc(var(--rim-gap) + 1.25 * var(--wheel-height) + 5px)}
+@media(orientation:portrait) and (max-width:600px){
+ #game.slimHelm #hud{--can-bottom:calc(var(--foot) + var(--gate) + 52px)}
+}
+#game.helmModels.pilotHelm #hud{--can-bottom:calc(var(--rim-gap,var(--foot)) + var(--gate) + 52px)}
+@container (min-width:655px){
+ #game.helmModels:not(.liveChart) #hud #line:not([hidden]){bottom:calc(var(--foot) + 111px)}
+}
+
+/* The optional flat controls draw over the same two input axes. The
+   plotter is still the live 3D instrument in both modes. */
+#sheet #minimalHelm{
+ display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:8px;
+ padding:8px 13px;min-height:48px;text-align:left
+}
+#minimalHelm small{display:block;color:#bbd2dc;font-size:12px;font-weight:normal;margin-top:2px}
+#minimalHelm i{width:40px;padding:3px;border-radius:20px;background:#061a27;box-shadow:inset 0 0 0 1px #9dbcc774}
+#minimalHelm i:before{display:block;content:"";background:#fff7df;border-radius:50%;height:18px;width:18px}
+#minimalHelm[aria-checked=true] i{background:var(--reef)}
+#minimalHelm[aria-checked=true] i:before{transform:translateX(16px);background:#09222e}
+#game.minimalHelm .gateFace{display:none}
+#game.minimalHelm :is(#wheelSlide,#binnacle){
+ --glass:#04182c84;--edge:#d5f4ff42;--mark:#fff9e8
+}
+#game.minimalHelm :is(#wheelSlide,#binnacle).held{--mark:#ffed95;--glass:#031629c4}
+#game.minimalHelm #wheelSlide .wheelTrack{
+ display:block;inset:calc(50% - 23px) 0;height:46px;
+ background:linear-gradient(var(--edge),var(--edge)) center/1px 24px no-repeat,var(--glass);
+ border-radius:9px;box-shadow:inset 0 0 0 1px var(--edge)
+}
+#game.minimalHelm #wheelSlide .wheelTrack:before,
+#game.minimalHelm #wheelSlide .wheelTrack:after{
+ left:calc(25% - 5px);top:16px;width:11px;height:15px;
+ clip-path:polygon(0 50%,74% 0,100% 0,100% 14%,43% 50%,100% 86%,100% 100%,74% 100%);
+ background:var(--mark)
+}
+#game.minimalHelm #wheelSlide .wheelTrack:after{left:calc(75% - 6px)}
+#game.minimalHelm #wheelSlide i{display:none}
+#game.minimalHelm #wheelSlide b{
+ top:calc(100% - 3px);left:calc(50% + 30% * var(--throw));width:15px;height:2px;
+ background:var(--mark);box-shadow:none
+}
+#game.minimalHelm #wheelSlide[aria-valuenow="0"] b,
+#game.minimalHelm #wheelSlide b:after{display:none}
+#game.minimalHelm #binnacle:before,#game.minimalHelm #binnacle:after{
+ content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none
+}
+#game.minimalHelm #binnacle:before{
+ width:42px;height:86%;border-radius:10px;box-shadow:inset 0 0 0 1px var(--edge);
+ background:linear-gradient(#dee8ecbf,#dee8ecbf) center/1px 72% no-repeat,
+ linear-gradient(#dee8ecbf,#dee8ecbf) center/32px 1px no-repeat,
+ repeating-linear-gradient(to bottom,#e7efed99 0 1px,transparent 1px calc(25% - .25px)) center/10px 76% no-repeat,var(--glass)
+}
+#game.minimalHelm #binnacle:after{
+ top:calc(50% - 33% * var(--throw));width:25px;height:7px;border-radius:2px;
+ background:var(--mark);box-shadow:0 0 0 2px #102639,0 2px 3px #0006
+}
+
+/* Minimal controls and context-loss fallback have no physical mount. Keep
+   their backup lamps above the finger and outside both hit areas. */
+.helmLamps,.helmLamps *{pointer-events:none}
+.helmLamps{display:none}
+#game.helmModels.pilotHelm:not(.minimalHelm) .helmLamps{display:none}
+.litHelm .helmLamps{
+ --light:#ffca53;--clear:calc(100% + 12px);
+ position:absolute;display:flex;align-items:center;justify-content:center;gap:3px;
+ left:50%;transform:translateX(-50%);
+ bottom:min(calc(100dvh - var(--top,0px) - var(--bottom,0px) - 116px),max(var(--clear),var(--thumb) + 56px));
+ color:var(--light);text-shadow:0 0 5px currentColor;
+}
+#game.slimHelm #hud:has(#line:not([hidden]),.dockAction:not([hidden])) #wheelSlide .helmLamps{
+ --clear:calc(var(--gate) + 77px)
+}
+#game.slimHelm #hud:has(#trim:not([hidden])) #binnacle .helmLamps{--clear:calc(var(--gate) + 111px)}
+.helmLamps>span{
+ display:block;width:7px;height:10px;border-radius:2px;background:#354143;
+ box-shadow:0 0 0 2px #0a141a,0 1px 4px 2px #00101c88
+}
+.helmLamps .lit{
+ background:var(--light);box-shadow:0 0 0 2px #0a141a,0 0 8px 2px currentColor,inset 0 2px 0 #fff8
+}
+#wheelSlide .helmLamps{height:29px;width:100%}
+#wheelSlide .helmLamps>span{
+ position:absolute;top:0;left:calc(50% - 3px);width:6px;height:12px;
+ transform-origin:50% 58px;transform:rotate(calc(var(--slot) * 10deg))
+}
+#wheelSlide .helmLamps>span:nth-child(6){--light:#fff8d8;height:7px;border-radius:50%;color:var(--light)}
+#binnacle .helmLamps{
+ --light:#b6c6c8;flex-wrap:wrap;width:60px;gap:4px 3px;
+ background:#07141def;border:1px solid #758387;border-radius:6px;box-shadow:0 2px 4px #00101ca6;
+ padding:4px 0 6px;font:bold 14px/1.1 ui-monospace,monospace
+}
+#binnacle .helmLamps:before{content:"N";width:100%;text-align:center}
+#binnacle[data-gear=ahead] .helmLamps{--light:#73ff98}
+#binnacle[data-gear=astern] .helmLamps{--light:#ff6c5e}
+#binnacle[data-gear=ahead] .helmLamps:before{content:"▲ FWD"}
+#binnacle[data-gear=astern] .helmLamps:before{content:"▼ REV"}
+
+/* Pixel lettering is from the pocket camera study. The controls themselves
+   stay finger-sized even when the painted key is only 32px tall. */
+#game.slimHelm{--focus-ink:#ffe77e;--under:drop-shadow(1px 2px 0 #020b12)}
+#game.slimHelm .fullVerb{
+ position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
+}
+#game.slimHelm :is(.letters,.mode-icon){
+ display:block;width:auto;height:13.5px;stroke:none;fill:currentColor;filter:var(--under);pointer-events:none;flex:none
+}
+/* Three activities and two utilities. The channel between them stays
+   draggable, even when the phone layout reaches both screen edges. */
+#game.slimHelm #hud .tools{left:var(--pad);right:auto;gap:3px;pointer-events:none}
+#game.slimHelm #hud .airwaves{left:auto;right:var(--pad)}
+#game.slimHelm #hud #incoming{left:auto;right:0}
+#game.slimHelm #hud .tripTools{display:contents}
+#game.slimHelm #hud .tripTools svg{color:inherit}
+#game.slimHelm #hud .viewTools{
+ display:flex;align-items:center;gap:3px;margin-right:12px;background:none;box-shadow:none
+}
+#game.slimHelm #hud .tools :is(#fish,#openRod,#openLens,#touchView),#game.slimHelm #rodView #stowRod{
+ position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
+ width:auto;min-width:46px;gap:7px;height:46px;padding:0 10px;flex-direction:row;
+ background:none;box-shadow:none;color:#fffced;border:0;border-radius:0;backdrop-filter:none
+}
+#game.slimHelm:not(.clean) #hud .tools button{pointer-events:auto}
+#game.slimHelm #hud .tools button:before,#game.slimHelm #rodView #stowRod:before{
+ content:"";position:absolute;inset:6px 0;z-index:-1;background:#06132385
+}
+#game.slimHelm #hud .tools #fish[aria-pressed=true],
+#game.slimHelm #hud .tools button:is(:active,.pressed){color:var(--focus-ink)}
+#game.slimHelm #hud .tools :is(#fish[aria-pressed=true],button:active,.pressed):before{
+ background:#061323aa;box-shadow:inset 0 -2px var(--focus-ink),0 2px #000910c9
+}
+#game.slimHelm #hud .tools button:focus-visible{outline:2px solid var(--focus-ink)}
+#game.slimHelm #hud :is(#fish img,#wideView),
+#game.slimHelm:is(.pursuit,.adrift) #hud .tools :is(#openRod,#fish,#openLens),
+#game.slimHelm.adrift #hud .tools #touchView{display:none}
+/* Keep the stern view with the camera controls and clear of the chart. */
+#game.slimHelm #hud .tools #patrolSignal{
+ position:relative;inset:auto;translate:none;isolation:isolate;min-width:76px;height:46px;
+ padding:4px 6px;gap:1px 4px;background:none;box-shadow:none;border:0;border-radius:0
+}
+#game.slimHelm #hud .tools #patrolSignal:before{background:#062645ce;inset:4px 0}
+#game.portHelm #callCaption.onDeck{top:calc(var(--top,0px) + 62px);bottom:auto}
+#game.slimHelm #hud #fishLabel{display:block}
+#game.slimHelm #hud .tools .mode-icon,#game.slimHelm #rodView .skiff{width:22px;height:18px}
+#game.slimHelm #hud .tools #openLens .mode-icon{width:26px;height:20px}
+#game.slimHelm #hud .tools .viewTools .mode-icon{width:24px;height:18px}
+#game.slimHelm #hud .tools button .letters{height:12px;width:auto}
+#game.slimHelm #hud #fish[aria-pressed=true] .mode-icon:not(.skiff),
+#game.slimHelm #hud #fish[aria-pressed=false] .skiff{display:none}
+@container(max-width:1040px){
+ #game.slimHelm #hud .compass{display:none}
+}
+@container(min-width:1041px){
+ #game.slimHelm #hud .compass{
+  /* Leave the labeled tools their width plus a gutter. Bring the tape
+     back to center gradually as the viewport grows. */
+  --tape-width:clamp(220px,100cqw - 840px,400px);
+  width:var(--tape-width);left:max(50%,590px + .5 * var(--tape-width))
+ }
+}
+@container(max-width:767px){
+ #game.slimHelm #hud .tools button .letters{display:none}
+ #game.slimHelm #hud .tools :is(#fish,#openRod,#openLens,#touchView){width:48px;gap:0;padding:0}
+}
+@media (max-width:600px),(any-pointer:coarse) and (max-height:540px){
+ #game.slimHelm #hud .tools .viewTools{margin-right:0}
+ #game.slimHelm #hud .tools button .letters{display:none}
+ #game.slimHelm #hud .tools :is(#fish,#openRod,#openLens,#touchView){width:48px;gap:0;padding:0}
+}
+@media (max-width:379px){
+ /* Six icon targets fit a single row down to 320px, including the
+    live microphone. */
+ #game.slimHelm:not(.liveChart) #hud:has(.airwaves:not([hidden])){top:var(--top)}
+ #game.slimHelm #hud:has(.airwaves .extras:not([hidden])) .tools{left:clamp(2px,50vw - 158px,8px)}
+ #game.slimHelm #hud:has(.airwaves .extras:not([hidden])) :is(.tools,.viewTools){gap:clamp(1px,20vw - 63px,3px)}
+ #game.slimHelm #hud:has(.airwaves .extras:not([hidden])) .tools :is(#fish,#openRod,#openLens,#touchView){width:44px;min-width:44px}
+}
+
+/* Pause uses the same ink and small LCD lettering, with one primary
+   action and quiet rows for the equipment and trip controls. */
+#game.slimHelm #sheet{
+ background:rgb(0 12 23/.44);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)
+}
+#game.slimHelm #sheet section{
+ --rule:#c4d6d738;--paper:#fff8e4;--reef:#b1d4cd;
+ width:min(382px,100%);padding:18px 20px 8px;
+ border:1px solid #afc9cb60;border-radius:5px;
+ background:linear-gradient(115deg,#69bfb3 0 44%,#ffe77e 44% 70%,#e8694a 70% 96%,transparent 96%) 20px 0 / 90px 3px no-repeat,
+            linear-gradient(160deg,#0d2635f7,#071724f5 89%);
+ box-shadow:0 10px 35px #01121d68;color:var(--paper)
+}
+#game.slimHelm #sheet .crewPatch{gap:5px}
+#game.slimHelm #sheet .captain{width:49px}
+#game.slimHelm #sheet .masthead{width:150px}
+#game.slimHelm #sheet #location{
+ font:700 11px/1.2 ui-monospace,monospace;letter-spacing:.055em;color:#c4deda;margin:4px 0 0;
+ overflow:hidden;white-space:nowrap;text-overflow:ellipsis
+}
+#game.slimHelm #sheet #spec{font:12px/1.4 ui-monospace,monospace;margin:10px 0 12px;color:#bad0d4}
+#game.slimHelm #sheet .utilities{gap:1px}
+#game.slimHelm #sheet .utilities button{
+ background:none;min-height:44px;width:44px;border:none;color:#d9e5df;border-radius:2px
+}
+#game.slimHelm #sheet .utilities #audio[aria-pressed=true]{color:var(--focus-ink)}
+#game.slimHelm #sheet #resume{
+ background:var(--focus-ink);color:#0a2030;border-radius:2px;height:46px;
+ border:none;box-shadow:inset 0 -2px #bd873a;text-shadow:none;gap:6px
+}
+#game.slimHelm #sheet #resume .letters{
+ display:block;filter:none;height:15px;width:auto;stroke:none;fill:currentColor
+}
+#game.slimHelm #sheet #resume svg:not(.letters){height:18px;width:18px}
+#game.slimHelm #sheet #resume:active{transform:translateY(1px);box-shadow:none}
+#game.slimHelm #sheet .shortcuts{
+ margin-top:8px;grid-template-columns:1fr 1fr;gap:0 14px
+}
+#game.slimHelm #sheet .shortcuts button,#game.slimHelm #sheet #minimalHelm{
+ min-height:48px;gap:8px;padding:0 4px;background:none;box-shadow:none;
+ border:0;border-bottom:1px solid var(--rule);border-radius:0;font-size:14px
+}
+#game.slimHelm #sheet .shortcuts svg{width:18px;height:18px}
+#game.slimHelm #sheet #minimalHelm{margin:0;min-height:56px;text-align:left}
+#game.slimHelm #sheet #minimalHelm i{background:#284455}
+#game.slimHelm #sheet #minimalHelm[aria-checked=true] i{background:var(--focus-ink)}
+#game.slimHelm #sheet #releaseBar{margin:0;gap:8px;border:none;padding:2px 0 0}
+#game.slimHelm #sheet #releaseBar :is(#feedback,#alertMenu,#devMenu){
+ background:none;border:0;box-shadow:none;padding:0 4px;min-height:44px;
+ color:#bbcccf;font:600 12px Arial;border-radius:0
+}
+#game.slimHelm #sheet #feedback svg{width:16px}
+#game.slimHelm #sheet button:focus-visible{outline-color:var(--focus-ink)}
+#game.slimHelm #sheet section button:not(#resume):is(:active,:focus-visible){background:#c6edded1;color:#102938}
+@media(hover:hover){
+ #game.slimHelm #sheet section button:not(#resume):hover{background:#d4ebe914;color:#ffe77e}
+ #game.slimHelm #sheet #resume:hover{background:#fff1ad}
+}
+@media(max-width:365px){
+ #game.slimHelm #sheet section{padding:14px 12px 5px}
+ #game.slimHelm #sheet .shortcuts{gap:0 6px}
+ #game.slimHelm #sheet .shortcuts button{font-size:13px;gap:5px;padding-inline:2px}
+ #game.slimHelm #sheet #iceCount{font-size:10px}
+}
+@media(max-height:525px) and (orientation:landscape){
+ #game.slimHelm #sheet section{
+  display:grid;align-items:center;width:min(640px,100%);padding:10px 15px 4px;
+  grid-template-columns:minmax(0,1fr) minmax(115px,31%);column-gap:14px
+ }
+ #game.slimHelm #sheet .shortcuts{grid-column:1/-1;grid-template-columns:repeat(3,1fr);gap:0 12px}
+ #game.slimHelm #sheet .shortcuts button{font-size:13px;min-height:44px;padding-inline:1px;gap:6px}
+ #game.slimHelm #sheet #releaseBar{justify-content:flex-end}
+ #game.slimHelm #sheet #releaseBar #feedback{margin:0}
+ #game.slimHelm #sheet #minimalHelm{border:0}
+ #game.slimHelm #sheet .crewPatch .captain{width:39px}
+ #game.slimHelm #sheet section #updateGame{position:static;grid-column:1/-1;width:100%}
+ #game.slimHelm #sheet #releaseBar:has(#alertMenu:not([hidden])){gap:2px}
+}
+@media(max-height:525px) and (orientation:landscape) and (max-width:670px){
+ #game.slimHelm #sheet .crewPatch .captain,#game.slimHelm #sheet #feedback svg{display:none}
+ #game.slimHelm #sheet .shortcuts{column-gap:5px}
+}
+
+/* Align with the screen independently of the steering wheel or viewport.
+   Nothing overlays either thumb. The map takes over the whole helm. */
+#game.slimHelm.liveChart #hud #line,
+#game.slimHelm #hud #line :is(#cooler,#intel,#net kbd){display:none}
+#game.slimHelm:not(.liveChart) #hud #line:not([hidden]){
+ --action-width:min(118px,var(--screen) - 4px);
+ --rise:clamp(8px,3.2vh,29px);
+ left:0;right:0;width:100%;max-width:none;height:56px;transform:none;
+ bottom:max(var(--rim-gap) + var(--wheel-height,64px),var(--unit-bottom) + var(--unit-height) + var(--rise));
+ padding:0;border:none;background:none;backdrop-filter:none;box-shadow:none;
+ container-type:normal;pointer-events:none
+}
+#game.slimHelm #hud #line .task{
+ position:absolute;right:calc(var(--unit-right) + .5 * (var(--screen) - var(--action-width)));
+ width:var(--action-width);height:100%;padding:0;border:none;display:flex;justify-content:center
+}
+#game.slimHelm #hud #line #plant{
+ position:absolute;left:calc(var(--pad) + .5 * var(--wheel));transform:translateX(-50%);
+ display:grid;place-items:center;width:74px;height:46px;padding:0;border:0;border-radius:0;
+ background:linear-gradient(#06132380,#06132380) center/100% 29px no-repeat;color:#fffced;box-shadow:none
+}
+#game.slimHelm #hud #line #plant:active{color:var(--focus-ink)}
+#game.slimHelm #hud #line #plant .letters{height:12px}
+#game.slimHelm #hud #line #net,#game.slimHelm #rodView #rodAction{
+ --leg:linear-gradient(currentColor,currentColor);--corners:var(--focus-ink);
+ display:grid;place-items:center;isolation:isolate;position:relative;touch-action:none;
+ min-height:0;width:118px;height:56px;background:none;color:#fffced;
+ box-shadow:none;border:none;border-radius:0;padding:0;transform:none;
+ -webkit-touch-callout:none;backdrop-filter:none
+}
+#game.slimHelm #hud #line #net{width:100%}
+#game.slimHelm :is(#net,#rodAction) .letters{height:18px}
+#game.slimHelm :is(#net,#rodAction):before,
+#game.slimHelm :is(#net,#rodAction):after{
+ content:"";position:absolute;inset:8px 4px;z-index:-1;pointer-events:none;background:#020e1a66
+}
+#game.slimHelm :is(#net,#rodAction):after{
+ color:var(--corners);filter:var(--under);
+ background:
+  var(--leg) left top/10px 2px,var(--leg) left top/2px 10px,
+  var(--leg) right top/10px 2px,var(--leg) right top/2px 10px,
+  var(--leg) left bottom/10px 2px,var(--leg) left bottom/2px 10px,
+  var(--leg) right bottom/10px 2px,var(--leg) right bottom/2px 10px;
+ background-repeat:no-repeat
+}
+#game.slimHelm #hud #line[data-state=hit] #net,
+#game.slimHelm #rodView[data-phase=bite] #rodAction{--corners:#98ffb9;color:var(--carbon,#aeffcc)}
+#game.slimHelm #hud #line #net:active:after,
+#game.slimHelm #rodView #rodAction[data-pressed=true]:after{inset:10px 7px;color:#a3f2bc}
+#game.slimHelm #hud #line .cue{
+ display:flex;justify-content:center;align-items:center;position:absolute;width:100%;height:100%;pointer-events:none
+}
+#game.slimHelm #hud #line #guide{
+ font:700 13px/1.25 ui-monospace,monospace;text-align:center;
+ letter-spacing:0;text-shadow:1px 2px 1px #000;color:#fffced;background:#06132394;padding:4px 7px
+}
+#game.slimHelm #hud #line:has(#net:not([hidden])) #guide{
+ position:absolute;bottom:100%;width:max-content;max-width:126px;color:var(--focus-ink)
+}
+#game.slimHelm #hud #line.sinking #guide{bottom:calc(100% + 7px)}
+#game.slimHelm #hud #line.sinking #net{--corners:#d1ddd9;opacity:.78}
+#game.slimHelm #hud #line:not([data-state=retry],.sinking):has(#net:not([hidden])) #guide{
+ clip-path:inset(50%);height:1px;overflow:hidden
+}
+#game.slimHelm #hud #line #meter{
+ position:absolute;top:0;left:8px;right:8px;height:4px;margin:0;border-radius:0;
+ background:#041623db;box-shadow:0 0 0 1px #fff3
+}
+#game.slimHelm #hud #line #meter:before{background:#73e8a4;border-radius:0;box-shadow:none}
+#game.slimHelm #hud #line #meter i:before{inset:-3px auto -3px -1px;width:2px}
+#game.slimHelm #hud #line #soak{
+ left:auto;right:calc(var(--unit-right) + .5 * var(--screen) - 46px);
+ width:92px;bottom:8px
+}
+
+/* One steady action in rod view. Keep the running fish, tension and
+   landing information legible without a second instrument panel. */
+#game.slimHelm #rodView :is(.rodPlace,.rodCue,#rodZoom){
+ background:#0613237d;border:0;border-radius:0;box-shadow:none;text-shadow:1px 2px 1px #021017
+}
+#game.slimHelm #rodView #rodNote:empty{display:none}
+#game.slimHelm #rodView :is(.rodPlace b,.rodCue strong){font:bold 15px ui-monospace,monospace}
+#game.slimHelm #rodView .rodPlace b{color:#fffced}
+#game.slimHelm #rodView small{font-size:12px;margin-top:3px}
+#game.slimHelm #rodView .rodFoot{gap:5px}
+#game.slimHelm #rodView .rodCue{min-width:0;padding:7px 12px}
+#game.slimHelm #rodGauge{height:4px;border-radius:0}
+#game.slimHelm #rodView:is([data-phase=flight],[data-phase=wait]) #rodAction{--corners:#d1ddd9;opacity:.76}
+#game.slimHelm #rodView[data-run=true] #rodAction{--corners:#ffab85}
+#game.slimHelm #rodView[data-follow=true] #rodAction{--corners:#98ffb9}
+
+#tripConfirm{
+  max-width:min(360px,92vw);padding:20px;border:1px solid #a6bdc2;
+  color:#fffced;background:#0f2436;font:600 16px/1.4 system-ui,sans-serif;
+}
+#tripConfirm::backdrop{background:#071321a8}
+#tripConfirm h2{font:bold 18px monospace;text-transform:uppercase;margin:0}
+#tripConfirm p{margin:12px 0 18px}
+#tripConfirm button{display:block;width:100%;min-height:46px;margin:6px 0;border-radius:2px}
+#tripConfirm .dismiss{background:#ffe77e;color:#122338}
+#tripConfirm #discardTrip{color:#ffb9a6}

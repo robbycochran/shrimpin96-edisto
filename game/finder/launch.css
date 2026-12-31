@@ -1,0 +1,155 @@
+/* The ramp already respects the safe area. Keep the mirror centered,
+   leaving space for Auto launch on the right even on narrow phones. */
+#game #ramp.truck #towCamera{
+ position:absolute;padding:0;border:0;pointer-events:auto;display:block;
+ background:none;backdrop-filter:none;-webkit-backdrop-filter:none;transform:none;
+ --width:min(354px,100cqw - 150px,74vh);
+ --bezel:clamp(6px,1.9vw,9px);
+ --round:clamp(16px,4.5vw,24px);
+ left:0;right:0;margin-inline:auto;top:12px;
+ width:var(--width);height:clamp(78px,var(--width) * .372,125px);border-radius:var(--round);
+ box-shadow:0 5px 7px #0006,0 1px 1px 1px #07080a
+}
+#towCamera:before,#towCamera:after{
+ content:'';position:absolute;inset:0;border-radius:inherit
+}
+#towCamera:before{
+ border:var(--bezel) solid #28282a;
+ box-shadow:inset 1px 2px 4px #0b0c12,inset 0 0 0 2px #07090e,0 0 0 1.4px #16161b,0 2px 0 1px #0009
+}
+#towCamera:after{
+ background:linear-gradient(170deg,#fffee615,transparent 38%,transparent 77%,#07161b21);
+ box-shadow:inset 0 1px 1px #dde1d89c,inset 2px 3px 3px #fff3d824,inset 0 -3px 3px #000b,inset 0 -5px 2px #08060655
+}
+#towCamera .rearGlass{
+ position:absolute;inset:var(--bezel);pointer-events:none;
+ border-radius:calc(var(--round) - var(--bezel));
+ background:linear-gradient(168deg,#c4d1c626 4%,#ffffda12 38%,transparent 40%),linear-gradient(#0a193911,#9df6ff0d 52%,#001f2b1f);
+ box-shadow:inset 1px 3px 3px #010b1190,inset -1px -1px 1px #c6c6b877
+}
+#towCamera .rearGlass.immersed{background-color:#73765342}
+#towCamera .rearGlass:before,#towCamera .rearGlass:after{
+ content:'';position:absolute;margin:auto;left:0;right:0;
+}
+#towCamera .rearGlass:before{
+ width:11%;height:calc(var(--top,0px) + 13px);top:calc(-13px - var(--bezel) - var(--top,0px));
+ background:linear-gradient(90deg,#111317,#373737 18%,#282727 45%,#0e0e11 90%);
+ box-shadow:inset 1px 0 1px #fafafa77,inset -1px 0 2px #070909,0 0 2px #0009;
+}
+#towCamera .rearGlass:after{
+ bottom:calc(-1 * var(--bezel) - 5px);height:6px;width:12%;border-radius:1px 1px 4px 4px;
+ background:linear-gradient(#424143,#1c1d1d 38%,#101112);box-shadow:inset 1px -1px #050606,0 2px 3px #0004
+}
+#towCamera:active{filter:brightness(.73)}
+#game #ramp.truck :is(#truckWheel,#truckGate,#towCamera):focus-visible{outline:2px solid ivory}
+#truckWheel{display:grid;place-items:center}
+#truckWheel .hideRim{
+ width:min(90%,var(--wheel-height,88px));aspect-ratio:1;position:absolute;
+ background:url(truck-wheel.webp) center/contain no-repeat;pointer-events:none;
+ filter:drop-shadow(0 3px 3px #000b);transform:rotate(calc(var(--throw)*60deg))
+}
+#truckGate .gearBox{
+ position:absolute;inset:7% 6%;pointer-events:none;border-radius:10% / 6%;
+ background:linear-gradient(105deg,#444343,#222225 30%,#181819 95%);
+ box-shadow:0 3px 5px #07080cb3,0 0 0 1px #111,inset 1px 1px 2px #e8e0c398,inset -1px -2px 3px #080708;
+ display:grid;grid-template-rows:repeat(3,1fr);align-items:center
+}
+#truckGate .gearBox:before{
+ content:'';position:absolute;inset:8% 24% 8% 48%;
+ border-radius:10px;background:repeating-linear-gradient(#131313 0 3px,#343130 3px 4px,#000 4px 5px);
+ box-shadow:0 0 0 1px #000,1px 1px 0 #a89f8c,inset 2px 3px 4px #010101
+}
+#truckGate .gearBox b{
+ padding-left:12%;color:#c8c4b6;font:700 clamp(12px,3.4vw,15px)/1 Arial,sans-serif;
+ text-shadow:0 1px #000
+}
+#truckGate[data-gear=Drive] b:first-child,
+#truckGate[data-gear=Park] b:nth-child(2),
+#truckGate[data-gear=Reverse] b:nth-child(3){color:#ffbc64;text-shadow:0 0 4px #f8732599}
+#truckGate .gearBox i{
+ position:absolute;left:29%;width:68%;aspect-ratio:1.83;top:50%;
+ background:url(truck-grip.webp) center/contain no-repeat;
+ transform:translateY(-50%);filter:drop-shadow(1px 3px 2px #000c)
+}
+#truckGate[data-gear=Drive] i{top:16.67%}
+#truckGate[data-gear=Reverse] i{top:83.33%}
+@media(prefers-reduced-motion:no-preference){
+ #truckWheel .hideRim{transition:transform 90ms ease-out}
+ #truckGate .gearBox i{transition:top 90ms ease-out}
+}
+/* Recorded speech remains available when muted or captions are on. */
+#game #ramp.truck:not([hidden])~#callCaption{
+ top:auto;bottom:calc(var(--bottom,0px) + var(--foot) + 157px);
+ max-width:min(90%,380px);border-radius:0;background:#071727bd;
+ font:400 19px/1.08 var(--unit-type);text-shadow:1px 1px #000
+}
+@media(max-height:480px){
+ #game #ramp.truck:not([hidden])~#callCaption{bottom:auto;top:calc(var(--top,0px) + 138px);max-width:min(75%,410px)}
+}
+#game #rampOptions{
+ padding:5px;background:var(--film);color:var(--carbon);width:min(290px,88vw);
+ border:5px solid #333544;border-radius:5px;box-shadow:var(--rim),0 5px 18px #0006;
+ font:400 21px/1 var(--unit-type);text-align:left
+}
+#game #rampOptions::backdrop{background:#020d1a66}
+#game #rampOptions header{
+ display:flex;justify-content:space-between;align-items:center;gap:7px;
+ padding:6px;background:var(--sky);border-bottom:2px solid
+}
+#game #rampOptions h2{margin:0;font:inherit}
+#game #rampRecord{font-size:17px}
+#game #rampOptions button{
+ background:none;border:0;border-bottom:1px solid #111a;display:block;text-align:left;
+ font:inherit;color:inherit;width:100%;min-height:44px;padding:5px 8px;border-radius:0
+}
+#game #rampOptions button:is(:focus,:active,.dismiss){background:var(--carbon);color:var(--film)}
+#game #rampOptions:has(button:focus) .dismiss:not(:focus){background:none;color:inherit}
+#game #rampOptions{max-height:90dvh;overflow-y:auto;overscroll-behavior:contain}
+#game #rampOptions button[hidden]{display:none}
+@media(max-height:410px){
+ #game #rampOptions{width:min(472px,90vw)}
+ #game #rampOptions[open]{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+ #game #rampOptions header{grid-column:1/-1}
+}
+/* Reach all the way to each outside edge, with extra space above the rim
+   and below Reverse. Keep the camera's entire glass available to tap. */
+#truckWheel:before,#truckGate:before{
+ content:"";position:absolute;top:-22px;bottom:calc(-1 * var(--rim-gap) - 10px)
+}
+#truckWheel:before{left:calc(-1 * var(--pad));right:-4px}
+#truckGate:before{right:calc(-1 * var(--pad));left:-4px}
+#truckWheel i{
+ position:absolute;top:50%;width:0;height:0;border:7px solid transparent;
+ pointer-events:none;filter:drop-shadow(0 1px 2px #000);color:#fff4d8dc;
+ transform:translateY(-50%)
+}
+#truckWheel i:first-of-type{left:11%;border-right:9px solid currentColor}
+#truckWheel i:last-of-type{right:11%;border-left:9px solid currentColor}
+#truckWheel[data-turn=left] i:first-of-type,#truckWheel[data-turn=right] i:last-of-type{
+ color:#ffbe56;filter:drop-shadow(0 0 3px #ff841a);transform:translateY(-50%) scale(1.35)
+}
+#truckGate .gearBox b{font-size:clamp(15px,4.6vw,20px);line-height:1.15}
+#truckGate[data-gear=Drive] b:first-child,#truckGate[data-gear=Reverse] b:nth-child(3){
+ background:linear-gradient(90deg,#fc9c303d,transparent 48%)
+}
+#game #ramp.truck #autoLaunch{
+ position:absolute;top:15px;right:var(--pad,14px);pointer-events:auto;
+ min-height:44px;padding:6px 12px;visibility:visible;touch-action:manipulation;
+ font:400 20px/1 var(--unit-type);letter-spacing:.03em;color:#fff7d7;
+ background:#071727aa;border:1px solid #fff8d567;border-radius:3px;
+ text-shadow:1px 2px #041528;text-transform:uppercase;box-shadow:0 2px 0 #05122152
+}
+#game #ramp.truck #autoLaunch:enabled:active{transform:translateY(2px);background:#08172bec}
+#game #ramp.truck #autoLaunch[aria-checked=true]{color:#ffbc64}
+#game #ramp.truck #autoLaunch[hidden]{display:none}
+@container (max-width:650px){
+ #game #ramp.truck #autoLaunch{
+  top:20px;right:6px;width:62px;padding:4px 2px;white-space:normal;font-size:16px;line-height:1.02
+ }
+}
+
+#truckDirection{
+ position:absolute;bottom:calc(var(--foot) + 16px);left:50%;transform:translateX(-50%);
+ max-width:40%;text-align:center;padding:6px 10px;color:var(--film);background:#071727db;
+ font:400 clamp(17px,4.6vw,21px)/1.05 var(--unit-type);border-bottom:2px solid #ffbc64
+}

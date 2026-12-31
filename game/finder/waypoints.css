@@ -1,0 +1,208 @@
+/* One instrument. The plot keys are cyan and the boat menu uses the
+   light list from the original electronics. The glass covers both. */
+#game.combined{--case-h:min(738px,100%);--readings:clamp(78px,calc(27dvh - 72px),137px)}
+#game.combined #chartroom .machineTitle{gap:0}
+#game.combined #chartroom .place{margin-right:auto}
+#game.combined #chartroom .machineTitle button{
+ margin:0;width:auto;padding:0 12px;min-width:64px;height:44px;border:0;border-left:1px solid #142034;
+ border-radius:0;background:#58c9ed;color:#051222;font:400 23px/1 var(--unit-type);box-shadow:none
+}
+#game.combined #chartroom .machineTitle #chartClose{color:#fff;background:var(--carbon)}
+#game.combined #chartroom .machineTitle #pause[aria-pressed=true]{background:#ffdc79;color:#111b27}
+#game.combined #plotGrid{
+ grid-template-rows:var(--readings) var(--page-title) minmax(0,1fr) auto auto;
+ grid-template-areas:'echo data' 'strip strip' 'map map' 'keys keys' 'menu menu'
+}
+#game.combined #chartroom #routeBar{display:none}
+#game.combined #chartroom #chartTools{grid-template-columns:repeat(5,minmax(0,1fr))}
+#game.combined #chartroom #chartTools #placeList{
+ display:flex;align-items:center;justify-content:center;gap:5px;position:relative;
+ font:400 clamp(17px,5vw,22px)/1 var(--unit-type);background:#59cdf2;
+ border:1px solid #183e52;color:#061b2b;box-shadow:inset 1px 1px #adf2ff,inset -1px -2px #3591b6
+}
+#placeList:after{content:'';width:5px;height:5px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#placeList #places{position:absolute;inset:0;cursor:pointer;width:100%;height:100%;opacity:0;min-height:44px;font-size:17px}
+#placeList:focus-within{outline:2px solid #043849;outline-offset:-4px}
+#game.combined #chartroom .plotStrip:has(#routeHint:not([hidden])) :is(.orientation,#fix,#track){display:none}
+#game.combined #chartroom #routeHint{font:400 19px/1 var(--unit-type);color:#7a2709;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#game.combined #boatMenu{
+ grid-area:menu;position:relative;background:var(--film);min-width:0;
+ border-top:1px solid var(--carbon);z-index:3
+}
+#game.combined #boatMenu .menuKeys:not([hidden]){
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(44px,auto)
+}
+#game.combined #boatMenu #settingsKeys{
+ position:absolute;left:0;right:0;bottom:0;grid-template-columns:repeat(2,minmax(0,1fr));
+ background:var(--film);box-shadow:0 -1px var(--carbon),0 -5px 15px #02112566
+}
+#game.combined #chartroom #boatMenu button{
+ all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:44px;
+ font:400 clamp(20px,5.6vw,24px)/1 var(--unit-type);color:var(--carbon);cursor:pointer;
+ border:solid #29313d80;border-width:0 1px 1px 0;gap:4px;text-align:center
+}
+#game.combined #chartroom #boatMenu :is(button[hidden],svg,.hold,#balance){display:none}
+#game.combined #chartroom #boatMenu #settingsKeys button{font-size:clamp(18px,5.3vw,22px)}
+#game.combined #chartroom #boatMenu #exitUnit,
+#game.combined #chartroom #boatMenu button:is(:focus-visible,:active){background:#0c1523;color:#f4fbff}
+#game.combined #chartroom #boatMenu button:disabled{opacity:.51;cursor:default}
+#game.combined #chartroom #boatMenu button:is(#audio,#expand,#minimalHelm,#autoSetting,#captions):after{content:'OFF';color:#364f62;font-size:.78em}
+#game.combined #chartroom #boatMenu button:is(#audio,#expand,#minimalHelm,#autoSetting,#captions):is([aria-pressed=true],[aria-checked=true]):after{content:'ON';color:#036758}
+#game.combined #chartroom #boatMenu button:is(#audio,#expand,#minimalHelm,#autoSetting,#captions):is(:active,:focus-visible):after{color:inherit}
+#game.combined #chartroom #boatMenu #settingsKeys button:nth-child(odd of button:not([hidden])):nth-last-child(1 of button:not([hidden])){grid-column:1/-1}
+#game.combined #chartroom #boatMenu #settingsKeys{max-height:calc(100dvh - 105px);overflow-y:auto;overscroll-behavior:contain}
+#settingsKeys .finderSize{
+ grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;
+ border-bottom:1px solid #29313d80;text-align:center;font:400 20px/1 var(--unit-type)
+}
+#finderSize{
+ height:44px;cursor:pointer;font:inherit;color:var(--carbon);color-scheme:light;
+ text-align:center;padding-left:8px;background:var(--sky);border:none;border-radius:0
+}
+#finderSize:focus-visible{outline:2px solid var(--carbon);outline-offset:-3px}
+#game.combined.liveChart #hud .airwaves{display:none}
+#game.combined #chartroom #boatMenu #updateGame{background:#ffe397}
+#game #chartroom .readout[data-screen] .scrollPanel{touch-action:pan-y pinch-zoom}
+@media(prefers-contrast:more){
+ #game #chartroom #boatMenu :is(#audio,#expand,#minimalHelm,#autoSetting,#captions):after{color:inherit}
+ #game #chartroom .readout:after,#game #chartroom .readout:before{display:none}
+ #game #chartroom #club[data-screen] :is(section,label,summary,p,span){color:inherit}
+}
+@media(hover:hover){
+ #game.combined #chartroom #boatMenu button:enabled:hover{background:var(--sky)}
+}
+#game.combined #plotWell :is(#travelTag,#travel){
+ position:absolute;inset:0 auto auto 0;z-index:2;max-width:calc(100% - 8px);
+ background:var(--carbon);border:1px solid #fff8d6;border-radius:1px;
+ box-shadow:1px 2px 0 #010816a6;overflow:visible;color:#eff9fd
+}
+#game.combined #plotWell #travelTag{
+ display:flex;height:34px;width:max-content;padding:0 7px;gap:7px;white-space:nowrap;
+ font:400 19px/1 var(--unit-type);text-shadow:none;touch-action:manipulation
+}
+#game.combined #plotWell #travelTag:after{content:'GO';color:#8fffd5;font-size:16px}
+#game.combined #plotWell #travelTag[hidden],#game.combined #plotWell #travel[hidden]{display:none}
+#game.combined #plotWell :is(#travelTag,#travel):before{
+ content:'';position:absolute;left:var(--tip);top:100%;margin-left:-7px;
+ border:7px solid transparent;border-top:8px solid #fffadd;pointer-events:none
+}
+#game.combined #plotWell :is(#travelTag,#travel).below:before{
+ top:auto;bottom:100%;border-top-color:transparent;border-bottom:8px solid #fffadd
+}
+#game.combined #plotWell #travel{
+ display:grid;grid-template-columns:1.2fr 1fr;width:232px;padding:0 3px 3px;gap:0 3px;
+ color:white;box-shadow:1px 3px 0 #0417218c,0 4px 17px #07172c62
+}
+#travel .travelHead{display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;padding-left:6px}
+#travelTitle{font:400 22px/1 var(--unit-type);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#game.combined #plotWell #travel button{
+ font:400 24px/1 var(--unit-type);width:100%;height:46px;letter-spacing:0;
+ color:#091526;text-shadow:none;background:var(--key);border:1px solid #b3f8ff;border-radius:0;
+ box-shadow:inset -1px -2px #13294357;touch-action:manipulation
+}
+#game.combined #plotWell #travel #jump{background:#ffe287;border-color:#fff5c8}
+#game.combined #plotWell #travel #closeTravel{color:white;background:transparent;border:0;box-shadow:none;flex:0 0 44px;font:24px/1 Arial;height:44px}
+#game.combined #plotWell #travel button:is(:active,:focus-visible){outline:2px solid white;outline-offset:-3px}
+#game.combined #plotWell #travel button:disabled{opacity:.5}
+/* In a crossing the instrument title already names the flag. Keep the
+   actions clear of the route in a single row at the foot of the plot. */
+#game.combined #plotWell #travel.crossing{
+ grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 44px;width:244px;padding:2px
+}
+#game.combined #plotWell #travel.crossing:before{display:none}
+#travel.crossing .travelHead{display:contents}
+#travel.crossing #travelTitle{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+#travel.crossing #closeTravel{grid-area:1/3;align-self:center}
+#game.combined #plotWell #travel.crossing button{padding:0;font-size:20px}
+@media(max-width:360px){
+ #game.combined #chartroom .machineTitle button{font-size:20px;padding:0 6px;min-width:55px}
+ #game.combined #chartroom #waterway{font-size:18px}
+}
+@media(min-aspect-ratio:13/10) and (min-width:540px){
+ #game.combined{--case-h:min(555px,100%);--stack:34%}
+ #game.combined #plotGrid{
+  grid-template-columns:var(--stack) minmax(0,1fr) clamp(69px,9vw,95px);
+  grid-template-rows:var(--page-title) minmax(0,1fr) auto auto;
+  grid-template-areas:'echo strip keys' 'echo map keys' 'data map keys' 'menu map keys'
+ }
+ #game.combined #chartroom #chartTools{grid-template-columns:1fr;grid-template-rows:repeat(5,minmax(44px,1fr))}
+ #game.combined #boatMenu .menuKeys:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #game.combined #boatMenu{border-right:1px solid #233742}
+ #game.combined #chartroom #boatMenu button{font-size:clamp(17px,2.6vw,24px)}
+ #game.combined #chartroom #boatMenu #settingsKeys button{font-size:clamp(16px,2.2vw,22px)}
+ #game.combined #chartroom #boatMenu #settingsKeys{grid-template-columns:1fr;max-height:calc(100dvh - 93px);overflow:auto}
+ #settingsKeys .finderSize{grid-template-columns:1fr 82px}
+ #game.combined #chartroom #boatMenu #relaunch{grid-column:auto}
+}
+@media(min-aspect-ratio:13/10) and (max-height:350px) and (min-width:540px){
+ #game.combined #chartroom #chartTools{padding:0;gap:0}
+ #game.combined .machineTitle{height:44px}
+ #game.combined #chartroom #waterway{font-size:21px}
+}
+#game.combined #boatMenu.config{min-height:88px}
+#game.combined #chartroom #boatMenu button:focus-visible{outline:2px solid var(--key);outline-offset:-3px}
+#game.combined #chartroom #boatMenu button:is(#minimalHelm,#expand,#audio):active{background:var(--carbon)}
+@media(max-height:670px) and (orientation:portrait){
+ #game.combined{--readings:94px}
+ #game.combined .instrument .reading>div{font-size:29px}
+ #game.combined .instrument .reading sup{font-size:15px}
+}
+@media(min-aspect-ratio:13/10) and (min-width:540px){
+ #game.combined #boatMenu.config{min-height:132px}
+}
+
+/* In the full chart the instruments are only a reference. A single row
+   of readings leaves the basin square, even on a short phone. */
+#game.compactPlot{
+ --case-w:min(468px,96vw);--case-h:min(calc(var(--case-w) + 259px),100%);
+ --readings:47px;--page-title:24px
+}
+#game.compactPlot #plotGrid{grid-template-columns:34% 66%}
+#game.compactPlot .soundings{
+ grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);
+ background:#cfe6eb;border-width:0 0 1px
+}
+#game.compactPlot .reading{min-width:0}
+#game.compactPlot .reading+.reading{border-left:1px solid var(--carbon);border-top:0}
+#game.compactPlot .instrument .reading strong{font-size:16px;line-height:17px;padding:0;background:#90d1e1}
+#game.compactPlot .instrument .reading>div{font-size:26px;padding:0;white-space:nowrap;line-height:1}
+#game.compactPlot .instrument .reading b{transform:none;margin-right:4px}
+#game.compactPlot .instrument .reading sup{font-size:15px;line-height:1.5}
+@media(min-aspect-ratio:13/10) and (min-width:540px){
+ #game.compactPlot{
+  --case-w:min(918px,96vw,calc(100dvh + 248px));--case-h:min(648px,100%);
+  --stack:clamp(174px,25%,202px)
+ }
+ #game.compactPlot #plotGrid{
+  grid-template-columns:var(--stack) minmax(0,1fr) clamp(69px,9vw,95px);
+  grid-template-rows:var(--page-title) clamp(20px,calc(12dvh - 20px),62px) var(--readings) minmax(132px,1fr);
+ }
+ #game.compactPlot .soundings{border-right:1px solid var(--carbon)}
+ #game.compactPlot #boatMenu{border-top:0;display:grid}
+ #game.compactPlot #boatMenu .menuKeys:not([hidden]){grid-auto-rows:minmax(44px,1fr)}
+ #game.compactPlot #chartroom #boatMenu button{font-size:clamp(18px,2.6vw,21px)}
+}
+@media(min-aspect-ratio:13/10) and (min-width:540px) and (min-height:495px){
+ #game.compactPlot #boatMenu .menuKeys:not([hidden]){grid-template-columns:1fr}
+ #game.compactPlot #chartroom #boatMenu button{font-size:23px}
+}
+
+/* Six actions fill two rows of three. Missions makes seven, so the last four
+   sit in pairs. A landscape phone has two columns, a taller one just one. */
+#game.compactPlot #boatMenu #mainKeys.sevenKeys:not([hidden]){grid-template-columns:repeat(6,minmax(0,1fr))}
+#game.compactPlot #boatMenu #mainKeys.sevenKeys button{grid-column:span 2}
+#game.compactPlot #boatMenu #mainKeys.sevenKeys :is([data-go=controls],#graphicsKey,#missions,#setupUnit){grid-column:span 3}
+@media(min-aspect-ratio:13/10) and (min-width:540px){
+ #game.compactPlot #boatMenu #mainKeys.sevenKeys:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #game.compactPlot #boatMenu #mainKeys.sevenKeys :is(button,[data-go=controls],#graphicsKey,#missions,#setupUnit){grid-column:auto}
+ #game.compactPlot #boatMenu #mainKeys.sevenKeys #setupUnit{grid-column:1/-1}
+}
+@media(min-aspect-ratio:13/10) and (min-width:540px) and (min-height:495px){
+ #game.compactPlot #boatMenu #mainKeys.sevenKeys:not([hidden]){grid-template-columns:1fr}
+}
+/* The shortest phones need the room for a fourth row of keys. The helm shows
+   speed and depth. */
+@media(min-aspect-ratio:13/10) and (min-width:540px) and (max-height:350px){
+ #game.compactPlot:has(.sevenKeys){--readings:0px}
+ #game.compactPlot:has(.sevenKeys) .soundings{display:none}
+}

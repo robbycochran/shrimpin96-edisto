@@ -1,0 +1,9 @@
+{
+  "id":"/", "name":"Shrimpin’ ’96", "short_name":"Shrimpin’ ’96",
+  "scope":"/", "start_url":"/", "display":"fullscreen",
+  "theme_color":"#0a2432","background_color":"#0a2432",
+  "icons":[
+    {"src":"dock-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"dock-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

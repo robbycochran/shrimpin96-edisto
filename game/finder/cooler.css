@@ -1,0 +1,123 @@
+/* The haul view sits on the live deck, so it uses the helm's ink tiles
+   and lettering. Its two lists open as pages of the depthfinder. */
+#game.unitStudy #viewer{
+ --tile:#071e30ed;--paper:#fff8e4;--mint:#a6ffdd;
+ color:var(--paper);font:400 19px/1.1 var(--unit-type);font-synthesis:none;text-shadow:none
+}
+#game.unitStudy #viewer :is(header,footer){background:none}
+#game.unitStudy #viewer header>div:first-child{
+ min-width:148px;padding:8px 14px 9px;border:1px solid #9fc4d6;border-radius:6px;
+ background:var(--tile);box-shadow:0 3px 9px #00132250
+}
+#game.unitStudy #viewer header small{
+ display:block;font:400 17px/1 var(--unit-type);letter-spacing:0;color:#b4e2f5;text-transform:none
+}
+#game.unitStudy #viewer header small:before{display:none}
+#game.unitStudy #viewer #landed{
+ font:400 clamp(27px,2.6vw,36px)/1 var(--unit-type);letter-spacing:0;text-transform:none;
+ text-shadow:none;color:var(--focus-ink);margin:4px 0 3px
+}
+#game.unitStudy #viewer #previous,#game.unitStudy #viewer #previous.scaleStub{
+ display:block;padding:0;font:400 18px/1.1 var(--unit-type);letter-spacing:0;text-shadow:none;
+ color:var(--mint);background:none;box-shadow:none
+}
+#game.unitStudy #viewer #how{
+ font:400 17px/1 var(--unit-type);letter-spacing:0;color:#d5eef6;
+ background:var(--tile);border-radius:2px;padding:5px 10px 6px
+}
+
+#game.unitStudy #viewer button{
+ min-width:46px;min-height:46px;padding:0 12px;border:0;border-radius:2px;box-shadow:none;
+ font:400 20px/1 var(--unit-type);letter-spacing:0;text-transform:none;text-shadow:none;
+ color:var(--paper);background:var(--tile)
+}
+#game.unitStudy #viewer button:focus-visible{outline:2px solid var(--focus-ink);outline-offset:2px}
+#game.unitStudy #viewer button:active{color:var(--focus-ink)}
+#game.unitStudy #viewer .coolerActions{gap:3px}
+#game.unitStudy #viewer #back{width:46px;height:46px;padding:0;font-size:30px}
+#game.unitStudy #viewer #iceMic{font:400 18px/1 var(--unit-type);background:#bb3b23}
+#game.unitStudy #viewer :is(#bagCount,#canCount)[aria-expanded=true]{
+ color:var(--focus-ink);box-shadow:inset 0 -2px var(--focus-ink)
+}
+
+/* The same glass, section bars and rows as Places and the Catch log. */
+#game.unitStudy #viewer :is(#bagList,#canList){
+ z-index:1;width:min(274px,85vw);margin:0;top:calc(100% + 5px);padding:0;
+ border:1px solid var(--carbon);border-radius:2px;
+ box-shadow:0 0 0 3px #14151d,0 2px 1px 3px #999cad,0 8px 18px 3px #0007;
+ background:var(--film);scrollbar-width:thin;scrollbar-color:#375c77 #c8e2ed
+}
+#game.unitStudy #viewer :is(#bagList,#canList) small{
+ margin:0;padding:6px 9px 7px;font:400 18px/1 var(--unit-type);letter-spacing:0;text-transform:none;
+ color:var(--carbon);background:var(--sky);border-bottom:1px solid #536475
+}
+#game.unitStudy #viewer :is(#bagList,#canList) button{
+ min-height:44px;padding:0 9px;font-size:20px;color:var(--carbon);background:none;
+ border-bottom:1px solid #536475;border-radius:0
+}
+#game.unitStudy #viewer #canList button:disabled{color:#5b6b79;min-height:36px}
+#game.unitStudy #viewer :is(#bagList b,#canList strong){font:inherit;color:inherit}
+#game.unitStudy #viewer :is(#bagList,#canList) button:enabled:is(:active,:focus-visible){
+ color:#fff9d8;background:var(--carbon);outline:2px solid #d69000;outline-offset:-3px
+}
+
+/* Messages match the helm: a signal at the left and square corners. */
+#game.unitStudy #viewer footer{gap:6px}
+#game.unitStudy #viewer :is(#limitNote,#findNotice,#fact){
+ --signal:var(--focus-ink);padding:6px 12px 7px;border:0;border-left:3px solid var(--signal);border-radius:2px;
+ font:400 19px/1.08 var(--unit-type);letter-spacing:0;color:var(--paper);background:var(--tile)
+}
+#game.unitStudy #viewer #limitNote{--signal:#ffb947;color:#ffe1a1}
+#game.unitStudy #viewer #fact{--signal:#8edcce}
+#game.unitStudy #viewer #findNotice #findName{font:inherit;text-transform:none;color:var(--focus-ink)}
+#game.unitStudy #viewer .fishNotes em{font:italic 400 18px/1.1 var(--unit-type);font-synthesis:style;color:var(--mint)}
+
+#game.unitStudy #viewer .detailBar{gap:3px}
+#game.unitStudy #viewer .detailBar>div{gap:0;padding:0;border:0;border-radius:2px;box-shadow:none;background:var(--tile)}
+#game.unitStudy #viewer .detailBar>div button{background:none}
+#game.unitStudy #viewer :is(#less,#more){font-size:26px}
+#game.unitStudy #viewer #scaleText{min-width:58px;padding:0 3px}
+#game.unitStudy #viewer .detailBar>button{flex:none}
+#game.unitStudy #viewer #dump:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:.28em}
+#game.unitStudy #viewer .detailBar #continueTrip{
+ min-width:164px;padding:0 18px;font-size:24px;color:#0a2030;
+ background:var(--focus-ink);box-shadow:inset 0 -2px #bd873a
+}
+#game.unitStudy #viewer .detailBar #continueTrip:active{transform:translateY(1px);box-shadow:none}
+@media(hover:hover){
+ #game.unitStudy #viewer button:not(#continueTrip):hover{color:var(--focus-ink)}
+ #game.unitStudy #viewer :is(#bagList,#canList) button:enabled:hover{color:#fff9d8;background:var(--carbon)}
+ #game.unitStudy #viewer .detailBar #continueTrip:hover{background:#fff1ad}
+}
+
+@media(max-width:670px) and (orientation:portrait){
+ #game.unitStudy #viewer footer{padding-inline:12px}
+ /* One primary action across the thumb, as on the pause menu. */
+ #game.unitStudy #viewer .detailBar{display:grid;grid-template-columns:1fr auto;width:min(345px,100%);max-width:none}
+ #game.unitStudy #viewer .detailBar:has(#dump[hidden])>div{grid-column:1/-1;justify-content:space-between}
+ #game.unitStudy #viewer .detailBar #continueTrip{grid-column:1/-1;width:100%}
+ #game.unitStudy #viewer #dump span{display:inline}
+}
+@media(max-width:375px){
+ #game.unitStudy #viewer header>div:first-child{min-width:0;padding-inline:10px}
+ #game.unitStudy #viewer :is(#bagCount,#canCount){font-size:17px;padding:0 9px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #game.unitStudy #viewer :is(#limitNote,#findNotice,#fact){font-size:17px;padding:4px 9px 5px}
+ #game.unitStudy #viewer header>div:first-child{padding:7px 11px 6px}
+ #game.unitStudy #viewer header small{font-size:16px}
+ #game.unitStudy #viewer #landed{font-size:23px;margin:2px 0}
+ #game.unitStudy #viewer #previous{font-size:16px}
+ #game.unitStudy #viewer .detailBar #continueTrip{min-width:134px;padding:0 12px;font-size:21px}
+}
+/* Short phones put the count and limit below the haul, clear of the ice. */
+@media(any-pointer:coarse) and (orientation:landscape) and (max-height:550px){
+ #game.unitStudy #viewer :is(#fact,#limitNote){text-align:left}
+ #game.unitStudy #viewer #fact{top:calc(90px + var(--top))}
+ #game.unitStudy #viewer #limitNote{top:calc(142px + var(--top))}
+ #game.unitStudy #viewer:has(.scaleStub) #fact{top:calc(112px + var(--top))}
+ #game.unitStudy #viewer:has(.scaleStub) #limitNote{top:calc(164px + var(--top))}
+}
+@media(prefers-contrast:more){
+ #game.unitStudy #viewer{--tile:#020c16}
+}
